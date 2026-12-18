@@ -38,3 +38,7 @@ objective1_uploads/
 Thumbs.db
 .vscode/
 .idea/
+
+.env
+.env.*
+!.env.example
