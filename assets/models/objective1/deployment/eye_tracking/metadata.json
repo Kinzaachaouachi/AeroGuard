@@ -1,0 +1,47 @@
+{
+  "project": "Aviation Multimodal Pilot-State Research",
+  "branch": "Eye tracking and facial behavioral features",
+  "selected_model": "Temporal Convolutional Network Autoencoder",
+  "architecture": {
+    "input_channels": 11,
+    "sequence_length": 64,
+    "latent_dimensions": 32,
+    "encoder": "Conv1D",
+    "decoder": "ConvTranspose1D"
+  },
+  "input_signals": [
+    "gaze_0_x",
+    "gaze_0_y",
+    "gaze_0_z",
+    "gaze_1_x",
+    "gaze_1_y",
+    "gaze_1_z",
+    "gaze_angle_x",
+    "gaze_angle_y",
+    "pose_Rx",
+    "pose_Ry",
+    "pose_Rz"
+  ],
+  "preprocessing": {
+    "confidence_threshold": 0.8,
+    "resampling": "Linear interpolation to 64 steps",
+    "scaling": "Fold-specific StandardScaler fitted on training actors"
+  },
+  "dataset": {
+    "source": "RAVDESS Facial Tracking",
+    "vocal_channel": "01",
+    "recordings": 1440,
+    "actors": 24
+  },
+  "folds": 5,
+  "inference_output": "32-dimensional embedding",
+  "important_notes": [
+    "The model extracts learned temporal representations, not direct attention, fatigue or workload predictions.",
+    "Input must contain compatible gaze, head-pose and confidence columns.",
+    "Each fold has its own model and scaler.",
+    "For fold-aware fusion, encode all partitions using the corresponding fold model and scaler.",
+    "Do not directly mix embeddings from different fold-specific latent spaces.",
+    "Saved sequences are prepared dataset inputs, not raw camera frames.",
+    "Live camera capture and OpenFace execution are not included."
+  ]
+}

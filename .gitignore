@@ -1,0 +1,40 @@
+
+# ==========================================
+# Python virtual environments and caches
+# ==========================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Frontend generated files
+# ==========================================
+node_modules/
+frontend/dist/
+
+
+
+# ==========================================
+# Temporary runtime files
+# ==========================================
+*.log
+*.tmp
+objective1_uploads/
+
+# ==========================================
+# Jupyter temporary files
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# OS and IDE temporary files
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,17 @@
+{
+  "project": "Objective 2 - NTSB AI Investigator",
+  "package_version": "1.0",
+  "historical_events": 17973,
+  "historical_narratives_with_factual_text": 13426,
+  "chronology_records": 38041,
+  "evidence_sentences": 123208,
+  "precomputed_retrieval_queries": 1271,
+  "hazard_classes": 26,
+  "modes": [
+    "historical_event_investigation",
+    "new_narrative_analysis"
+  ],
+  "severity_model": "S1 structured-data model; test evaluation unavailable",
+  "retrieval_limitation": "Precomputed validation queries only",
+  "groq_api_key_included": false
+}

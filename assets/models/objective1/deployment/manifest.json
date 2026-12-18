@@ -1,0 +1,23 @@
+{
+  "project": "AERO Objective 1",
+  "branches": [
+    "A3 WavLM audio",
+    "VGG16 video",
+    "Eye TCN"
+  ],
+  "fusion": "Audio-video late probability fusion",
+  "eye_branch_role": "Complementary behavioral representation",
+  "demo_video_frames": 232,
+  "audio_fusion_windows": 13,
+  "emotion_classes": [
+    "neutral",
+    "calm",
+    "happy",
+    "sad",
+    "angry",
+    "fearful",
+    "disgust",
+    "surprised"
+  ],
+  "validation": "Demo artifacts validated; deployment inference still requires integration testing"
+}

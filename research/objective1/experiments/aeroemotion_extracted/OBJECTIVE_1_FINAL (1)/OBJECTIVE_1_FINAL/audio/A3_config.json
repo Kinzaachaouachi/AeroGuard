@@ -1,0 +1,25 @@
+{
+  "model": "WavLM-Base+ frozen + learned layer-weighted pooling + MLP",
+  "num_classes": 8,
+  "class_names": [
+    "neutral",
+    "calm",
+    "happy",
+    "sad",
+    "angry",
+    "fearful",
+    "disgust",
+    "surprised"
+  ],
+  "embedding_shape": [
+    13,
+    768
+  ],
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "dropout": 0.3,
+  "early_stopping_patience": 30,
+  "max_epochs": 200,
+  "folds": 5,
+  "selection_metric": "validation_macro_f1"
+}

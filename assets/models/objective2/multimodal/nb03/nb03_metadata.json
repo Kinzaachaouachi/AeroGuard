@@ -1,0 +1,14 @@
+{
+    "total_accidents": 17973,
+    "numeric_features": 27,
+    "categorical_features": 15,
+    "numeric_input_dim": 27,
+    "categorical_input_dim": 15,
+    "narrative_max_length": 256,
+    "narratives_available": 13426,
+    "narratives_missing": 4547,
+    "occurrence_records": 38041,
+    "accidents_with_sequences": 17959,
+    "sequence_used_for_predictive_fusion": false,
+    "severity_uses_narrative": false
+}

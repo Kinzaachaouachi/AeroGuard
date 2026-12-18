@@ -1,0 +1,28 @@
+{
+  "selected_model": "E7_Audio_Video_Eye",
+  "modalities": [
+    "audio",
+    "video",
+    "eye_tracking"
+  ],
+  "fusion_strategy": "late_probability_averaging",
+  "accuracy_mean": 0.7485,
+  "macro_f1_mean": 0.7456,
+  "comparison": {
+    "E4_Audio_Video": {
+      "accuracy": 0.746,
+      "macro_f1": 0.7469
+    },
+    "E7_Audio_Video_Eye": {
+      "accuracy": 0.7485,
+      "macro_f1": 0.7456
+    }
+  },
+  "decision": "Selected to retain all three research modalities.",
+  "deployment_status": "Research selection; live inference requires recovery or retraining of A3 audio weights.",
+  "limitations": [
+    "Eye branch uses an unsupervised TCN encoder with a logistic regression classifier.",
+    "Evaluation uses actor-independent folds on RAVDESS acted emotion data.",
+    "Results do not establish real-world pilot-state detection."
+  ]
+}

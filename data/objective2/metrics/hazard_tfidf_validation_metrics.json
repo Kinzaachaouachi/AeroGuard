@@ -1,0 +1,14 @@
+{
+  "model": "TF-IDF word 1-2 grams + One-vs-Rest Logistic Regression",
+  "task": "Investigation-time multi-label hazard prediction",
+  "validation_events": 1272,
+  "labels": 26,
+  "macro_roc_auc": 0.9227375754048619,
+  "micro_roc_auc": 0.952240215553289,
+  "macro_pr_auc": 0.49416410130732896,
+  "micro_pr_auc": 0.6271841946380271,
+  "macro_f1_at_05": 0.5062935290801365,
+  "micro_f1_at_05": 0.6200508536142391,
+  "micro_precision_at_05": 0.5467648942985266,
+  "micro_recall_at_05": 0.7160234899328859
+}

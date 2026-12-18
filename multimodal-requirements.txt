@@ -1,0 +1,5 @@
+# Optional NB04 three-input analysis add-on. Core requirements already provide
+# CPU Torch, Transformers, and scikit-learn.
+-c constraints.txt
+sentencepiece==0.2.3
+protobuf==7.36.1

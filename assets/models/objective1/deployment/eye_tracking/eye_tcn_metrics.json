@@ -1,0 +1,47 @@
+[
+  {
+    "fold": 0,
+    "best_validation_mse": 0.10616644099354744,
+    "test_reconstruction_mse": 0.1183343306183815,
+    "epochs": 100,
+    "train_recordings": 900,
+    "validation_recordings": 240,
+    "test_recordings": 300
+  },
+  {
+    "fold": 1,
+    "best_validation_mse": 0.24311594292521477,
+    "test_reconstruction_mse": 0.11541130393743515,
+    "epochs": 82,
+    "train_recordings": 900,
+    "validation_recordings": 240,
+    "test_recordings": 300
+  },
+  {
+    "fold": 2,
+    "best_validation_mse": 0.10113275237381458,
+    "test_reconstruction_mse": 0.12393981963396072,
+    "epochs": 100,
+    "train_recordings": 900,
+    "validation_recordings": 240,
+    "test_recordings": 300
+  },
+  {
+    "fold": 3,
+    "best_validation_mse": 0.1465600449591875,
+    "test_reconstruction_mse": 0.1654510647058487,
+    "epochs": 88,
+    "train_recordings": 900,
+    "validation_recordings": 240,
+    "test_recordings": 300
+  },
+  {
+    "fold": 4,
+    "best_validation_mse": 0.0652040857821703,
+    "test_reconstruction_mse": 0.1207251325249672,
+    "epochs": 95,
+    "train_recordings": 960,
+    "validation_recordings": 240,
+    "test_recordings": 240
+  }
+]

@@ -1,0 +1,3 @@
+# Installation and runtime configuration
+
+The root README contains the supported installation/run commands. The checked dependency set targets Python 3.10 on Windows CPU and Node 20.19+/22.12+. CUDA, Linux, and macOS installs are not validated. Core install order: Python `requirements.txt`, optional test/multimodal/provider requirement files as needed, then `frontend/npm ci`. Runtime model weights are local assets rather than PyPI dependencies; retrieve Git LFS objects before starting. Objective 1 WavLM may additionally need a local Hugging Face cache or explicit opt-in network download. Objective 2 NB04 is opt-in and uses its packaged checkpoint/tokenizer. Groq is optional and needs a private provider key in `.env`.

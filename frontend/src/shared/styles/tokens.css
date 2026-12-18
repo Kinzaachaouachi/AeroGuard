@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --aero-ink: #172b3a;
+  --aero-muted: #667887;
+  --aero-border: #dce5eb;
+  --aero-paper: #ffffff;
+  --aero-canvas: #f3f6f8;
+  --aero-blue: #286e9e;
+  --aero-focus: #d18b19;
+  --aero-radius: 8px;
+  --aero-space-1: 4px;
+  --aero-space-2: 8px;
+  --aero-space-3: 12px;
+  --aero-space-4: 16px;
+  --aero-space-6: 24px;
+  --aero-space-8: 32px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aero-focus);
+  outline-offset: 2px;
+}
+
+button, input, select, textarea { font: inherit; }
+button:disabled { cursor: not-allowed; }

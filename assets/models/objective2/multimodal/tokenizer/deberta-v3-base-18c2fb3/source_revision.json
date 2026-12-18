@@ -1,0 +1,12 @@
+{
+  "repository": "microsoft/deberta-v3-base",
+  "revision": "18c2fb39529815cff961bc54ba5461ade1dcefea",
+  "export_transformers": "4.46.3",
+  "export_sentencepiece": "0.2.3",
+  "tokenizer_class": "DebertaV2TokenizerFast",
+  "notes": [
+    "The NB03 notebook did not pin a repository revision.",
+    "Conversion warned that SentencePiece byte fallback is not implemented by the fast tokenizer.",
+    "AERO verifies live historical tokenization against the saved NB03 token row before inference."
+  ]
+}

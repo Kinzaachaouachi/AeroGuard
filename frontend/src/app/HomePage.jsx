@@ -1,0 +1,39 @@
+import React from 'react';
+import { Activity, ArrowRight, ArrowUpRight, BookOpen, Database, FileSearch, Plane, Radar, ShieldCheck } from 'lucide-react';
+
+const objectives = [
+  { number: '01', title: 'Pilot State & Behavioral Analysis', description: 'Explore experimental audio and video estimates from recorded flight-crew media, with optional tracking data.', icon: Activity, destination: 'objective1', state: 'available', action: 'Open pilot analysis' },
+  { number: '02', title: 'Historical Aviation Accident Investigation', description: 'Search NTSB records, review accident evidence and hazard estimates, and prepare investigation reports.', icon: FileSearch, destination: 'historical', state: 'available', action: 'Explore accident records' },
+  ...[3, 4, 5, 6].map(number => ({ number: `0${number}`, title: `Objective ${number}`, description: 'The project scope and objective title have not yet been documented.', icon: [Radar, Database, BookOpen, ShieldCheck][number - 3], state: 'pending' })),
+];
+
+export default function HomePage({ onNavigate, serviceStatus }) {
+  return <div className="home-page">
+    <section className="home-hero">
+      <div className="hero-copy">
+        <div className="hero-kicker"><span className="hero-kicker-mark"><Plane size={14}/></span> AVIATION SAFETY · RESEARCH PLATFORM</div>
+        <h1>Evidence for a safer<br/><em>flight environment.</em></h1>
+        <p>AEROguard brings aviation safety research and accident investigation workflows into one focused workspace.</p>
+        <div className="hero-actions"><button className="hero-primary" onClick={() => onNavigate('historical')}>Explore accident records <ArrowRight size={16}/></button><span className={`hero-service hero-service-${serviceStatus}`}><i/> {serviceStatus === 'available' ? 'Research service connected' : serviceStatus === 'unavailable' ? 'Service unavailable' : 'Connecting to service'}</span></div>
+      </div>
+      <div className="hero-graphic" aria-hidden="true">
+        <div className="radar-ring radar-ring-one"/><div className="radar-ring radar-ring-two"/><div className="radar-ring radar-ring-three"/>
+        <div className="radar-center"><Plane size={25}/></div><span className="radar-tag radar-tag-top">FLIGHT SAFETY</span><span className="radar-tag radar-tag-bottom">EVIDENCE · ANALYSIS</span><i className="radar-point radar-point-a"/><i className="radar-point radar-point-b"/>
+      </div>
+      <div className="hero-index"><span>UNIFIED PROJECT</span><b>06</b><small>research objectives</small></div>
+    </section>
+
+    <section className="objectives-section" aria-labelledby="objectives-heading">
+      <div className="objectives-heading"><div><span className="section-kicker">PROJECT FRAMEWORK</span><h2 id="objectives-heading">Research objectives</h2><p>Two workflows are available now. The remaining objective scopes will appear here when defined by their owners.</p></div><span className="objective-count"><b>02</b> / 06 AVAILABLE</span></div>
+      <div className="objective-grid">{objectives.map(item => {
+        const Icon = item.icon;
+        const content = <><div className="objective-card-top"><span className="objective-icon"><Icon size={18}/></span><span className={`objective-state objective-state-${item.state}`}><i/>{item.state === 'available' ? 'AVAILABLE' : 'SCOPE PENDING'}</span></div><div className="objective-number">OBJECTIVE {item.number}</div><h3>{item.title}</h3><p>{item.description}</p>{item.state === 'available' ? <span className="objective-action">{item.action}<ArrowUpRight size={15}/></span> : <span className="objective-pending-note">Awaiting module scope</span>}</>;
+        return item.state === 'available'
+          ? <button className="objective-card objective-card-live" key={item.number} onClick={() => onNavigate(item.destination)}>{content}</button>
+          : <article className="objective-card objective-card-pending" key={item.number} aria-disabled="true">{content}</article>;
+      })}</div>
+    </section>
+
+    <footer className="home-footnote"><ShieldCheck size={16}/><p><b>Research use.</b> Analytical outputs are estimates for review and do not establish clinical diagnoses, accident causes, or official findings.</p></footer>
+  </div>;
+}

@@ -1,0 +1,23 @@
+{
+  "evaluation": "held_out_temporal_test_masked_narratives",
+  "model": "TF-IDF word 1-2 grams + One-vs-Rest Logistic Regression",
+  "evaluation_events": 3144,
+  "hazard_classes": 26,
+  "threshold": 0.5,
+  "outcome_masking": true,
+  "metrics": {
+    "macro_roc_auc": 0.9196244457763678,
+    "macro_pr_auc": 0.5067678975205958,
+    "micro_pr_auc": 0.6592011970050041,
+    "macro_f1": 0.5148696911395565,
+    "micro_f1": 0.6321236178055004,
+    "micro_precision": 0.5694763729246488,
+    "micro_recall": 0.7102580439630456
+  },
+  "limitations": [
+    "Outcome masking does not eliminate all indirect outcome information.",
+    "Predicted hazards are not confirmed causes or findings.",
+    "Threshold was fixed at 0.5 and not tuned on the test set.",
+    "Evaluation measures hazard-label prediction, not investigation accuracy."
+  ]
+}

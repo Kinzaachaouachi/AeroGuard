@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "model": "microsoft/wavlm-base-plus",
+  "fold_checkpoints": 5,
+  "recordings": 1440,
+  "mean_test_accuracy": 0.7351666666666666,
+  "mean_test_macro_f1": 0.7280292666860237,
+  "all_oof_predictions_available": true
+}

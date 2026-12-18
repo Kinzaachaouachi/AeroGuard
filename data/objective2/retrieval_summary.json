@@ -1,0 +1,22 @@
+{
+  "validation_queries": 1271,
+  "total_retrieved_cases": 6355,
+  "queries_with_five_results": 1271,
+  "unique_historical_cases": 3507,
+  "duplicate_query_case_pairs": 0,
+  "historical_training_cases": 9011,
+  "queries_with_exact_occurrence_match": 2969,
+  "chronology_records": 38041,
+  "accidents_with_chronology": 17959,
+  "defining_occurrences": 18158,
+  "narrative_evidence_sentences": 123208,
+  "accidents_with_narrative_evidence": 13425,
+  "historical_bm25_documents": 9011,
+  "historical_semantic_embeddings": 9011,
+  "structured_similarity_features": [
+    "occurrence_codes",
+    "flight_phases",
+    "aircraft_categories",
+    "weather"
+  ]
+}

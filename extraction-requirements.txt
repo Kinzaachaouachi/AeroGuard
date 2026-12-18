@@ -1,0 +1,3 @@
+# Optional Groq-backed structured narrative extraction.
+-c constraints.txt
+groq==1.7.0

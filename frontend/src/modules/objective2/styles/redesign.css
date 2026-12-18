@@ -1,0 +1,494 @@
+:root {
+  color: #203244;
+  background: #f4f6f7;
+  --navy: #172b3f;
+  --blue: #2f719a;
+  --line: #dce3e8;
+  --muted: #6e7d89;
+}
+
+body {
+  min-width: 320px;
+  background: #f4f6f7;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #347da5;
+  outline-offset: 2px;
+}
+
+.filter-group {
+  border-top: 1px solid #edf0f2;
+  margin-top: 11px;
+  padding-top: 10px;
+}
+
+.filter-group h3 {
+  color: #526a7c;
+  font: 600 9px Manrope, sans-serif;
+  margin: 0 0 8px;
+}
+
+.filter-grid-record,
+.filter-grid-context {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.active-filters {
+  align-items: center;
+  border-top: 1px solid #edf0f2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+  padding-top: 10px;
+}
+
+.active-filters > b {
+  color: #6d7f8e;
+  font: 8px 'DM Mono', monospace;
+  letter-spacing: .35px;
+  margin-right: 2px;
+  text-transform: uppercase;
+}
+
+.active-filters button {
+  align-items: center;
+  background: #f1f5f7;
+  border: 1px solid #dfe7ec;
+  border-radius: 3px;
+  color: #476175;
+  display: inline-flex;
+  font-size: 9px;
+  gap: 7px;
+  max-width: 100%;
+  padding: 5px 7px;
+}
+
+.active-filters button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.active-filters button svg {
+  flex: 0 0 auto;
+}
+
+.filter-heading button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.accident-card {
+  min-height: 215px;
+}
+
+.accident-report-id {
+  align-items: baseline;
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.accident-report-id span {
+  color: #82909b;
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: .4px;
+}
+
+.accident-report-id b {
+  color: #2f688d;
+  font: 600 10px 'DM Mono', monospace;
+}
+
+.accident-card h3 {
+  margin-top: 6px;
+}
+
+.hazard-results {
+  border: 1px solid #e3e9ed;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hazard-results-heading {
+  align-items: center;
+  background: #f7f9fa;
+  border-bottom: 1px solid #e6ecef;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.hazard-results-heading b {
+  color: #344c60;
+  font: 600 10px Manrope, sans-serif;
+}
+
+.hazard-results-heading span {
+  color: #748493;
+  font: 8px 'DM Mono', monospace;
+  text-align: right;
+}
+
+.hazard-result-list {
+  background: #fff;
+}
+
+.hazard-result-row {
+  align-items: center;
+  border-bottom: 1px solid #edf1f3;
+  display: grid;
+  gap: 11px;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(88px, auto);
+  padding: 10px 12px;
+}
+
+.hazard-result-row:last-child {
+  border-bottom: 0;
+}
+
+.hazard-result-rank {
+  color: #66839a;
+  font: 10px 'DM Mono', monospace;
+}
+
+.hazard-result-content {
+  min-width: 0;
+}
+
+.hazard-result-title {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: space-between;
+}
+
+.hazard-result-title b {
+  color: #33495d;
+  font-size: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.hazard-result-title span {
+  color: #81909b;
+  font: 8px 'DM Mono', monospace;
+  overflow-wrap: anywhere;
+}
+
+.hazard-probability-track {
+  background: #edf2f5;
+  border-radius: 2px;
+  height: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+}
+
+.hazard-probability-track i {
+  background: #4381a4;
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+}
+
+.hazard-result-value {
+  color: #315f80;
+  font: 600 9px 'DM Mono', monospace;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.remaining-hazards {
+  background: #f8fafb;
+  border-top: 1px solid #e6ecef;
+}
+
+.remaining-hazards > summary {
+  color: #376e91;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
+  list-style-position: inside;
+  padding: 11px 12px;
+}
+
+.remaining-hazards[open] > summary {
+  border-bottom: 1px solid #e6ecef;
+}
+
+.analysis-method-note {
+  color: #637584;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.modality-card-head span {
+  white-space: normal;
+  text-align: right;
+}
+
+.technical-source-details {
+  border: 1px solid #e3e9ed;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.technical-source-details > summary {
+  color: #4a6f88;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.technical-source-details[open] > summary {
+  border-bottom: 1px solid #e7ecef;
+}
+
+.technical-source-details .source-value-groups {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  padding: 10px;
+}
+
+.shared-terms {
+  border-top: 1px solid #edf0f2;
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.shared-terms b {
+  color: #6e7d89;
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+.shared-terms span {
+  color: #536b7d;
+  font-size: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.case-header {
+  align-items: flex-start;
+}
+
+.case-location h1 {
+  line-height: 1.3;
+}
+
+.profile-cell > b {
+  line-height: 1.5;
+}
+
+.report-section > h3 {
+  color: #42596c;
+  font: 600 11px Manrope, sans-serif;
+  margin: 15px 0 8px;
+}
+
+@media (max-width: 1050px) {
+  .page-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 740px) {
+  body {
+    min-width: 320px;
+  }
+
+  .sidebar {
+    padding: 16px 6px;
+    width: 58px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0 0 28px;
+  }
+
+  .brand > span:last-child,
+  .nav-caption,
+  .nav-item > span,
+  .nav-item > i,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 11px 6px;
+  }
+
+  .workspace {
+    margin-left: 58px;
+  }
+
+  .topbar {
+    height: 52px;
+    padding: 0 14px;
+  }
+
+  .top-status {
+    font-size: 7px;
+    max-width: 45%;
+    text-align: right;
+  }
+
+  .page-content {
+    padding: 20px 13px 42px;
+  }
+
+  .overview-banner {
+    min-height: 0;
+    padding: 24px 20px;
+  }
+
+  .banner-copy h1 {
+    font-size: 27px;
+  }
+
+  .banner-index {
+    display: none;
+  }
+
+  .overview-stats,
+  .capability-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow-grid,
+  .filter-grid-record,
+  .filter-grid-context,
+  .evaluation-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .capability:nth-child(2) {
+    border-right: 0;
+  }
+
+  .capability:nth-child(n + 3) {
+    border-top: 1px solid #e8edf0;
+  }
+
+  .filter-bar {
+    padding: 11px;
+  }
+
+  .case-header {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .case-actions {
+    align-items: flex-start;
+  }
+
+  .case-id-row {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-cell:nth-child(4n) {
+    border-right: 1px solid #edf0f2;
+  }
+
+  .profile-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .similar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hazard-result-row {
+    gap: 8px;
+    grid-template-columns: 24px minmax(0, 1fr) 80px;
+    padding: 9px;
+  }
+
+  .hazard-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hazard-results-heading span {
+    text-align: left;
+  }
+
+  .results-toolbar {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .report-backdrop {
+    padding: 0;
+  }
+
+  .report-sheet {
+    border-radius: 0;
+    max-height: 100vh;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .overview-stats {
+    gap: 7px;
+  }
+
+  .stat-card {
+    padding: 10px;
+  }
+
+  .explore-search-row .button-primary {
+    width: 100%;
+  }
+
+  .accident-card {
+    padding: 12px;
+  }
+
+  .case-location h1 {
+    font-size: 19px;
+  }
+
+  .entry-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

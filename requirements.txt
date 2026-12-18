@@ -1,0 +1,17 @@
+# Core AERO runtime for Python 3.10. See constraints.txt for the tested transitive lock.
+-c constraints.txt
+
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.6.1
+scipy==1.15.3
+joblib==1.6.0
+xgboost==3.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.32
+
+# Objective 1 is imported by the application and is part of the core install.
+-r objective1-requirements.txt

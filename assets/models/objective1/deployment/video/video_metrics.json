@@ -1,0 +1,48 @@
+{
+  "branch": "Video facial-expression classification",
+  "dataset": "RAVDESS",
+  "recordings": 1440,
+  "actors": 24,
+  "classes": 8,
+  "evaluation": "Five-fold actor-independent held-out test evaluation; pooled out-of-fold predictions",
+  "overall_test_accuracy": 0.5125,
+  "overall_test_macro_f1": 0.4984,
+  "fold_results": {
+    "0": {
+      "test_recordings": 300,
+      "accuracy": 0.4833,
+      "macro_f1": 0.4799
+    },
+    "1": {
+      "test_recordings": 300,
+      "accuracy": 0.4233,
+      "macro_f1": 0.3766
+    },
+    "2": {
+      "test_recordings": 300,
+      "accuracy": 0.5733,
+      "macro_f1": 0.5669
+    },
+    "3": {
+      "test_recordings": 300,
+      "accuracy": 0.4167,
+      "macro_f1": 0.4031
+    },
+    "4": {
+      "test_recordings": 240,
+      "accuracy": 0.7042,
+      "macro_f1": 0.7047
+    }
+  },
+  "class_f1": {
+    "neutral": 0.375,
+    "calm": 0.607,
+    "happy": 0.813,
+    "sad": 0.3593,
+    "angry": 0.5963,
+    "fearful": 0.3653,
+    "disgust": 0.5639,
+    "surprised": 0.3073
+  },
+  "important_limitation": "RAVDESS contains acted expressions. These results do not validate pilot emotion, stress, fatigue, workload, or attention detection."
+}

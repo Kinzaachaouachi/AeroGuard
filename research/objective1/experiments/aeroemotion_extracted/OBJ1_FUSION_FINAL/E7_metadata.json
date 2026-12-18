@@ -1,0 +1,28 @@
+{
+  "model": "E7_Audio_Video_Eye",
+  "fusion": "late_probability_averaging",
+  "modalities": [
+    "audio",
+    "video",
+    "eye_tracking"
+  ],
+  "samples": 1440,
+  "accuracy": 0.7465277777777778,
+  "macro_f1": 0.7418333908737664,
+  "classes": [
+    "neutral",
+    "calm",
+    "happy",
+    "sad",
+    "angry",
+    "fearful",
+    "disgust",
+    "surprised"
+  ],
+  "dataset": "RAVDESS",
+  "evaluation": "actor-independent out-of-fold predictions",
+  "limitations": [
+    "RAVDESS contains acted emotions.",
+    "Results do not establish real-world pilot stress, fatigue, workload, or fitness detection."
+  ]
+}

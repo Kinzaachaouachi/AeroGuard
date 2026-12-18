@@ -1,0 +1,24 @@
+{
+    "train_size": 11226,
+    "validation_size": 1687,
+    "test_size": 5060,
+    "numeric_input_dim": 27,
+    "categorical_input_dim": 15,
+    "category_cardinalities": [
+        150,
+        59,
+        8,
+        9,
+        7,
+        7,
+        5,
+        13,
+        17,
+        3,
+        3,
+        24,
+        3,
+        3,
+        3
+    ]
+}

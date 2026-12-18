@@ -1,0 +1,27 @@
+{
+  "GRU_test_mse_by_fold": [
+    0.23776,
+    0.19674,
+    0.36129,
+    0.46021,
+    0.27177
+  ],
+  "GRU_mean_test_mse": 0.30551,
+  "original_TCN_test_mse_by_fold": [
+    0.11833,
+    0.11541,
+    0.12394,
+    0.16545,
+    0.12073
+  ],
+  "original_TCN_mean_test_mse": 0.1287723303,
+  "centered_TCN_test_mse_by_fold": [
+    0.21979,
+    0.1944,
+    0.30681,
+    0.40229,
+    0.26401
+  ],
+  "centered_TCN_mean_test_mse": 0.2774601877,
+  "selected_model": "original_TCN"
+}

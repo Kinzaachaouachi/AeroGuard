@@ -1,0 +1,26 @@
+{
+  "fusion_method": "equal-weight audio-video late fusion",
+  "audio_windows": 13,
+  "video_frames": 232,
+  "fps": 30.09469451290699,
+  "emotion_classes": [
+    "neutral",
+    "calm",
+    "happy",
+    "sad",
+    "angry",
+    "fearful",
+    "disgust",
+    "surprised"
+  ],
+  "eye_branch": "TCN 32D embeddings per fold; not fused into emotion scores",
+  "eye_frame_measurements": [
+    "gaze_angle_x",
+    "gaze_angle_y",
+    "pose_Rx",
+    "pose_Ry",
+    "pose_Rz",
+    "confidence"
+  ],
+  "interpretation": "Experimental emotion estimates, not validated pilot-state diagnoses"
+}
