@@ -271,6 +271,17 @@ def allowed_numbers_from_payload(payload: dict[str, Any]) -> tuple[set[float], s
     general: set[float] = set()
     percent: set[float] = set()
     _collect_allowed_numbers(payload, general, percent, key_is_percent=False)
+    # A factor that is itself a delay in minutes (e.g. "Previous leg departure
+    # delay (minutes) (value -6.0)") may be written as its magnitude with a
+    # direction word ("6.0 minutes early"); `_binding_violations` checks that the
+    # direction matches the sign.
+    for reason in payload.get("top_reasons") or []:
+        match = _DELAY_REASON_VALUE_RE.search(str(reason))
+        if match:
+            try:
+                general.add(abs(float(match.group(1))))
+            except ValueError:
+                pass
     return general, percent
 
 
@@ -328,12 +339,26 @@ def _without_feature_labels(text: str, payload: dict[str, Any]) -> str:
         text = re.sub(re.escape(label), " ", text, flags=re.IGNORECASE)
     return text
 
+_DELAY_REASON_VALUE_RE = re.compile(
+    r"delay[^()]*\(minutes\)\s*\(value\s*(-?\d+(?:\.\d+)?)\)", re.IGNORECASE)
+
+
 def _direction_pairs(payload: dict[str, Any]) -> list[tuple[float, str]]:
     """(abs minutes, 'late'|'early') for each predicted delay, derived from the signed values."""
     pairs = []
     signed = payload.get("departure_delay_min", payload.get("predicted_delay_min"))
     next_leg = payload.get("next_leg") or {}
-    for value in (signed, next_leg.get("predicted_delay_min")):
+    values = [signed, next_leg.get("predicted_delay_min")]
+    # A factor that is itself a delay in minutes (e.g. "Previous leg departure delay
+    # (minutes) (value -6.0)") may also be described as "6.0 minutes early/late".
+    for reason in payload.get("top_reasons") or []:
+        match = _DELAY_REASON_VALUE_RE.search(str(reason))
+        if match:
+            try:
+                values.append(float(match.group(1)))
+            except ValueError:
+                pass
+    for value in values:
         magnitude, direction = _direction_and_abs(value)
         if direction in ("late", "early"):
             pairs.append((magnitude, direction))
