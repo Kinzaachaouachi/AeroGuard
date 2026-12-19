@@ -1,0 +1,23 @@
+{
+  "production_run": "p4_average_xgb_cross_attention_s2026_v2",
+  "thresholds": {
+    "best_f1": 0.2951408848166466,
+    "cheapest_cost": 0.15030598640441895,
+    "ece": 0.007157769026385552,
+    "precision": 0.5784235995297592,
+    "recall": 0.59358911411938,
+    "f1": 0.585908238079743,
+    "cost_per_1000": 94.80510909930828
+  },
+  "semantics": {
+    "best_f1": "P(delay>=15min) threshold that maximizes F1 on the validation months (Jan-Feb 2026); used as the RED cutoff.",
+    "cheapest_cost": "P(delay>=15min) threshold that minimizes the stated cost metric (cost_missed_delay=1.0, cost_false_alarm=0.2) on validation; used as the ORANGE cutoff.",
+    "tiers": "green: score < cheapest_cost. orange: cheapest_cost <= score < best_f1. red: score >= best_f1. (Tier mapping is this export's own choice: the source freezes two thresholds, not three colors; README.md project_plan.md line 75 names the 3-color scheme without giving exact cutoffs.)",
+    "ece": "expected calibration error on validation.",
+    "precision/recall/f1/cost_per_1000": "computed at the cheapest_cost threshold."
+  },
+  "costs": {
+    "cost_missed_delay": 1.0,
+    "cost_false_alarm": 0.2
+  }
+}

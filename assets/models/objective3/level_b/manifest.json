@@ -1,0 +1,69 @@
+{
+  "generated_by": "backend/services/objective3/tools/export_level_b.py",
+  "source_runs": {
+    "xgboost": "main_2024_2025",
+    "fusion": "p4_cross_attention_s2026_v2"
+  },
+  "n_flights_xgboost_full_precision": 18937,
+  "n_flights_predictions_full_precision": 18937,
+  "fusion_embeddings": {
+    "n_flights": 18937,
+    "metar_unique": 7762,
+    "metar_dim": 384,
+    "taf_unique": 4961,
+    "taf_dim": 384,
+    "radar_unique": 5950,
+    "radar_dim": 512,
+    "present_share": {
+      "o_metar": 1.0,
+      "d_metar": 0.9996831599514179,
+      "o_taf": 1.0,
+      "d_taf": 0.9946137191741036,
+      "o_radar": 0.8431641759518403,
+      "d_radar": 0.820721339177272
+    }
+  },
+  "copied_files": {
+    "delay": {
+      "path": "xgb/delay.ubj",
+      "bytes": 24190921,
+      "sha256": "13db440ca0e4a3adb98d270a8c5feda0c6b98e8ec336be5729b372060eb4c978",
+      "source_path": "C:\\data\\flight-delay\\results\\main_2024_2025\\models\\delay.ubj",
+      "source_sha256": "13db440ca0e4a3adb98d270a8c5feda0c6b98e8ec336be5729b372060eb4c978"
+    },
+    "late15": {
+      "path": "xgb/late15.ubj",
+      "bytes": 6436740,
+      "sha256": "6d8bd84aaf3e9dbe8d2b8892ed17f1237e69e1db17f886b5b972042e67a3dfcd",
+      "source_path": "C:\\data\\flight-delay\\results\\main_2024_2025\\models\\late15.ubj",
+      "source_sha256": "6d8bd84aaf3e9dbe8d2b8892ed17f1237e69e1db17f886b5b972042e67a3dfcd"
+    },
+    "next_delay": {
+      "path": "xgb/next_delay.ubj",
+      "bytes": 22232292,
+      "sha256": "4807dac68ec200b18bb1cf6b4f967c63b6fb4cd7bc486a0f1ccb6fc7ad0b870f",
+      "source_path": "C:\\data\\flight-delay\\results\\main_2024_2025\\models\\next_delay.ubj",
+      "source_sha256": "4807dac68ec200b18bb1cf6b4f967c63b6fb4cd7bc486a0f1ccb6fc7ad0b870f"
+    },
+    "fusion_model_state_dict": {
+      "path": "fusion/model_state_dict.pt",
+      "bytes": 3882771,
+      "sha256": "45d38f5e2fe5bd30c71676c7a6f5ca7dbdc428b1b59cb9bf1c396a3ae9f01753",
+      "source_path": "C:\\data\\flight-delay\\results\\p4_cross_attention_s2026_v2\\model.pt",
+      "source_sha256": "0a1fb0ffa5b278df8e0b8c717dd37138af89f6c17bad01574c4ef0b4a1f112a7"
+    }
+  },
+  "phase4_freeze_source_sha256": {
+    "main_2024_2025/metrics.json": "625c32239065a8d009770fcfe78cda3a9d6c5152b2fabf9393bbf4e4ba91b7f3",
+    "main_2024_2025/settings.json": "b71ca76a9ba9542ae72fc74bdc2ddcda6e9d5817f8488196ca656104ea143dc7",
+    "main_2024_2025/inputs.json": "e98607209ae32312a748baa7d753e35f4b07716420726f5a7f64f6746d893381",
+    "main_2024_2025/models/delay.ubj": "13db440ca0e4a3adb98d270a8c5feda0c6b98e8ec336be5729b372060eb4c978",
+    "main_2024_2025/models/late15.ubj": "6d8bd84aaf3e9dbe8d2b8892ed17f1237e69e1db17f886b5b972042e67a3dfcd",
+    "main_2024_2025/models/next_delay.ubj": "4807dac68ec200b18bb1cf6b4f967c63b6fb4cd7bc486a0f1ccb6fc7ad0b870f",
+    "p4_cross_attention_s2026_v2/model.pt": "0a1fb0ffa5b278df8e0b8c717dd37138af89f6c17bad01574c4ef0b4a1f112a7",
+    "p4_cross_attention_s2026_v2/settings.json": "69cefe256c4ee33fea69d723ce3d948308d7c845d9276e278d48b38df28d556d",
+    "p4_cross_attention_s2026_v2/inputs.json": "63faf53d38cb2b8371670c4b630f534fe1a4bf5545144a76a5625eb0ae363cb7",
+    "p4_cross_attention_s2026_v2/metrics.json": "4a690a524edefcf4c653a59196a41cade086f9db173297f981fa67eeab27a444"
+  },
+  "total_bytes": 85976198
+}

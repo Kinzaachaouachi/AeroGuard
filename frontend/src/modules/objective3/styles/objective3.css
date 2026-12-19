@@ -1,0 +1,288 @@
+/* Objective 3 — all selectors scoped under .objective3 so nothing leaks into shared layout. */
+.objective3 {
+  color: var(--aero-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aero-space-6);
+}
+
+.objective3 .panel {
+  background: var(--aero-paper);
+  border: 1px solid var(--aero-border);
+  border-radius: var(--aero-radius);
+  padding: var(--aero-space-4) var(--aero-space-6);
+}
+
+.objective3 .panel-head h2 {
+  align-items: center;
+  display: flex;
+  font-size: 15px;
+  gap: var(--aero-space-2);
+  margin: 0 0 var(--aero-space-3);
+}
+
+.objective3-note {
+  color: var(--aero-muted);
+  font-size: 13px;
+  padding: var(--aero-space-2) 0;
+}
+
+.objective3-empty {
+  background: var(--aero-canvas);
+  border: 1px dashed var(--aero-border);
+  border-radius: var(--aero-radius);
+  color: var(--aero-muted);
+  font-size: 13px;
+  padding: var(--aero-space-3);
+}
+
+.objective3-status-block {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--aero-space-2);
+}
+
+.objective3-retry {
+  align-items: center;
+  background: var(--aero-paper);
+  border: 1px solid var(--aero-border);
+  border-radius: var(--aero-radius);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.objective3-status-ok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aero-space-2);
+}
+
+.objective3-pill {
+  align-items: center;
+  background: #eef5fa;
+  border: 1px solid var(--aero-border);
+  border-radius: 999px;
+  color: var(--aero-blue);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 6px;
+  padding: 5px 12px;
+}
+
+.objective3-pill-muted { background: var(--aero-canvas); color: var(--aero-muted); }
+.objective3-pill-level-b { background: #fdf2e3; border-color: #eee0c3; color: #936b1a; margin-bottom: var(--aero-space-2); }
+
+.objective3-unavailable p { color: var(--aero-muted); font-size: 13px; }
+.objective3-missing-list { color: var(--aero-muted); font-size: 12px; margin: 0 0 var(--aero-space-3); padding-left: 18px; }
+
+.objective3-day-grid,
+.objective3-airport-grid {
+  display: grid;
+  gap: var(--aero-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.objective3-day-card,
+.objective3-airport-card {
+  background: var(--aero-paper);
+  border: 1px solid var(--aero-border);
+  border-radius: var(--aero-radius);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--aero-space-3);
+  text-align: left;
+}
+
+.objective3-day-card:hover,
+.objective3-airport-card:hover { border-color: var(--aero-blue); }
+.objective3-day-card.is-selected,
+.objective3-airport-card.is-selected { border-color: var(--aero-blue); box-shadow: 0 0 0 2px rgba(40, 110, 158, 0.18); }
+
+.objective3-day-date { font-size: 13px; font-weight: 700; }
+.objective3-day-kind {
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 6px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+.objective3-day-kind-summer_storm { background: #fdecea; color: #b3261e; }
+.objective3-day-kind-radar_outage { background: #fdf2e3; color: #936b1a; }
+.objective3-day-kind-ordinary { background: var(--aero-canvas); color: var(--aero-muted); }
+.objective3-day-label { font-size: 13px; font-weight: 600; }
+.objective3-day-reason,
+.objective3-day-stats { color: var(--aero-muted); font-size: 12px; }
+
+.objective3-airport-code { font-size: 16px; font-weight: 700; }
+.objective3-airport-total { color: var(--aero-muted); font-size: 12px; }
+.objective3-airport-counts { display: flex; font-size: 12px; gap: var(--aero-space-2); }
+
+.objective3-tier-green { color: #1e7b34; }
+.objective3-tier-orange { color: #b3691a; }
+.objective3-tier-red { color: #b3261e; }
+.objective3-tier-unknown { color: var(--aero-muted); }
+
+.objective3-tier-badge {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  text-transform: uppercase;
+}
+.objective3-tier-badge.objective3-tier-green { background: #e9f7ee; }
+.objective3-tier-badge.objective3-tier-orange { background: #fdf2e3; }
+.objective3-tier-badge.objective3-tier-red { background: #fdecea; }
+
+.objective3-threshold-note { color: var(--aero-muted); font-size: 12px; }
+
+.objective3-flight-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aero-space-3);
+  justify-content: space-between;
+  margin-bottom: var(--aero-space-3);
+}
+
+.objective3-filter-group { display: flex; gap: 6px; }
+.objective3-filter-button {
+  background: var(--aero-paper);
+  border: 1px solid var(--aero-border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+.objective3-filter-button.is-active { background: var(--aero-blue); border-color: var(--aero-blue); color: #fff; }
+
+.objective3-search-field { display: flex; flex-direction: column; font-size: 12px; gap: 4px; }
+.objective3-search-field input {
+  border: 1px solid var(--aero-border);
+  border-radius: var(--aero-radius);
+  padding: 6px 10px;
+}
+
+.objective3-flight-rows { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.objective3-flight-row {
+  align-items: center;
+  background: var(--aero-paper);
+  border: 1px solid var(--aero-border);
+  border-left: 4px solid transparent;
+  border-radius: var(--aero-radius);
+  cursor: pointer;
+  display: grid;
+  gap: var(--aero-space-3);
+  grid-template-columns: 2fr 1fr auto auto;
+  padding: var(--aero-space-2) var(--aero-space-3);
+  text-align: left;
+  width: 100%;
+}
+.objective3-flight-row.objective3-tier-green { border-left-color: #1e7b34; }
+.objective3-flight-row.objective3-tier-orange { border-left-color: #b3691a; }
+.objective3-flight-row.objective3-tier-red { border-left-color: #b3261e; }
+.objective3-flight-row.is-selected { background: #eef5fa; }
+.objective3-flight-main { display: flex; flex-direction: column; font-size: 12px; gap: 2px; }
+.objective3-flight-main b { font-size: 13px; }
+.objective3-flight-tail { color: var(--aero-muted); font-size: 12px; }
+.objective3-flight-metric { color: var(--aero-muted); font-size: 12px; white-space: nowrap; }
+
+.objective3-detail { display: flex; flex-direction: column; gap: var(--aero-space-4); }
+.objective3-detail-head { align-items: center; display: flex; gap: var(--aero-space-3); justify-content: space-between; }
+.objective3-detail-head h3 { font-size: 15px; margin: 0; }
+
+.objective3-metric-grid {
+  display: grid;
+  gap: var(--aero-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin: var(--aero-space-3) 0;
+}
+.objective3-metric { background: var(--aero-canvas); border-radius: var(--aero-radius); padding: var(--aero-space-2) var(--aero-space-3); }
+.objective3-metric-label { color: var(--aero-muted); display: block; font-size: 11px; text-transform: uppercase; }
+.objective3-metric-value { display: block; font-size: 16px; font-weight: 700; }
+
+.objective3-compare-table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.objective3-compare-table th,
+.objective3-compare-table td { border-bottom: 1px solid var(--aero-border); padding: 6px 8px; text-align: left; }
+.objective3-production-row { background: #eef5fa; font-weight: 600; }
+
+.objective3-actual-flag { color: var(--aero-muted); font-size: 11px; font-weight: 400; text-transform: none; }
+
+.objective3-chart-wrap { margin-top: var(--aero-space-2); }
+
+.objective3-reasons-list { display: flex; flex-direction: column; gap: var(--aero-space-2); list-style: none; margin: 0; padding: 0; }
+.objective3-reasons-list li {
+  align-items: center;
+  display: grid;
+  font-size: 12px;
+  gap: var(--aero-space-2);
+  grid-template-columns: 1.2fr 1fr 2fr auto;
+}
+.objective3-reason-bar { background: var(--aero-muted); border-radius: 4px; height: 8px; }
+.objective3-reason-raises .objective3-reason-bar { background: #b3261e; }
+.objective3-reason-lowers .objective3-reason-bar { background: #1e7b34; }
+
+.objective3-weather-grid { display: grid; gap: var(--aero-space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.objective3-weather-bucket { margin-bottom: var(--aero-space-3); }
+.objective3-weather-bucket h5 { align-items: center; display: flex; font-size: 12px; gap: 4px; margin: 0 0 4px; text-transform: uppercase; }
+.objective3-weather-bucket-summary { color: var(--aero-muted); font-weight: 400; text-transform: none; }
+.objective3-weather-bucket dl { display: grid; font-size: 12px; gap: 4px 8px; grid-template-columns: auto 1fr; margin: 0; }
+.objective3-weather-bucket dt { color: var(--aero-muted); font-weight: 700; }
+.objective3-radar-outage { color: #b3261e; }
+.objective3-radar-outage h5 { font-weight: 700; }
+
+.objective3-recompute-block { margin: var(--aero-space-2) 0 var(--aero-space-3); }
+.objective3-recompute-button { align-items: center; display: inline-flex; gap: 6px; }
+.objective3-recompute-result { margin-top: var(--aero-space-2); }
+.objective3-recompute-result p { font-size: 12px; margin: 0 0 var(--aero-space-2); }
+.objective3-recompute-result.is-matched p { color: #1e7b34; }
+.objective3-recompute-result.is-mismatched p { color: #b3261e; }
+.objective3-diff-details { font-size: 12px; margin-top: var(--aero-space-2); }
+.objective3-diff-details summary { cursor: pointer; }
+.objective3-diff-list { color: var(--aero-muted); list-style: none; margin: var(--aero-space-2) 0 0; padding: 0; }
+.objective3-diff-list li { padding: 2px 0; }
+
+.objective3-explain-actions { display: flex; gap: var(--aero-space-2); }
+.objective3-primary,
+.objective3-secondary {
+  border-radius: var(--aero-radius);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.objective3-primary { background: var(--aero-blue); border: 1px solid var(--aero-blue); color: #fff; }
+.objective3-secondary { background: var(--aero-paper); border: 1px solid var(--aero-border); }
+.objective3-primary:disabled,
+.objective3-secondary:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.objective3-explain-result { margin-top: var(--aero-space-3); }
+.objective3-explain-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--aero-space-2); }
+.objective3-source-badge { border-radius: 999px; font-size: 11px; font-weight: 700; padding: 3px 10px; text-transform: uppercase; }
+.objective3-source-llm { background: #eef5fa; color: var(--aero-blue); }
+.objective3-source-template { background: var(--aero-canvas); color: var(--aero-muted); }
+.objective3-fallback-badge,
+.objective3-cached-badge {
+  align-items: center;
+  background: #fdf2e3;
+  border-radius: 999px;
+  color: #936b1a;
+  display: inline-flex;
+  font-size: 11px;
+  gap: 4px;
+  padding: 3px 10px;
+}
+.objective3-explain-text { font-size: 13px; line-height: 1.6; }
+.objective3-number-check { border-radius: var(--aero-radius); font-size: 12px; padding: var(--aero-space-2) var(--aero-space-3); }
+.objective3-number-check.is-passed { background: #e9f7ee; color: #1e7b34; }
+.objective3-number-check.is-failed { background: #fdecea; color: #b3261e; }
+
+@media (max-width: 720px) {
+  .objective3-flight-row { grid-template-columns: 1fr; }
+  .objective3-flight-metric,
+  .objective3-flight-tail { text-align: left; white-space: normal; }
+}

@@ -1,0 +1,232 @@
+{
+  "source": "C:\\data\\flight-delay\\results\\phase4_freeze.json",
+  "created": "2026-12-01 10:52:55",
+  "fusion_rule_sha256": "2bde682f5ebe7a3a91818340544003ae2b00f550ac700e9b3eb52ba131dbd8a8",
+  "production": {
+    "run": "p4_average_xgb_cross_attention_s2026_v2",
+    "family": "phase4_production",
+    "model": "average",
+    "label": "Average of XGBoost and the fusion",
+    "production": true,
+    "thresholds": {
+      "best_f1": 0.2951408848166466,
+      "cheapest_cost": 0.15030598640441895,
+      "ece": 0.007157769026385552,
+      "precision": 0.5784235995297592,
+      "recall": 0.59358911411938,
+      "f1": 0.585908238079743,
+      "cost_per_1000": 94.80510909930828
+    },
+    "settings": {
+      "weights": {
+        "xgboost": 0.5,
+        "fusion": 0.5
+      },
+      "sources": [
+        "main_2024_2025:xgboost",
+        "p4_cross_attention_s2026_v2"
+      ]
+    },
+    "needs": [
+      "main_2024_2025:xgboost",
+      "p4_cross_attention_s2026_v2"
+    ]
+  },
+  "relevant_models": [
+    {
+      "run": "main_2024_2025",
+      "model": "constant",
+      "files": {
+        "metrics.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\metrics.json",
+          "bytes": 34425,
+          "sha256": "625c32239065a8d009770fcfe78cda3a9d6c5152b2fabf9393bbf4e4ba91b7f3"
+        },
+        "settings.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\settings.json",
+          "bytes": 1708,
+          "sha256": "b71ca76a9ba9542ae72fc74bdc2ddcda6e9d5817f8488196ca656104ea143dc7"
+        },
+        "inputs.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\inputs.json",
+          "bytes": 14917,
+          "sha256": "e98607209ae32312a748baa7d753e35f4b07716420726f5a7f64f6746d893381"
+        }
+      },
+      "thresholds": {
+        "best_f1": 0.23064881563186646,
+        "cheapest_cost": 0.23064881563186646,
+        "ece": 0.016814771368204307,
+        "precision": 0.21383404426366215,
+        "recall": 1.0,
+        "f1": 0.3523283026608114,
+        "cost_per_1000": 157.2331911472676
+      }
+    },
+    {
+      "run": "main_2024_2025",
+      "model": "naive_upstream",
+      "files": {
+        "metrics.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\metrics.json",
+          "bytes": 34425,
+          "sha256": "625c32239065a8d009770fcfe78cda3a9d6c5152b2fabf9393bbf4e4ba91b7f3"
+        },
+        "settings.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\settings.json",
+          "bytes": 1708,
+          "sha256": "b71ca76a9ba9542ae72fc74bdc2ddcda6e9d5817f8488196ca656104ea143dc7"
+        },
+        "inputs.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\inputs.json",
+          "bytes": 14917,
+          "sha256": "e98607209ae32312a748baa7d753e35f4b07716420726f5a7f64f6746d893381"
+        }
+      },
+      "thresholds": {
+        "best_f1": 0.0,
+        "cheapest_cost": 0.0,
+        "ece": null,
+        "precision": 0.3148054716243105,
+        "recall": 0.7790138177737251,
+        "f1": 0.44840645010214547,
+        "cost_per_1000": 119.76866267105824
+      }
+    },
+    {
+      "run": "main_2024_2025",
+      "model": "naive_buffer",
+      "files": {
+        "metrics.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\metrics.json",
+          "bytes": 34425,
+          "sha256": "625c32239065a8d009770fcfe78cda3a9d6c5152b2fabf9393bbf4e4ba91b7f3"
+        },
+        "settings.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\settings.json",
+          "bytes": 1708,
+          "sha256": "b71ca76a9ba9542ae72fc74bdc2ddcda6e9d5817f8488196ca656104ea143dc7"
+        },
+        "inputs.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\inputs.json",
+          "bytes": 14917,
+          "sha256": "e98607209ae32312a748baa7d753e35f4b07716420726f5a7f64f6746d893381"
+        }
+      },
+      "thresholds": {
+        "best_f1": 0.0,
+        "cheapest_cost": 0.0,
+        "ece": null,
+        "precision": 0.21383404426366215,
+        "recall": 1.0,
+        "f1": 0.3523283026608114,
+        "cost_per_1000": 157.2331911472676
+      }
+    },
+    {
+      "run": "main_2024_2025",
+      "model": "xgboost",
+      "files": {
+        "metrics.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\metrics.json",
+          "bytes": 34425,
+          "sha256": "625c32239065a8d009770fcfe78cda3a9d6c5152b2fabf9393bbf4e4ba91b7f3"
+        },
+        "settings.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\settings.json",
+          "bytes": 1708,
+          "sha256": "b71ca76a9ba9542ae72fc74bdc2ddcda6e9d5817f8488196ca656104ea143dc7"
+        },
+        "inputs.json": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\inputs.json",
+          "bytes": 14917,
+          "sha256": "e98607209ae32312a748baa7d753e35f4b07716420726f5a7f64f6746d893381"
+        },
+        "models/delay.ubj": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\models\\delay.ubj",
+          "bytes": 24190921,
+          "sha256": "13db440ca0e4a3adb98d270a8c5feda0c6b98e8ec336be5729b372060eb4c978"
+        },
+        "models/late15.ubj": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\models\\late15.ubj",
+          "bytes": 6436740,
+          "sha256": "6d8bd84aaf3e9dbe8d2b8892ed17f1237e69e1db17f886b5b972042e67a3dfcd"
+        },
+        "models/next_delay.ubj": {
+          "path": "C:\\data\\flight-delay\\results\\main_2024_2025\\models\\next_delay.ubj",
+          "bytes": 22232292,
+          "sha256": "4807dac68ec200b18bb1cf6b4f967c63b6fb4cd7bc486a0f1ccb6fc7ad0b870f"
+        }
+      },
+      "thresholds": {
+        "best_f1": 0.300866961479187,
+        "cheapest_cost": 0.16658447682857513,
+        "ece": 0.006021457523588197,
+        "precision": 0.5752814194990324,
+        "recall": 0.5921722662551729,
+        "f1": 0.5836046535741689,
+        "cost_per_1000": 95.58863231403322
+      }
+    },
+    {
+      "run": "p4_average_xgb_cross_attention_s2026_v2",
+      "model": "average",
+      "files": {
+        "metrics.json": {
+          "path": "C:\\data\\flight-delay\\results\\p4_average_xgb_cross_attention_s2026_v2\\metrics.json",
+          "bytes": 6934,
+          "sha256": "d4356d997980e88a0523c41039530ce72a5ccbd87adb0dd2312a6805e9a06e1d"
+        },
+        "settings.json": {
+          "path": "C:\\data\\flight-delay\\results\\p4_average_xgb_cross_attention_s2026_v2\\settings.json",
+          "bytes": 829,
+          "sha256": "e751d8e6ad5083eca5882b173e84f62eaa2d04ed019560f45b3eceaabeaac3fd"
+        }
+      },
+      "thresholds": {
+        "best_f1": 0.2951408848166466,
+        "cheapest_cost": 0.15030598640441895,
+        "ece": 0.007157769026385552,
+        "precision": 0.5784235995297592,
+        "recall": 0.59358911411938,
+        "f1": 0.585908238079743,
+        "cost_per_1000": 94.80510909930828
+      }
+    },
+    {
+      "run": "p4_cross_attention_s2026_v2",
+      "model": "fusion",
+      "files": {
+        "model.pt": {
+          "path": "C:\\data\\flight-delay\\results\\p4_cross_attention_s2026_v2\\model.pt",
+          "bytes": 3877564,
+          "sha256": "0a1fb0ffa5b278df8e0b8c717dd37138af89f6c17bad01574c4ef0b4a1f112a7"
+        },
+        "settings.json": {
+          "path": "C:\\data\\flight-delay\\results\\p4_cross_attention_s2026_v2\\settings.json",
+          "bytes": 4700,
+          "sha256": "69cefe256c4ee33fea69d723ce3d948308d7c845d9276e278d48b38df28d556d"
+        },
+        "inputs.json": {
+          "path": "C:\\data\\flight-delay\\results\\p4_cross_attention_s2026_v2\\inputs.json",
+          "bytes": 40394,
+          "sha256": "63faf53d38cb2b8371670c4b630f534fe1a4bf5545144a76a5625eb0ae363cb7"
+        },
+        "metrics.json": {
+          "path": "C:\\data\\flight-delay\\results\\p4_cross_attention_s2026_v2\\metrics.json",
+          "bytes": 8713,
+          "sha256": "4a690a524edefcf4c653a59196a41cade086f9db173297f981fa67eeab27a444"
+        }
+      },
+      "thresholds": {
+        "best_f1": 0.2858918011188507,
+        "cheapest_cost": 0.15393655002117157,
+        "ece": 0.013169359280540818,
+        "precision": 0.5732560030353949,
+        "recall": 0.5934488321526268,
+        "f1": 0.5831776731618888,
+        "cost_per_1000": 95.66242508234193
+      }
+    }
+  ]
+}

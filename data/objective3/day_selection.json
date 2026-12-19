@@ -1,0 +1,20 @@
+{
+  "storm": "2026-08-14",
+  "outage": "2026-04-02",
+  "ordinary": "2026-06-10",
+  "justification": {
+    "storm_day": {
+      "date": "2026-08-14",
+      "reason": "summer day (Jun-Aug 2026) with the highest origin-storm-flight share among test months: 58.0% of hub departures flew on an origin METAR thunderstorm day (aux_origin_storm_day), with a late(>=15min) rate of 37.0% vs a 26.4% test-period median across 6464 hub-origin flights."
+    },
+    "outage_day": {
+      "date": "2026-04-02",
+      "reason": "day inside the documented April 2026 radar gap (19 hourly national radar images missing on the IEM server, 2026-04-01 20:00 -> 04-02 14:00 UTC, docs/results.md section 'The April 2026 radar gap'); on this date 35.8% of hub-origin flights have x_o_radar_n_frames == 0 (no usable origin radar frame) out of 6224 flights."
+    },
+    "ordinary_day": {
+      "date": "2026-06-10",
+      "reason": "test-month day whose late(>=15min) rate (26.5%) is closest to the test-period median (26.4%) across 6249 hub-origin flights, with a storm-day share of 12.9% (near-typical, non-storm, non-outage day)."
+    },
+    "test_period_median_late_rate": 0.26402821901413154
+  }
+}
