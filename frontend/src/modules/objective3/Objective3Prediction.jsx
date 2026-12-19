@@ -9,6 +9,7 @@ import { Card, ErrorMessage } from '../../shared/components/index.js';
 import { objective3Requests } from './requests.js';
 import {
   buildChainSeries, explainSourceLabel, fallbackReasonLabel, filterFlights, formatMinutes,
+  formatReasonLabel, formatReasonValue,
   formatNextLegRoute, formatPercent, formatSchedTime,
   initialObjective3State, isRadarOutage, objective3Reducer, radarStatusSummary,
   recomputedDiffRows, sortFlightsByDeparture, tierClass, tierLabel, weatherFieldRows,
@@ -396,7 +397,7 @@ function FlightDetail({ detailState, explainState, recomputeState, onRetry, onEx
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="label" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} label={{ value: 'Delay (min)', angle: -90, position: 'insideLeft', fontSize: 12 }} />
-                <Tooltip />
+                <Tooltip cursor={{ fill: 'rgba(40, 110, 158, 0.06)' }} />
                 <Legend />
                 <Bar dataKey="actualDelayMin" name="Actual delay" fill="#286e9e" />
                 <Bar dataKey="predictedDelayMin" name="Predicted delay" fill="#d18b19" />
@@ -412,8 +413,8 @@ function FlightDetail({ detailState, explainState, recomputeState, onRetry, onEx
           <ul className="objective3-reasons-list">
             {topReasons.map(reason => (
               <li key={reason.feature} className={reason.direction === 'raises' ? 'objective3-reason-raises' : 'objective3-reason-lowers'}>
-                <span className="objective3-reason-label">{reason.label}</span>
-                <span className="objective3-reason-value">{reason.value === null || reason.value === undefined || reason.value === '' ? 'Value: no data for this flight' : `Value: ${reason.value}`}</span>
+                <span className="objective3-reason-label">{formatReasonLabel(reason.label)}</span>
+                <span className="objective3-reason-value">{reason.value === null || reason.value === undefined || reason.value === '' ? 'Value: no data for this flight' : `Value: ${formatReasonValue(reason.value)}`}</span>
                 <span className="objective3-reason-bar" style={{ width: `${Math.min(100, Math.abs(reason.contribution_min) * 10)}%` }} />
                 <span className="objective3-reason-contribution" title="How much this factor moves the predicted delay compared with an average flight">{formatMinutes(reason.contribution_min)} ({reason.direction} the prediction)</span>
               </li>

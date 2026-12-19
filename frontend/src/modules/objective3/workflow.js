@@ -309,9 +309,26 @@ export function weatherFieldRows(bucket) {
 
 function formatWeatherValue({ unit, value }) {
   if (unit === 'bool') return value ? 'Yes' : 'No';
+  // "count (of 3 expected)" reads oddly next to a number; show it as "3 of 3".
+  const expected = typeof unit === 'string' ? unit.match(/^count \(of (\d+) expected\)$/) : null;
+  if (expected && typeof value === 'number') return `${value} of ${expected[1]}`;
   if (typeof value === 'number') {
     const rounded = Number.isInteger(value) ? value : Math.round(value * 1000) / 1000;
     return unit ? `${rounded} ${unit}` : String(rounded);
   }
+  return String(value);
+}
+
+// Display-only tidy-ups for the "Top contributing factors" list. The backend labels stay
+// as they are (the explanation check relies on them); only what the page shows changes.
+// "Origin Radar radar echo coverage" -> "Origin Radar echo coverage".
+export function formatReasonLabel(label) {
+  if (typeof label !== 'string') return label;
+  return label.replace(/\b(\w+) \1\b/gi, '$1');
+}
+
+// Factor values can carry many decimals (e.g. 4.242622); show at most 2.
+export function formatReasonValue(value) {
+  if (typeof value === 'number' && !Number.isInteger(value)) return String(Math.round(value * 100) / 100);
   return String(value);
 }
