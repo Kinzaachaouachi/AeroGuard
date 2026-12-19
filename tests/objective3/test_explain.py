@@ -358,3 +358,48 @@ def test_cache_is_separate_for_template_fallback_and_llm_success(monkeypatch, no
     second = explain.generate_explanation("FK7", detail)
     assert second["cached"] is True
     assert second["source"] == "template"
+
+
+def test_delay_factor_described_as_minutes_early_is_accepted():
+    # A factor that is itself a delay in minutes ("Previous leg departure delay
+    # (minutes) (value -6.0)") may be written as "6.0 minutes early"; a minutes
+    # quantity with the wrong direction is still rejected.
+    from backend.services.objective3 import explain
+    payload = {
+        "departure_delay_min": -1.5,
+        "next_leg": {"predicted_delay_min": -4.9},
+        "top_reasons": [
+            "Previous leg departure delay (minutes) (value -6.0) lowers the prediction by 3.3 minutes",
+        ],
+    }
+    assert explain._binding_violations("The previous leg departed 6.0 minutes early.", payload) == []
+    assert explain._binding_violations("The previous leg departed 6.0 minutes late.", payload) != []
+    assert explain._binding_violations("The flight departs 4.7 minutes early.", payload) != []
+
+
+def test_llm_text_from_flight_f9_2746_passes_the_check():
+    # Real Groq output for 2026-04-02|F9|2746|DEN|TPA|0013 that used to be refused
+    # only because "6.0" (the previous leg's -6.0 min) was written as a magnitude.
+    from backend.services.objective3 import explain
+    payload = {
+        "flight": "F92746 DEN-TPA", "alert_tier": "orange",
+        "departure_delay_min": -1.5, "departure_delay_abs_min": 1.5, "departure_direction": "early",
+        "p_delay_15_pct": 24, "predicted_delay_min": -1.5,
+        "next_leg": {"route": "TPA-PHL", "predicted_delay_min": -4.9,
+                     "predicted_delay_abs_min": 4.9, "predicted_delay_direction": "early"},
+        "top_reasons": [
+            "Previous leg departure delay (minutes) (value -6.0) lowers the prediction by 3.3 minutes",
+            "Share of late flights in the local network (value 0.3) raises the prediction by 2.3 minutes",
+        ],
+        "weather_summary": "Origin weather: wind 4 kt, visibility 10.0 sm, ceiling 8000 ft, no usable radar frames; destination weather: wind 5 kt, gusting 19 kt, visibility 10.0 sm, no usable radar frames.",
+    }
+    text = (
+        "The flight is predicted to depart 1.5 minutes early, with a 24 % chance of a 15\u2011minute\u2011or\u2011more delay. "
+        "The next leg, TPA\u2011PHL, is expected to depart 4.9 minutes early. "
+        "The prediction was lowered by 3.3 minutes because the previous leg departed 6.0 minutes early, "
+        "and it was raised by 2.3 minutes due to a 0.3 share of late flights in the local network. "
+        "Weather at both origin and destination shows moderate wind and good visibility, with no usable radar frames."
+    )
+    assert explain.check_explanation(text, payload)["passed"] is True
+    # The same sentence with the wrong direction is still refused.
+    assert explain.check_explanation(text.replace("6.0 minutes early", "6.0 minutes late"), payload)["passed"] is False
