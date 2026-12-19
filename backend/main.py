@@ -7,6 +7,7 @@ from threading import RLock
 from backend.services.objective2.service import InvestigationService
 from backend.services.objective1.router import router as objective1_router
 from backend.services.objective2.router import router as objective2_router
+from backend.services.objective3.router import router as objective3_router
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
@@ -21,6 +22,7 @@ app = FastAPI(title="AERO Investigation Support API", version="1.0.0", descripti
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(objective1_router)
 app.include_router(objective2_router)
+app.include_router(objective3_router)
 
 
 class LazyInvestigationService:

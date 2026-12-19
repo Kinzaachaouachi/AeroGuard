@@ -77,12 +77,13 @@ test('historical accident case view renders profile, analysis, and evidence sect
   assert.match(html, /Official NTSB findings/);
 });
 
-test('project home represents six objectives without inventing scopes for objectives 3–6', () => {
+test('project home represents six objectives without inventing scopes for objectives 4–6', () => {
   const html = renderToStaticMarkup(React.createElement(HomePage, { onNavigate() {}, serviceStatus: 'available' }));
   assert.match(html, /AEROguard/);
   assert.match(html, /Pilot State &amp; Behavioral Analysis/);
   assert.match(html, /Historical Aviation Accident Investigation/);
-  for (const number of [3, 4, 5, 6]) {
+  assert.match(html, /Flight Delay &amp; Propagation/);
+  for (const number of [4, 5, 6]) {
     assert.match(html, new RegExp(`Objective ${number}`));
   }
   assert.match(html, /scope and objective title have not yet been documented/);

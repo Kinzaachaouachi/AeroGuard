@@ -1,0 +1,62 @@
+{
+  "generated_by": "backend/services/objective3/tools/export_bundle.py",
+  "chosen_dates": {
+    "storm": "2026-08-14",
+    "outage": "2026-04-02",
+    "ordinary": "2026-06-10",
+    "justification": {
+      "storm_day": {
+        "date": "2026-08-14",
+        "reason": "summer day (Jun-Aug 2026) with the highest origin-storm-flight share among test months: 58.0% of hub departures flew on an origin METAR thunderstorm day (aux_origin_storm_day), with a late(>=15min) rate of 37.0% vs a 26.4% test-period median across 6464 hub-origin flights."
+      },
+      "outage_day": {
+        "date": "2026-04-02",
+        "reason": "day inside the documented April 2026 radar gap (19 hourly national radar images missing on the IEM server, 2026-04-01 20:00 -> 04-02 14:00 UTC, docs/results.md section 'The April 2026 radar gap'); on this date 35.8% of hub-origin flights have x_o_radar_n_frames == 0 (no usable origin radar frame) out of 6224 flights."
+      },
+      "ordinary_day": {
+        "date": "2026-06-10",
+        "reason": "test-month day whose late(>=15min) rate (26.5%) is closest to the test-period median (26.4%) across 6249 hub-origin flights, with a storm-day share of 12.9% (near-typical, non-storm, non-outage day)."
+      },
+      "test_period_median_late_rate": 0.26402821901413154
+    }
+  },
+  "files": {
+    "data/objective3/chains.json": {
+      "bytes": 14393304,
+      "sha256": "efadaf91b0916def723a8c70540ee0195c97ea5910300c0fe9a878b2c91f56a1"
+    },
+    "data/objective3/day_selection.json": {
+      "bytes": 1195,
+      "sha256": "3795fd0f046247edb47e32317a8ab2e96014afd2b24bdabde3113b1268dbb8bf"
+    },
+    "data/objective3/flights.csv": {
+      "bytes": 7990434,
+      "sha256": "2c8230963d15936325fe180a72fcc8f477e74e06ecd365c68a235fc80088b637"
+    },
+    "data/objective3/weather_readable.csv": {
+      "bytes": 6180495,
+      "sha256": "524a2183f706b240b41b40ccb6b5fdf5bdc2184189deece7e4dd34becfc6a786"
+    },
+    "data/objective3/xgboost_contribs.json": {
+      "bytes": 11154745,
+      "sha256": "d25c53ce972a3c7f9c98b0cc6052ce24523687b51a7a3622210cd787f281d082"
+    },
+    "data/objective3/xgboost_feature_order.json": {
+      "bytes": 9636,
+      "sha256": "b26684e49ebae057ebbe9291f6ead8ddaf83ba44931a2d1da99a365d3ae8d80c"
+    },
+    "data/objective3/xgboost_features.csv": {
+      "bytes": 10553464,
+      "sha256": "507faebd2d0058f948a0a76adc8e97ac431f5701f65ab27799574760fcae66da"
+    },
+    "assets/models/objective3/manifest_hashes.json": {
+      "bytes": 8614,
+      "sha256": "f515d688b62372b53ae647d7a7ff590d161fc6744d209661556385c5acdad064"
+    },
+    "assets/models/objective3/thresholds.json": {
+      "bytes": 1195,
+      "sha256": "1475fb532120e02c30e346b4c7c56b49b92a5b0a9fc6acfb6bf9a603f1f0def4"
+    }
+  },
+  "total_bytes_before_readme": 50293082
+}

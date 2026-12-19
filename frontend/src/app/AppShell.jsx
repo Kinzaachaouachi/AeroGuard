@@ -1,14 +1,15 @@
 import React from 'react';
-import { Activity, ArrowUpRight, BookOpen, Compass, Plane, Search, ShieldCheck } from 'lucide-react';
+import { Activity, ArrowUpRight, BookOpen, Compass, Plane, Radar, Search, ShieldCheck } from 'lucide-react';
 
 const navigation = [
   { id: 'home', label: 'Project home', icon: Compass, group: 'Workspace' },
   { id: 'objective1', label: 'Pilot state analysis', icon: Activity, group: 'Research objectives' },
   { id: 'historical', label: 'NTSB case investigation', icon: Search, group: 'Research objectives' },
   { id: 'narrative', label: 'Narrative review', icon: BookOpen, group: 'Research objectives' },
+  { id: 'objective3', label: 'Flight delay & propagation', icon: Radar, group: 'Research objectives' },
 ];
 
-const pendingObjectives = [3, 4, 5, 6];
+const pendingObjectives = [4, 5, 6];
 
 export default function AppShell({ page, onNavigate, serviceStatus, children }) {
   const current = navigation.find(item => item.id === page) || navigation[0];
@@ -24,7 +25,7 @@ export default function AppShell({ page, onNavigate, serviceStatus, children }) 
         </div>
         <div className="nav-group"><span className="nav-caption">RESEARCH OBJECTIVES</span>
           <nav aria-label="Implemented research objectives">{navigation.filter(item => item.group === 'Research objectives').map(item => <NavItem key={item.id} item={item} active={page === item.id} onNavigate={onNavigate}/>)}</nav>
-          <div className="nav-pending" aria-label="Objectives 3 through 6 are awaiting scope definition">
+          <div className="nav-pending" aria-label="Objectives 4 through 6 are awaiting scope definition">
             {pendingObjectives.map(number => <div key={number} className="nav-item nav-item-pending" title={`Objective ${number}: scope not documented`}><span className="nav-number">0{number}</span><span>Objective {number}</span><span className="nav-soon">PENDING</span></div>)}
           </div>
         </div>
