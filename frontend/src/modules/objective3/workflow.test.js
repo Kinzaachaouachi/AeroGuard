@@ -5,6 +5,7 @@ import {
   formatNextLegRoute, formatPercent, formatSchedTime,
   hasRecomputedInference, initialObjective3State, isRadarOutage, objective3Reducer, radarStatusSummary,
   recomputedDiffRows, sortFlightsByDeparture, tierClass, tierLabel, weatherFieldRows,
+  formatReasonLabel, formatReasonValue,
 } from './workflow.js';
 
 test('status, days, airports, flights, detail and explain transition loading -> loaded', () => {
@@ -293,4 +294,19 @@ test('hasRecomputedInference reflects the inference.recomputed field', () => {
   assert.equal(hasRecomputedInference({ inference: { recomputed: { matches_frozen: true } } }), true);
   assert.equal(hasRecomputedInference({ inference: { recomputed: null } }), false);
   assert.equal(hasRecomputedInference(null), false);
+});
+
+test('weatherFieldRows shows radar frame counts as "N of 3"', () => {
+  const rows = weatherFieldRows({
+    n_frames: { label: 'Usable radar frames (of 3)', unit: 'count (of 3 expected)', value: 3 },
+  });
+  assert.equal(rows[0].value, '3 of 3');
+});
+
+test('formatReasonLabel drops a repeated word and formatReasonValue keeps 2 decimals', () => {
+  assert.equal(formatReasonLabel('Origin Radar radar echo coverage >=20 dBZ (% of pixels)'), 'Origin Radar echo coverage >=20 dBZ (% of pixels)');
+  assert.equal(formatReasonLabel('Previous leg departure delay (minutes)'), 'Previous leg departure delay (minutes)');
+  assert.equal(formatReasonValue(4.242622), '4.24');
+  assert.equal(formatReasonValue(-6), '-6');
+  assert.equal(formatReasonValue('VFR'), 'VFR');
 });
