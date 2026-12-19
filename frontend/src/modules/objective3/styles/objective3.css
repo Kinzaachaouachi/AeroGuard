@@ -286,3 +286,77 @@
   .objective3-flight-metric,
   .objective3-flight-tail { text-align: left; white-space: normal; }
 }
+
+/* Side pop-ups: the day details and the "?" text float beside their element on hover or focus. */
+.objective3-popover {
+  background: #ffffff;
+  border: 1px solid var(--aero-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(23, 44, 63, 0.16);
+  color: #34495c;
+  font-size: 13px;
+  font-weight: 400;
+  left: calc(100% + 12px);
+  letter-spacing: normal;
+  line-height: 1.5;
+  opacity: 0;
+  padding: 12px 14px;
+  pointer-events: none;
+  position: absolute;
+  text-align: left;
+  text-transform: none;
+  top: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  visibility: hidden;
+  width: 280px;
+  z-index: 20;
+}
+.objective3-popover::before {
+  border-bottom: 7px solid transparent;
+  border-right: 7px solid #ffffff;
+  border-top: 7px solid transparent;
+  content: "";
+  filter: drop-shadow(-1px 0 0 var(--aero-border));
+  left: -7px;
+  position: absolute;
+  top: 16px;
+}
+
+.objective3-day-card { position: relative; }
+.objective3-day-details { display: flex; flex-direction: column; gap: 6px; }
+.objective3-day-card:hover .objective3-day-details,
+.objective3-day-card:focus-visible .objective3-day-details,
+.objective3-help:hover .objective3-popover,
+.objective3-help:focus-visible .objective3-popover { opacity: 1; transform: translateX(0); visibility: visible; }
+
+/* The last day card sits at the right edge, so its pop-up opens on the left side. */
+.objective3-day-card:last-child .objective3-day-details { left: auto; right: calc(100% + 12px); }
+.objective3-day-card:last-child .objective3-day-details::before {
+  border-left: 7px solid #ffffff;
+  border-right: 0;
+  filter: drop-shadow(1px 0 0 var(--aero-border));
+  left: auto;
+  right: -7px;
+}
+
+/* Small "?" next to the page title. */
+.objective3-intro h1 { align-items: center; display: flex; gap: 10px; }
+.objective3-help {
+  align-items: center;
+  border: 1px solid var(--aero-border);
+  border-radius: 50%;
+  color: var(--aero-muted);
+  cursor: help;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  height: 20px;
+  justify-content: center;
+  letter-spacing: normal;
+  position: relative;
+  width: 20px;
+}
+.objective3-help .objective3-popover { top: -10px; }
+.objective3-help:hover,
+.objective3-help:focus-visible { border-color: var(--aero-blue); color: var(--aero-blue); }

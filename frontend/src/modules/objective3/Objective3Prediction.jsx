@@ -5,7 +5,7 @@ import {
 import {
   Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
-import { Card, ErrorMessage, PageIntro } from '../../shared/components/index.js';
+import { Card, ErrorMessage } from '../../shared/components/index.js';
 import { objective3Requests } from './requests.js';
 import {
   buildChainSeries, explainSourceLabel, fallbackReasonLabel, filterFlights, formatMinutes,
@@ -22,10 +22,17 @@ const TIER_FILTERS = [
   { value: 'green', label: 'Green' },
 ];
 
+const INTRO_HELP = 'Replays frozen predictions from the production model (an equal-weight average of an XGBoost regressor and a cross-attention fusion network) over three recorded test days. Research prototype only — not an operational delay system.';
+
 export function Objective3Prediction() {
   const [state, dispatch] = useReducer(objective3Reducer, initialObjective3State);
   const mounted = useRef(true);
-  useEffect(() => () => { mounted.current = false; }, []);
+  const selectedKeyRef = useRef(null);
+  selectedKeyRef.current = state.selectedFlightKey;
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   const loadStatus = useCallback(() => {
     const controller = new AbortController();
@@ -60,7 +67,7 @@ export function Objective3Prediction() {
       .then(payload => { if (mounted.current) dispatch({ type: 'AIRPORTS_LOADED', payload }); })
       .catch(error => { if (mounted.current) dispatch({ type: 'AIRPORTS_ERROR', error }); });
     return () => controller.abort();
-  }, [state.selectedDay]);
+  }, [state.selectedDay, state.reload.airports]);
 
   useEffect(() => {
     if (!state.selectedDay || !state.selectedAirport) return undefined;
@@ -70,7 +77,7 @@ export function Objective3Prediction() {
       .then(payload => { if (mounted.current) dispatch({ type: 'FLIGHTS_LOADED', payload }); })
       .catch(error => { if (mounted.current) dispatch({ type: 'FLIGHTS_ERROR', error }); });
     return () => controller.abort();
-  }, [state.selectedDay, state.selectedAirport]);
+  }, [state.selectedDay, state.selectedAirport, state.reload.flights]);
 
   useEffect(() => {
     if (!state.selectedFlightKey) return undefined;
@@ -80,22 +87,26 @@ export function Objective3Prediction() {
       .then(payload => { if (mounted.current) dispatch({ type: 'DETAIL_LOADED', payload }); })
       .catch(error => { if (mounted.current) dispatch({ type: 'DETAIL_ERROR', error }); });
     return () => controller.abort();
-  }, [state.selectedFlightKey]);
+  }, [state.selectedFlightKey, state.reload.detail]);
 
   const requestExplanation = useCallback((forceTemplate = false) => {
     if (!state.selectedFlightKey) return;
+    const flightKey = state.selectedFlightKey;
+    const stillCurrent = () => mounted.current && selectedKeyRef.current === flightKey;
     dispatch({ type: 'EXPLAIN_LOADING' });
-    objective3Requests.explainFlight(state.selectedFlightKey, { forceTemplate })
-      .then(payload => { if (mounted.current) dispatch({ type: 'EXPLAIN_LOADED', payload }); })
-      .catch(error => { if (mounted.current) dispatch({ type: 'EXPLAIN_ERROR', error }); });
+    objective3Requests.explainFlight(flightKey, { forceTemplate })
+      .then(payload => { if (stillCurrent()) dispatch({ type: 'EXPLAIN_LOADED', payload }); })
+      .catch(error => { if (stillCurrent()) dispatch({ type: 'EXPLAIN_ERROR', error }); });
   }, [state.selectedFlightKey]);
 
   const requestRecompute = useCallback(() => {
     if (!state.selectedFlightKey) return;
+    const flightKey = state.selectedFlightKey;
+    const stillCurrent = () => mounted.current && selectedKeyRef.current === flightKey;
     dispatch({ type: 'RECOMPUTE_LOADING' });
-    objective3Requests.fetchFlightDetail(state.selectedFlightKey, { recompute: true })
-      .then(payload => { if (mounted.current) dispatch({ type: 'RECOMPUTE_LOADED', payload }); })
-      .catch(error => { if (mounted.current) dispatch({ type: 'RECOMPUTE_ERROR', error }); });
+    objective3Requests.fetchFlightDetail(flightKey, { recompute: true })
+      .then(payload => { if (stillCurrent()) dispatch({ type: 'RECOMPUTE_LOADED', payload }); })
+      .catch(error => { if (stillCurrent()) dispatch({ type: 'RECOMPUTE_ERROR', error }); });
   }, [state.selectedFlightKey]);
 
   const visibleFlights = useMemo(
@@ -107,11 +118,16 @@ export function Objective3Prediction() {
 
   return (
     <div className="objective3">
-      <PageIntro
-        eyebrow="OBJECTIVE 3 · RESEARCH PROTOTYPE"
-        title="Flight delay & propagation"
-        description="Replays frozen predictions from the production model (an equal-weight average of an XGBoost regressor and a cross-attention fusion network) over three recorded test days. Research prototype only — not an operational delay system."
-      />
+      <div className="page-intro objective3-intro">
+        <div className="eyebrow">OBJECTIVE 3 · RESEARCH PROTOTYPE</div>
+        <h1>
+          Flight delay &amp; propagation
+          <span className="objective3-help" tabIndex={0} aria-label="About this page">
+            ?
+            <span className="objective3-popover objective3-popover-right" role="tooltip">{INTRO_HELP}</span>
+          </span>
+        </h1>
+      </div>
 
       <StatusBanner status={status} onRetry={loadStatus} />
 
@@ -124,7 +140,7 @@ export function Objective3Prediction() {
               airports={state.airports}
               selectedAirport={state.selectedAirport}
               onSelect={airport => dispatch({ type: 'SELECT_AIRPORT', airport })}
-              onRetry={() => dispatch({ type: 'SELECT_DAY', day: state.selectedDay })}
+              onRetry={() => dispatch({ type: 'RETRY', slice: 'airports' })}
             />
           )}
 
@@ -140,7 +156,7 @@ export function Objective3Prediction() {
               onFilter={tier => dispatch({ type: 'SET_FILTER_TIER', tier })}
               onSearch={value => dispatch({ type: 'SET_SEARCH', value })}
               onSelect={flightKey => dispatch({ type: 'SELECT_FLIGHT', flightKey })}
-              onRetry={() => dispatch({ type: 'SELECT_AIRPORT', airport: state.selectedAirport })}
+              onRetry={() => dispatch({ type: 'RETRY', slice: 'flights' })}
             />
           )}
 
@@ -149,9 +165,10 @@ export function Objective3Prediction() {
               detailState={state.detail}
               explainState={state.explain}
               recomputeState={state.recompute}
-              onRetry={() => dispatch({ type: 'SELECT_FLIGHT', flightKey: state.selectedFlightKey })}
+              onRetry={() => dispatch({ type: 'RETRY', slice: 'detail' })}
               onExplain={requestExplanation}
               onRecompute={requestRecompute}
+              llmConfigured={Boolean(status.data?.llm?.configured)}
             />
           )}
         </>
@@ -184,14 +201,8 @@ function StatusBanner({ status, onRetry }) {
       </Card>
     );
   }
-  return (
-    <div className="objective3-status-ok" role="status">
-      <span className="objective3-pill"><ShieldCheck size={14} /> Service ready · Level {data.level || 'A'}</span>
-      <span className="objective3-pill">{data.loaded ? 'Models loaded' : 'Models not yet loaded'}</span>
-      <span className="objective3-pill">{data.llm?.configured ? `LLM configured (${data.llm.model || 'model unset'})` : 'LLM not configured — explanations fall back to templates'}</span>
-      {data.production_run && <span className="objective3-pill objective3-pill-muted">Run: {data.production_run}</span>}
-    </div>
-  );
+  // Everything is ready: show nothing (errors and missing data still show above).
+  return null;
 }
 
 function DayPicker({ days, selectedDay, onSelect, onRetry }) {
@@ -215,8 +226,10 @@ function DayPicker({ days, selectedDay, onSelect, onRetry }) {
               <span className="objective3-day-date">{day.date}</span>
               <span className={`objective3-day-kind objective3-day-kind-${day.kind || 'ordinary'}`}>{(day.kind || 'ordinary').replace('_', ' ')}</span>
               <span className="objective3-day-label">{day.label}</span>
-              <span className="objective3-day-reason">{day.reason}</span>
-              <span className="objective3-day-stats">{day.n_flights?.toLocaleString?.() ?? day.n_flights} flights · {formatPercent(day.late_rate)} late</span>
+              <span className="objective3-day-details objective3-popover" role="tooltip">
+                <span className="objective3-day-reason">{day.reason}</span>
+                <span className="objective3-day-stats">{day.n_flights?.toLocaleString?.() ?? day.n_flights} flights · {formatPercent(day.late_rate)} late</span>
+              </span>
             </button>
           ))}
         </div>
@@ -317,7 +330,14 @@ function FlightList({ flightsState, visibleFlights, filterTier, search, selected
   );
 }
 
-function FlightDetail({ detailState, explainState, recomputeState, onRetry, onExplain, onRecompute }) {
+function FlightDetail({ detailState, explainState, recomputeState, onRetry, onExplain, onRecompute, llmConfigured }) {
+  // "Use template only" is offered only when the LLM cannot be used: no key configured,
+  // the last request failed, or the last answer fell back to the template for a reason
+  // other than the user asking for it.
+  const lastExplain = explainState.phase === 'loaded' ? explainState.data : null;
+  const llmFailed = explainState.phase === 'error'
+    || (lastExplain && lastExplain.source !== 'llm' && lastExplain.fallback_reason && lastExplain.fallback_reason !== 'forced');
+  const showTemplateButton = !llmConfigured || Boolean(llmFailed);
   if (detailState.phase === 'loading' || detailState.phase === 'idle') {
     return <div className="objective3-note" role="status">Loading flight detail…</div>;
   }
@@ -338,41 +358,11 @@ function FlightDetail({ detailState, explainState, recomputeState, onRetry, onEx
           <span className={`objective3-tier-badge ${tierClass(detail.alert)}`}>{tierLabel(detail.alert)}</span>
         </div>
         <p className="objective3-threshold-note">Thresholds for this flight's airport/day: orange at {formatPercent(detail.thresholds?.orange)}, red at {formatPercent(detail.thresholds?.red)} probability of a 15+ minute delay.</p>
-        {levelB && (
-          <div className="objective3-recompute-block">
-            <button
-              type="button"
-              className="objective3-secondary objective3-recompute-button"
-              onClick={onRecompute}
-              disabled={recomputeState?.phase === 'loading'}
-            >
-              <Sparkles size={13} />
-              {recomputeState?.phase === 'loading' ? 'Recomputing with real models…' : 'Recompute with real models'}
-            </button>
-            <RecomputeResult recomputeState={recomputeState} />
-          </div>
-        )}
-
         <div className="objective3-metric-grid">
           <Metric label="Predicted delay" value={formatMinutes(prediction?.production?.delay_min)} />
           <Metric label="P(delay ≥ 15 min)" value={formatPercent(prediction?.production?.p_late15)} />
           <Metric label="Predicted next-leg delay" value={formatMinutes(prediction?.production?.next_delay_min)} />
         </div>
-
-        <h4>Model comparison</h4>
-        <table className="objective3-compare-table">
-          <thead><tr><th>Model</th><th>Delay (min)</th><th>P(≥15m)</th><th>Next-leg delay (min)</th></tr></thead>
-          <tbody>
-            {['xgboost', 'fusion', 'production'].map(key => (
-              <tr key={key} className={key === 'production' ? 'objective3-production-row' : ''}>
-                <td>{key === 'xgboost' ? 'XGBoost' : key === 'fusion' ? 'Cross-attention fusion' : 'Production (average)'}</td>
-                <td>{formatMinutes(prediction?.[key]?.delay_min)}</td>
-                <td>{formatPercent(prediction?.[key]?.p_late15)}</td>
-                <td>{formatMinutes(prediction?.[key]?.next_delay_min)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
 
         <h4>Actual outcome <span className="objective3-actual-flag">(actual, known after the fact)</span></h4>
         {actual ? (
@@ -417,14 +407,15 @@ function FlightDetail({ detailState, explainState, recomputeState, onRetry, onEx
       </Card>
 
       <Card title="Top contributing factors" icon={AlertTriangle} className="objective3-reasons-card">
+        <p className="objective3-threshold-note">How much each factor pushes this flight's predicted delay up or down, compared with an average flight.</p>
         {topReasons.length === 0 ? <div className="objective3-empty">No contribution data available.</div> : (
           <ul className="objective3-reasons-list">
             {topReasons.map(reason => (
               <li key={reason.feature} className={reason.direction === 'raises' ? 'objective3-reason-raises' : 'objective3-reason-lowers'}>
                 <span className="objective3-reason-label">{reason.label}</span>
-                <span className="objective3-reason-value">value {reason.value}</span>
+                <span className="objective3-reason-value">{reason.value === null || reason.value === undefined || reason.value === '' ? 'Value: no data for this flight' : `Value: ${reason.value}`}</span>
                 <span className="objective3-reason-bar" style={{ width: `${Math.min(100, Math.abs(reason.contribution_min) * 10)}%` }} />
-                <span className="objective3-reason-contribution">{formatMinutes(reason.contribution_min)} ({reason.direction})</span>
+                <span className="objective3-reason-contribution" title="How much this factor moves the predicted delay compared with an average flight">{formatMinutes(reason.contribution_min)} ({reason.direction} the prediction)</span>
               </li>
             ))}
           </ul>
@@ -443,9 +434,11 @@ function FlightDetail({ detailState, explainState, recomputeState, onRetry, onEx
           <button className="objective3-primary" onClick={() => onExplain(false)} disabled={explainState.phase === 'loading'}>
             {explainState.phase === 'loading' ? 'Requesting explanation…' : 'Explain'}
           </button>
-          <button className="objective3-secondary" onClick={() => onExplain(true)} disabled={explainState.phase === 'loading'}>
-            Use template only
-          </button>
+          {showTemplateButton && (
+            <button className="objective3-secondary" onClick={() => onExplain(true)} disabled={explainState.phase === 'loading'}>
+              Use template only
+            </button>
+          )}
         </div>
         {explainState.phase === 'error' && <ErrorMessage text={explainState.error} />}
         {explainState.phase === 'loaded' && explainState.data && <ExplainResult explain={explainState.data} />}
@@ -550,20 +543,18 @@ function RecomputeResult({ recomputeState }) {
 }
 
 function ExplainResult({ explain }) {
-  const fallback = fallbackReasonLabel(explain.fallback_reason);
+  // Only a fallback (the LLM could not be used) is worth flagging; the source label, the
+  // "cached" tag and the number-check line are kept out of the page on purpose.
+  const fallback = explain.fallback_reason && explain.fallback_reason !== 'forced'
+    ? fallbackReasonLabel(explain.fallback_reason) : null;
   return (
     <div className="objective3-explain-result">
-      <div className="objective3-explain-badges">
-        <span className={`objective3-source-badge objective3-source-${explain.source}`}>{explainSourceLabel(explain)}</span>
-        {fallback && <span className="objective3-fallback-badge"><AlertTriangle size={12} /> {fallback}</span>}
-        {explain.cached && <span className="objective3-cached-badge">cached</span>}
-      </div>
+      {fallback && (
+        <div className="objective3-explain-badges">
+          <span className="objective3-fallback-badge"><AlertTriangle size={12} /> {fallback}</span>
+        </div>
+      )}
       <p className="objective3-explain-text">{explain.text}</p>
-      <div className={`objective3-number-check ${explain.check?.passed ? 'is-passed' : 'is-failed'}`}>
-        <b>Number check:</b> {explain.check?.passed ? 'All numbers in the text matched the underlying record.' : 'Some numbers in the text did not match the record.'}
-        {explain.check?.unmatched?.length > 0 && <span> Unmatched: {explain.check.unmatched.join(', ')}</span>}
-        {explain.check?.semantic_violations?.length > 0 && <span> Phrasing issues: {explain.check.semantic_violations.join('; ')}</span>}
-      </div>
     </div>
   );
 }

@@ -17,6 +17,8 @@ export const initialObjective3State = {
   // Level-B on-demand recompute (`GET .../flights/{key}?recompute=true`), kept separate
   // from `detail` so re-requesting it does not re-trigger the whole detail load/spinner.
   recompute: { phase: 'idle', data: null, error: null },
+  // Bumped by RETRY so a retry re-runs the matching fetch effect even when the selection is unchanged.
+  reload: { airports: 0, flights: 0, detail: 0 },
 };
 
 function loadingSlice() {
@@ -121,6 +123,9 @@ export function objective3Reducer(state, action) {
       return { ...state, explain: errorSlice(action.error) };
     case 'EXPLAIN_RESET':
       return { ...state, explain: initialObjective3State.explain };
+
+    case 'RETRY':
+      return { ...state, reload: { ...state.reload, [action.slice]: (state.reload?.[action.slice] || 0) + 1 } };
 
     default:
       return state;

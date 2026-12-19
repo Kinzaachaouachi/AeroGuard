@@ -392,7 +392,7 @@ class Objective3Service:
         assets = []
         missing = []
         for name, path in config.STATUS_ASSETS:
-            present = path.is_file()
+            present = config.is_real_file(path)
             size = path.stat().st_size if present else None
             assets.append({"name": name, "path": config.relative_path(path), "present": present, "bytes": size})
             if not present:
@@ -433,7 +433,7 @@ class Objective3Service:
             self._loaded = True
 
     def _require(self, path: Path, label: str) -> None:
-        if not path.is_file():
+        if not config.is_real_file(path):
             raise BundleUnavailable(
                 f"Objective 3 bundle asset '{label}' is missing at {config.relative_path(path)}."
             )

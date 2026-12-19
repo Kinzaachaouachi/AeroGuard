@@ -207,12 +207,12 @@ def test_weather_summary_never_contains_arrival_wording():
 # ---------------------------------------------------------------------------
 
 
-def test_prompt_version_bumped_to_v4():
+def test_prompt_version_bumped_to_v5():
     # v3 -> v4: fixed the radar share_ge40 double-percent unit bug (payload used to
     # multiply an already-percent 0-100 value by 100 again, e.g. "130%" instead of
     # "1.3%" -- see explain.py's PROMPT_VERSION comment), so any entry cached under the
     # old, wrongly-scaled payload must be a cache miss.
-    assert explain.PROMPT_VERSION == "v4"
+    assert explain.PROMPT_VERSION == "v5"
 
 
 def test_cache_key_includes_prompt_version_so_a_version_bump_is_a_cache_miss(monkeypatch):
@@ -231,7 +231,7 @@ def test_cache_key_includes_prompt_version_so_a_version_bump_is_a_cache_miss(mon
     assert second["cached"] is True
 
     # Simulate a future prompt-version bump: the old entry must not be served.
-    monkeypatch.setattr(explain, "PROMPT_VERSION", "v5")
+    monkeypatch.setattr(explain, "PROMPT_VERSION", "v6")
     third = explain.generate_explanation("FK-PV", detail)
     assert third["cached"] is False
 

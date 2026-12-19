@@ -57,7 +57,8 @@ _SINGLETON_LOCK = threading.Lock()
 
 
 def _missing_files() -> list[str]:
-    return [str(p.relative_to(ROOT)).replace("\\", "/") for p in REQUIRED_FILES if not p.exists()]
+    from ..config import is_real_file
+    return [str(p.relative_to(ROOT)).replace("\\", "/") for p in REQUIRED_FILES if not is_real_file(p)]
 
 
 def engine_status() -> dict:

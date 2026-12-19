@@ -71,6 +71,20 @@ LLM_TIMEOUT_SECONDS = 20.0
 LLM_MAX_ATTEMPTS = 2
 
 
+_LFS_POINTER_PREFIX = b"version https://git-lfs.github.com/spec/v1"
+
+
+def is_real_file(path: Path) -> bool:
+    """True for a real asset; False when missing or when it is only a Git LFS pointer
+    (a fresh clone without `git lfs pull`)."""
+    if not path.is_file():
+        return False
+    if path.stat().st_size > 1024:
+        return True
+    with path.open("rb") as handle:
+        return not handle.read(len(_LFS_POINTER_PREFIX)).startswith(_LFS_POINTER_PREFIX)
+
+
 def relative_path(path: Path) -> str:
     """Render an absolute asset path as a forward-slash repo-relative string."""
     try:

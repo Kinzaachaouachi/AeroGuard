@@ -43,7 +43,7 @@ from . import config
 # share under explicit "pct"-named keys (`weather_origin_radar_ge40_pct` /
 # `weather_dest_radar_ge40_pct`), so any cached text written under the old, wrongly-scaled
 # payload must not be served.
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v5"
 
 # Numbers are matched with this tolerance to allow for the LLM reproducing a
 # pre-rounded figure with one fewer/extra trailing zero (e.g. "4.7" vs "4.70").
@@ -134,7 +134,11 @@ _SYSTEM_PROMPT = (
     "probability of a 15-minute-or-more delay is given as 'p_delay_15_pct'; "
     "never state any other percentage, and never state a percentage that is "
     "not exactly that field's value. If the input marks something as "
-    "unavailable or low-confidence, say so plainly."
+    "unavailable or low-confidence, say so plainly. Each 'top_reasons' entry "
+    "already names a factor and says whether it raised or lowered the "
+    "prediction: keep the factor's name and that verb, for example 'the airline "
+    "lowered the predicted delay by 5.2 minutes', and never turn it into a vague "
+    "noun such as 'a 5.2-minute reduction from the airline'."
 )
 
 
@@ -165,7 +169,14 @@ _SYSTEM_PROMPT = (
 #    non-percent payload value (e.g. "10%" matching visibility 10.0 sm).
 #  - "plain": every other number. Checked against every number collected
 #    from the payload (pre-existing behavior, unchanged).
-_PERCENT_SUFFIX_RE = re.compile(r"\A\s*(?:%|percent\b|per\s*cent\b)", re.IGNORECASE)
+_PERCENT_SUFFIX_RE = re.compile(r"\A[\s-]*(?:%|percent\b|per\s*cent\b)", re.IGNORECASE)
+_DIRECTION_AFTER_RE = re.compile(r"\A\s*(?:late|early|behind|ahead)\b", re.IGNORECASE)
+_MINUTES_DIRECTION_RE = re.compile(
+    r"(\d+(?:\.\d+)?)[\s-]*min(?:ute)?s?\s+(late|early|behind|ahead)\b", re.IGNORECASE)
+_NUMBER_WORD_RE = re.compile(
+    r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+    r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|"
+    r"eighty|ninety|hundred)\b[\s-]*(?:min|percent|per\s*cent|%)", re.IGNORECASE)
 _DELAY_DEFINITION_SUFFIX_RE = re.compile(r"\A\+?[\s-]*min(?:ute)?s?(?:\s+or\s+more)?\b", re.IGNORECASE)
 # A payload dict key is treated as a percentage field (its numeric value, or
 # every number embedded in its string value, counts as a "percent" number)
@@ -192,7 +203,8 @@ def _extract_tagged_numbers(text: str) -> list[tuple[float, str]]:
         except ValueError:
             continue
         rest = text[match.end():]
-        if value == 15.0 and _DELAY_DEFINITION_SUFFIX_RE.match(rest):
+        suffix = _DELAY_DEFINITION_SUFFIX_RE.match(rest)
+        if value == 15.0 and suffix and not _DIRECTION_AFTER_RE.match(rest[suffix.end():]):
             tagged.append((value, "delay15_def"))
         elif _PERCENT_SUFFIX_RE.match(rest):
             tagged.append((value, "percent"))
@@ -292,6 +304,58 @@ def semantic_violations(text: str) -> list[str]:
     return violations
 
 
+
+def _feature_labels(node: Any) -> list[str]:
+    """Every 'label' string in the payload (the module's own feature names)."""
+    found: list[str] = []
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "label" and isinstance(value, str) and value.strip():
+                found.append(value)
+            else:
+                found.extend(_feature_labels(value))
+    elif isinstance(node, list):
+        for item in node:
+            found.extend(_feature_labels(item))
+    return found
+
+
+def _without_feature_labels(text: str, payload: dict[str, Any]) -> str:
+    """Remove the payload's own feature labels before the arrival-wording check,
+    so a factor named e.g. 'Previous leg arrival delay (minutes)' is not
+    mistaken for the explanation talking about this flight's arrival."""
+    for label in sorted(_feature_labels(payload), key=len, reverse=True):
+        text = re.sub(re.escape(label), " ", text, flags=re.IGNORECASE)
+    return text
+
+def _direction_pairs(payload: dict[str, Any]) -> list[tuple[float, str]]:
+    """(abs minutes, 'late'|'early') for each predicted delay, derived from the signed values."""
+    pairs = []
+    signed = payload.get("departure_delay_min", payload.get("predicted_delay_min"))
+    next_leg = payload.get("next_leg") or {}
+    for value in (signed, next_leg.get("predicted_delay_min")):
+        magnitude, direction = _direction_and_abs(value)
+        if direction in ("late", "early"):
+            pairs.append((magnitude, direction))
+    return pairs
+
+
+def _binding_violations(text: str, payload: dict[str, Any]) -> list[str]:
+    """'N minutes late/early' must be one of the predicted delays WITH its own direction."""
+    normalized = _normalize_dashes(text)
+    pairs = _direction_pairs(payload)
+    out = []
+    for match in _MINUTES_DIRECTION_RE.finditer(normalized):
+        value = float(match.group(1))
+        word = match.group(2).lower()
+        direction = "late" if word in ("late", "behind") else "early"
+        if not any(abs(value - v) <= _NUMBER_TOLERANCE and direction == d for v, d in pairs):
+            out.append(f"'{match.group(0)}' is not a predicted delay with that direction")
+    if _NUMBER_WORD_RE.search(normalized):
+        out.append("a number is written in words, so it cannot be checked")
+    return out
+
+
 def check_explanation(text: str, payload: dict[str, Any]) -> dict[str, Any]:
     """Verify every number in `text` is traceable to `payload`, that the
     text is 2-4 sentences, and that it has none of the confusing phrasing
@@ -312,7 +376,7 @@ def check_explanation(text: str, payload: dict[str, Any]) -> dict[str, Any]:
         elif not _matches_any(value, general_allowed):
             unmatched.append(value)
     sentence_count = count_sentences(text)
-    violations = semantic_violations(text)
+    violations = semantic_violations(_without_feature_labels(text, payload)) + _binding_violations(text, payload)
     passed = (not unmatched) and 2 <= sentence_count <= 4 and not violations
     return {
         "passed": passed,
