@@ -13,5 +13,6 @@ xgboost==3.2.0
 python-dotenv==1.2.4
 python-multipart==0.0.32
 
-# Objective 1 is imported by the application and is part of the core install.
+# Objectives 1 and 4 are imported by the application and are part of the core install.
 -r objective1-requirements.txt
+-r objective4-requirements.txt

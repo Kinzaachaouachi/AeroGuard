@@ -11,6 +11,17 @@ test('shared API client parses successful JSON objects', async () => {
   assert.deepEqual(await client.api('/health'), { status: 'ok' });
 });
 
+test('bodyless requests omit JSON content type while JSON bodies retain it', async () => {
+  const client = createApiClient({ fetchImpl: async (_url, options) => {
+    if (options.method === 'POST') assert.equal(options.headers['Content-Type'], 'application/json');
+    else assert.equal(options.headers['Content-Type'], undefined);
+    return response('{"status":"ok"}');
+  } });
+
+  await client.api('/health');
+  await client.api('/check', { method: 'POST', body: JSON.stringify({ ready: true }) });
+});
+
 test('shared API client reports server detail and rejects malformed success payloads', async () => {
   const failed = createApiClient({ fetchImpl: async () => response('{"detail":"Record unavailable"}', { status: 404 }) });
   await assert.rejects(failed.api('/events/1'), /Record unavailable/);

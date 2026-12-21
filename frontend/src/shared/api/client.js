@@ -17,7 +17,11 @@ export function createApiClient({ baseUrl = API, fetchImpl = globalThis.fetch, t
     let response;
     try {
       const isMultipart = typeof FormData !== 'undefined' && requestOptions.body instanceof FormData;
-      const headers = { ...(isMultipart ? {} : { 'Content-Type': 'application/json' }), ...(requestOptions.headers || {}) };
+      const hasBody = requestOptions.body !== undefined && requestOptions.body !== null;
+      const headers = {
+        ...(!isMultipart && hasBody ? { 'Content-Type': 'application/json' } : {}),
+        ...(requestOptions.headers || {}),
+      };
       response = await fetchImpl(`${baseUrl}${path}`, { ...requestOptions, headers, signal: controller.signal });
     } catch (error) {
       cleanup();

@@ -9,27 +9,31 @@ backend/
   main.py                         FastAPI composition, lifespan, shared middleware
   services/objective1/            Pilot audio, video, optional tracking workflow
   services/objective2/            NTSB archive, investigation, reports, NB04
-  services/objective3-6/           Ownership READMEs only; no features yet
+  services/objective3/            Flight delay and propagation analysis
+  services/objective4/            Aircraft video, image, and engine-audio analysis
+  services/objective5-6/           Ownership READMEs only; no features yet
 frontend/src/
   app/                             Shared application shell and navigation
   shared/                          API transport, shared UI and design tokens
-  modules/objective1-2/             Implemented module pages, components and styles
-  modules/objective3-6/              Ownership READMEs only; no features yet
+  modules/objective1-4/             Implemented module pages, components and styles
+  modules/objective5-6/              Ownership READMEs only; no features yet
 data/objective2/                    Historical records and evaluation data
 assets/models/objective1/           Runtime Objective 1 checkpoints and metadata
 assets/models/objective2/           TF-IDF, NB04, tokenizer and severity artifacts
 research/objective1/                Objective 1 notebooks, experiments and source archives
 research/objective2/                Objective 2 notebooks, experiment outputs and provenance
+research/objective4/                Objective 4 training notebooks and model checkpoints
 tests/objective1-6/                  Objective-owned backend tests; shared fixtures at tests/
 docs/                               Architecture, setup and integration guidance
 ```
 
-All original research outputs and source archives are retained under `research/`; runtime assets and datasets are stored separately. `research/` and `assets/` each have a short inventory README. No `.env` file is part of the shared configuration: use `.env.example` and keep credentials private.
+All original research outputs and source archives are retained under `research/`; Objective 4 currently loads its supplied checkpoints directly from `research/objective4/experiments/`. Other runtime assets and datasets are stored separately. `research/` and `assets/` each have a short inventory README. No `.env` file is part of the shared configuration: use `.env.example` and keep credentials private.
 
 ## Objectives
 
 - **Objective 1 — Pilot State & Behavioral Analysis:** accepts recorded MP4/MOV/MKV/AVI/M4V media and returns experimental audio/video estimates and their existing late-fusion result. Optional prepared OpenFace-compatible tracking CSVs produce behavioral representations; the application does not run OpenFace. Diagnostic annotated video review is generated separately. These outputs are not validated pilot-state measurements or diagnoses.
 - **Objective 2 — Historical Aviation Accident Investigation:** searches the supplied 17,973-event historical archive, presents event evidence and chronology, and supports TF-IDF hazard estimates, similar-record retrieval, investigation snapshots/reports, and an optional NB04 multimodal historical hazard method. Predictions are estimates, not confirmed causes; official findings are presented as supplied source records. Narrative-only submissions do not run NB04 or severity inference.
+- **Objective 4 — Airplane A & B Checks:** samples uploaded aircraft video for multi-label image defect estimates and runs overlapping engine-audio classification/anomaly windows. Model outputs are experimental, unvalidated observations and do not replace approved maintenance procedures or inspections.
 
 ## Install and run
 
@@ -47,7 +51,7 @@ npm ci
 cd ..
 ```
 
-The root Python requirements install the backend and Objective 1 runtime. For the full backend test suite and optional features, install:
+The root Python requirements install the backend and Objective 1 and 4 runtimes. For the full backend test suite and optional features, install:
 
 ```powershell
 python -m pip install -r requirements-dev.txt -r multimodal-requirements.txt -r extraction-requirements.txt
@@ -89,6 +93,6 @@ npm.cmd run build
 
 The backend suite loads real supplied Objective 2 assets, including NB04 inference. Objective 1 has checkpoint, upload, pipeline, and diagnostic-rendering tests, but successful inference with a suitable real pilot recording has not been validated. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for detailed implementation and verification history.
 
-## Adding Objectives 3–6
+## Adding Objectives 5–6
 
-Each student owns one `backend/services/objectiveN/` package, `frontend/src/modules/objectiveN/` module, `tests/objectiveN/` suite, and any module-specific research/assets. Add real features only; the empty module README files describe ownership and registration. Register the backend router and lifespan-managed dependencies in `backend/main.py`; add one navigation/module entry in the frontend composition layer and use `frontend/src/shared/api/client.js` for transport. Keep schemas, service logic, views, styles, assets, and tests inside the module. Preserve existing routes and response behavior. Full instructions and a review checklist are in [docs/integration/student-module-contract.md](docs/integration/student-module-contract.md).
+Each student owns one `backend/services/objectiveN/` package, `frontend/src/modules/objectiveN/` module, `tests/objectiveN/` suite, and any module-specific research/assets. Add real features only; the remaining empty module README files describe ownership and registration. Register the backend router and lifespan-managed dependencies in `backend/main.py`; add one navigation/module entry in the frontend composition layer and use `frontend/src/shared/api/client.js` for transport. Keep schemas, service logic, views, styles, assets, and tests inside the module. Preserve existing routes and response behavior. Full instructions and a review checklist are in [docs/integration/student-module-contract.md](docs/integration/student-module-contract.md).

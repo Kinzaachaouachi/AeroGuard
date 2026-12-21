@@ -1,0 +1,653 @@
+.objective4-safety-note {
+  align-items: flex-start;
+  background: #fbf8ef;
+  border: 1px solid #eee4d0;
+  border-radius: 9px;
+  color: #786b53;
+  display: flex;
+  gap: 11px;
+  margin: 0 0 16px;
+  padding: 13px 16px;
+}
+
+.objective4-safety-note svg {
+  color: #a27b3e;
+  flex: 0 0 auto;
+}
+
+.objective4-safety-note p {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.objective4-upload-layout {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.objective4-upload-layout.has-preview {
+  grid-template-columns: minmax(250px, .8fr) minmax(320px, 1.2fr);
+}
+
+.objective4-file-controls {
+  align-content: start;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.objective4-upload {
+  align-items: flex-start;
+  background: #f7fafb;
+  border: 1px dashed #a9c2cb;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 137px;
+  padding: 22px;
+}
+
+.objective4-upload > span {
+  align-items: center;
+  background: var(--blue-700);
+  border-radius: 7px;
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 650;
+  min-height: 40px;
+  padding: 9px 13px;
+}
+
+.objective4-upload input {
+  color: #4c6676;
+  font-size: 12px;
+  max-width: 100%;
+}
+
+.objective4-upload small,
+.objective4-file-meta span,
+.objective4-preview-heading span {
+  color: #758995;
+  font-size: 11px;
+}
+
+.objective4-file-meta {
+  align-items: center;
+  background: #f1f7f6;
+  border: 1px solid #d9e9e5;
+  border-radius: 8px;
+  display: grid;
+  gap: 3px 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 12px;
+}
+
+.objective4-file-meta b {
+  color: #27475a;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.objective4-file-meta button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.objective4-preview {
+  min-width: 0;
+}
+
+.objective4-preview-heading {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.objective4-preview-heading b {
+  color: #344f63;
+  font-size: 13px;
+}
+
+.objective4-preview video {
+  background: #10191f;
+  border-radius: 3px;
+  display: block;
+  max-height: 380px;
+  width: 100%;
+}
+
+.objective4-inline-warning {
+  color: #8a6537;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.objective4-submit {
+  align-items: center;
+  border-top: 1px solid #e9eef1;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding-top: 12px;
+}
+
+.objective4-submit p,
+.objective4-progress-summary > span:last-child,
+.objective4-results > p {
+  color: #71818e;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.objective4-submit p {
+  margin: 0;
+  max-width: 470px;
+}
+
+.objective4-progress-card {
+  margin-top: 14px;
+}
+
+.objective4-progress-summary {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.objective4-progress-summary > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.objective4-status {
+  background: #edf3f6;
+  border-radius: 20px;
+  color: #496779;
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.objective4-status.completed {
+  background: #e8f4ee;
+  color: #2b7557;
+}
+
+.objective4-status.failed {
+  background: #fbefec;
+  color: #a14c3d;
+}
+
+.objective4-poll-retry {
+  margin-top: 12px;
+}
+
+.objective4-results {
+  margin-top: 14px;
+}
+
+.objective4-report {
+  display: grid;
+  gap: 18px;
+}
+
+.objective4-report-heading {
+  align-items: flex-start;
+  border-bottom: 1px solid #e9eef1;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding-bottom: 15px;
+}
+
+.objective4-report-kicker {
+  color: #738692;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+.objective4-report-heading h3 {
+  color: #29475b;
+  font-size: 18px;
+  letter-spacing: -.3px;
+  margin: 4px 0;
+}
+
+.objective4-report-heading p,
+.objective4-result-note,
+.objective4-results-disclaimer {
+  color: #71818e;
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.objective4-review-badge {
+  background: #fff7e8;
+  border: 1px solid #f0dfc1;
+  border-radius: 20px;
+  color: #80653b;
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 650;
+  padding: 7px 10px;
+}
+
+.objective4-result-metrics {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.objective4-result-metric {
+  background: #f6f9fa;
+  border: 1px solid #e6edef;
+  border-radius: 8px;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 11px 13px;
+}
+
+.objective4-result-metric small,
+.objective4-run-meta small {
+  color: #778994;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.objective4-result-metric b {
+  color: #294b60;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.objective4-result-metric span {
+  color: #7b8b94;
+  font-size: 10px;
+}
+
+.objective4-branches {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.objective4-branch {
+  align-content: start;
+  background: #fff;
+  border: 1px solid #e4eaed;
+  border-radius: 9px;
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.objective4-fusion {
+  grid-column: 1 / -1;
+}
+
+.objective4-branch-heading {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.objective4-branch-icon {
+  align-items: center;
+  background: #eef5f7;
+  border-radius: 8px;
+  color: #38738e;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.objective4-branch-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.objective4-branch-heading h4 {
+  color: #304c5d;
+  font-size: 12px;
+  margin: 0;
+}
+
+.objective4-branch-heading p {
+  color: #7b8c96;
+  font-size: 10px;
+  margin: 3px 0 0;
+}
+
+.objective4-branch-status {
+  border-radius: 20px;
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 5px 8px;
+}
+
+.objective4-branch-status.available {
+  background: #e9f4ed;
+  color: #397454;
+}
+
+.objective4-branch-status.muted {
+  background: #f0f3f5;
+  color: #6e7d86;
+}
+
+.objective4-branch-status.failed {
+  background: #fbefec;
+  color: #a14c3d;
+}
+
+.objective4-result-note {
+  font-size: 10px;
+}
+
+.objective4-empty-result {
+  background: #f7f9fa;
+  border-radius: 7px;
+  color: #667b87;
+  font-size: 11px;
+  line-height: 1.55;
+  padding: 11px 12px;
+}
+
+.objective4-empty-result.failed {
+  background: #fbf2f0;
+  color: #8d554a;
+}
+
+.objective4-defect-list,
+.objective4-segment-list {
+  display: grid;
+  gap: 8px;
+}
+
+.objective4-defect {
+  background: #f8fafb;
+  border: 1px solid #edf1f3;
+  border-radius: 7px;
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+}
+
+.objective4-defect-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.objective4-defect-heading b {
+  color: #3b5668;
+  font-size: 11px;
+}
+
+.objective4-defect-heading span {
+  color: #426d83;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.objective4-confidence-track {
+  background: #e5ecef;
+  border-radius: 10px;
+  height: 5px;
+  overflow: hidden;
+}
+
+.objective4-confidence-track span {
+  background: #4a8ba5;
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+}
+
+.objective4-defect small,
+.objective4-segment-engine small,
+.objective4-segment-anomaly small {
+  color: #7a8a94;
+  font-size: 9px;
+}
+
+.objective4-result-details {
+  border-top: 1px solid #e9eef1;
+  padding-top: 9px;
+}
+
+.objective4-result-details summary {
+  color: #4d7182;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+  list-style-position: inside;
+}
+
+.objective4-frame-list {
+  border: 1px solid #e9eef1;
+  border-radius: 6px;
+  margin-top: 9px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.objective4-frame-row {
+  align-items: start;
+  border-bottom: 1px solid #edf1f3;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 74px minmax(0, 1fr);
+  padding: 8px 10px;
+}
+
+.objective4-frame-row:last-child {
+  border-bottom: 0;
+}
+
+.objective4-frame-row time,
+.objective4-segment-engine time {
+  color: #648091;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.objective4-frame-row span {
+  color: #647985;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.objective4-audio-segment {
+  align-items: center;
+  background: #f8fafb;
+  border: 1px solid #edf1f3;
+  border-radius: 7px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 10px;
+}
+
+.objective4-segment-engine,
+.objective4-segment-anomaly {
+  display: grid;
+  gap: 4px;
+}
+
+.objective4-segment-engine b {
+  color: #3b5668;
+  font-size: 11px;
+}
+
+.objective4-segment-anomaly {
+  justify-items: end;
+}
+
+.objective4-anomaly-status {
+  background: #e9f4ed;
+  border-radius: 12px;
+  color: #397454;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.objective4-anomaly-status.attention {
+  background: #fff2e4;
+  color: #8c6237;
+}
+
+.objective4-fusion-warning {
+  background: #fff8eb;
+  border-left: 3px solid #d6aa61;
+  color: #775e3d;
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.objective4-fusion-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.objective4-fusion-meta span {
+  background: #f7f9fa;
+  border: 1px solid #e9eef1;
+  border-radius: 7px;
+  display: grid;
+  gap: 3px;
+  min-width: 120px;
+  padding: 9px 11px;
+}
+
+.objective4-fusion-meta b {
+  color: #3b5668;
+  font-size: 14px;
+}
+
+.objective4-fusion-meta small {
+  color: #7a8a94;
+  font-size: 9px;
+}
+
+.objective4-fusion-scores {
+  display: grid;
+  gap: 5px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.objective4-fusion-scores span {
+  align-items: center;
+  background: #f7f9fa;
+  border: 1px solid #edf1f3;
+  border-radius: 5px;
+  color: #71818e;
+  display: flex;
+  font-size: 9px;
+  justify-content: space-between;
+  padding: 6px 8px;
+}
+
+.objective4-fusion-scores b {
+  color: #3f5f72;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+}
+
+.objective4-run-details {
+  border-bottom: 1px solid #e9eef1;
+  padding-bottom: 10px;
+}
+
+.objective4-run-meta {
+  display: grid;
+  gap: 10px 14px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 10px;
+}
+
+.objective4-run-meta span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.objective4-run-meta b {
+  color: #4a6273;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.objective4-results-disclaimer {
+  background: #f8fafb;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+@media (max-width: 760px) {
+  .objective4-upload-layout.has-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .objective4-submit,
+  .objective4-progress-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .objective4-file-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .objective4-file-meta button {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .objective4-report-heading {
+    flex-direction: column;
+  }
+
+  .objective4-result-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .objective4-branches {
+    grid-template-columns: 1fr;
+  }
+
+  .objective4-fusion {
+    grid-column: auto;
+  }
+
+  .objective4-fusion-scores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,4 @@
+# Objective 4 audio preprocessing used by AudioModality.ipynb.
+-c constraints.txt
+
+noisereduce==3.0.3

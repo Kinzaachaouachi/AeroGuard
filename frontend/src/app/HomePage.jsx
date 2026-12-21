@@ -5,7 +5,9 @@ const objectives = [
   { number: '01', title: 'Pilot State & Behavioral Analysis', description: 'Explore experimental audio and video estimates from recorded flight-crew media, with optional tracking data.', icon: Activity, destination: 'objective1', state: 'available', action: 'Open pilot analysis' },
   { number: '02', title: 'Historical Aviation Accident Investigation', description: 'Search NTSB records, review accident evidence and hazard estimates, and prepare investigation reports.', icon: FileSearch, destination: 'historical', state: 'available', action: 'Explore accident records' },
   { number: '03', title: 'Flight Delay & Propagation', description: 'Predict hub departure delays from flight, weather and radar data, and follow how a delay carries to the aircraft\'s next leg.', icon: Radar, destination: 'objective3', state: 'available', action: 'Open delay prediction' },
-  ...[4, 5, 6].map(number => ({ number: `0${number}`, title: `Objective ${number}`, description: 'The project scope and objective title have not yet been documented.', icon: [Database, BookOpen, ShieldCheck][number - 4], state: 'pending' })),
+  { number: '04', title: 'Airplane A & B Checks', description: 'Upload recorded aircraft video for model-assisted A and B check review.', icon: ShieldCheck, destination: 'objective4', state: 'available', action: 'Open A & B checks' },
+  { number: '05', title: 'Objective 5', description: 'The project scope and objective title have not yet been documented.', icon: BookOpen, state: 'pending' },
+  { number: '06', title: 'Objective 6', description: 'The project scope and objective title have not yet been documented.', icon: Database, state: 'pending' },
 ];
 
 export default function HomePage({ onNavigate, serviceStatus }) {
@@ -25,7 +27,7 @@ export default function HomePage({ onNavigate, serviceStatus }) {
     </section>
 
     <section className="objectives-section" aria-labelledby="objectives-heading">
-      <div className="objectives-heading"><div><span className="section-kicker">PROJECT FRAMEWORK</span><h2 id="objectives-heading">Research objectives</h2><p>Three workflows are available now. The remaining objective scopes will appear here when defined by their owners.</p></div><span className="objective-count"><b>03</b> / 06 AVAILABLE</span></div>
+      <div className="objectives-heading"><div><span className="section-kicker">PROJECT FRAMEWORK</span><h2 id="objectives-heading">Research objectives</h2><p>Four objective pages are available. The remaining objective scopes will appear here when defined by their owners.</p></div><span className="objective-count"><b>04</b> / 06 AVAILABLE</span></div>
       <div className="objective-grid">{objectives.map(item => {
         const Icon = item.icon;
         const content = <><div className="objective-card-top"><span className="objective-icon"><Icon size={18}/></span><span className={`objective-state objective-state-${item.state}`}><i/>{item.state === 'available' ? 'AVAILABLE' : 'SCOPE PENDING'}</span></div><div className="objective-number">OBJECTIVE {item.number}</div><h3>{item.title}</h3><p>{item.description}</p>{item.state === 'available' ? <span className="objective-action">{item.action}<ArrowUpRight size={15}/></span> : <span className="objective-pending-note">Awaiting module scope</span>}</>;
