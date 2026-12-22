@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApiClient } from '../src/shared/api/client.js';
+import { API, createApiClient } from '../src/shared/api/client.js';
 
 function response(body, { status = 200, headers = {} } = {}) {
   return new Response(body, { status, headers });
 }
+
+test('shared API defaults to the same-origin Vite proxy', () => {
+  assert.equal(API, '/api');
+});
 
 test('shared API client parses successful JSON objects', async () => {
   const client = createApiClient({ baseUrl: 'https://aero.test/api', fetchImpl: async url => { assert.equal(url, 'https://aero.test/api/health'); return response('{"status":"ok"}'); } });

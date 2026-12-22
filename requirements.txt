@@ -5,7 +5,7 @@ fastapi==0.162.5
 uvicorn==0.54.0
 pydantic==2.14.4
 pandas==2.3.3
-numpy==2.2.6
+numpy==2.0.2
 scikit-learn==1.6.1
 scipy==1.15.3
 joblib==1.6.0
@@ -13,5 +13,11 @@ xgboost==3.2.0
 python-dotenv==1.2.4
 python-multipart==0.0.32
 
-# Objective 1 is imported by the application and is part of the core install.
+# Objectives 1 and 4 are imported by the application and are part of the core install.
 -r objective1-requirements.txt
+
+# Objective 4 audio preprocessing.
+-r objective4-requirements.txt
+
+# Objective 5 reuses exported Keras and LightGBM models.
+-r objective5-requirements.txt

@@ -9,18 +9,28 @@ backend/
   main.py                         FastAPI composition, lifespan, shared middleware
   services/objective1/            Pilot audio, video, optional tracking workflow
   services/objective2/            NTSB archive, investigation, reports, NB04
-  services/objective3-6/           Ownership READMEs only; no features yet
+  services/objective3/            Flight delay and propagation prediction
+  services/objective4/            Video-based A and B check review workflow
+  services/objective5/            Engine image, sensor, and fusion inference
+  services/objective6/            Ownership README only; no feature yet
 frontend/src/
   app/                             Shared application shell and navigation
   shared/                          API transport, shared UI and design tokens
-  modules/objective1-2/             Implemented module pages, components and styles
-  modules/objective3-6/              Ownership READMEs only; no features yet
+  modules/objective1-5/             Implemented objective pages, components and styles
+  modules/objective5/               Engine Health Assistant
+  modules/objective6/               Ownership README only; no feature yet
 data/objective2/                    Historical records and evaluation data
+data/objective5/                    Objective 5 demonstration and test inputs
 assets/models/objective1/           Runtime Objective 1 checkpoints and metadata
 assets/models/objective2/           TF-IDF, NB04, tokenizer and severity artifacts
+assets/models/objective4/           Image, audio and late-fusion checkpoints
+assets/models/objective5/           Exported engine image and sensor models
 research/objective1/                Objective 1 notebooks, experiments and source archives
 research/objective2/                Objective 2 notebooks, experiment outputs and provenance
-tests/objective1-6/                  Objective-owned backend tests; shared fixtures at tests/
+research/objective4/notebooks/      Objective 4 model research notebooks
+tests/objective1-5/                  Objective-owned backend tests
+tests/objective5/                    Objective 5 backend and API tests
+tests/objective6/                    Ownership README only; no feature tests yet
 docs/                               Architecture, setup and integration guidance
 ```
 
@@ -30,6 +40,9 @@ All original research outputs and source archives are retained under `research/`
 
 - **Objective 1 — Pilot State & Behavioral Analysis:** accepts recorded MP4/MOV/MKV/AVI/M4V media and returns experimental audio/video estimates and their existing late-fusion result. Optional prepared OpenFace-compatible tracking CSVs produce behavioral representations; the application does not run OpenFace. Diagnostic annotated video review is generated separately. These outputs are not validated pilot-state measurements or diagnoses.
 - **Objective 2 — Historical Aviation Accident Investigation:** searches the supplied 17,973-event historical archive, presents event evidence and chronology, and supports TF-IDF hazard estimates, similar-record retrieval, investigation snapshots/reports, and an optional NB04 multimodal historical hazard method. Predictions are estimates, not confirmed causes; official findings are presented as supplied source records. Narrative-only submissions do not run NB04 or severity inference.
+- **Objective 3 — Flight Delay & Propagation:** presents recorded flight/weather/radar conditions, predicts hub departure delay, and estimates delay propagation to an aircraft's next leg. Results are research estimates, not operational flight guidance.
+- **Objective 4 — Airplane A & B Checks:** accepts a recorded aircraft video and presents model-assisted visual defect and engine-audio observations. The late-fusion output is explicitly unvalidated; results require qualified maintenance review and are not maintenance findings or airworthiness decisions.
+- **Objective 5 — Engine Health Assistant:** analyzes an inspection image, one engine's sensor-cycle CSV, or both using the supplied Keras and LightGBM models and saved preprocessing/calibration. Image, sensor, and fused anomaly probabilities, estimated remaining useful life, and model-guided image contours are experimental outputs, not certified maintenance diagnoses or airworthiness determinations.
 
 ## Install and run
 
@@ -47,7 +60,7 @@ npm ci
 cd ..
 ```
 
-The root Python requirements install the backend and Objective 1 runtime. For the full backend test suite and optional features, install:
+The root Python requirements install the backend and Objective 1–5 runtimes. Objective 4 adds `noisereduce`; Objective 5's Windows CPU runtime uses TensorFlow Intel 2.18 and Keras 3.12.4. Their compatible package versions, including Objective 5's NumPy/protobuf pins, are captured in `constraints.txt`. For backend tests and other optional features, install:
 
 ```powershell
 python -m pip install -r requirements-dev.txt -r multimodal-requirements.txt -r extraction-requirements.txt
@@ -72,7 +85,7 @@ Open the Vite URL (normally `http://localhost:5173`). FastAPI documentation is a
 
 ### Large assets and GitHub
 
-The preserved model and research bundles include files larger than GitHub's regular-file limit. `.gitattributes` marks model/data/archive formats for Git LFS, and `.gitignore` explicitly keeps runtime assets eligible for version control. Install Git LFS before adding/committing the files (`git lfs install`, then `git lfs track` rules are already recorded); collaborators must run `git lfs pull` before using the application. Git LFS storage and bandwidth quotas apply. The current workspace does not include a `.git` directory, so initialize/attach the intended GitHub remote in your own publishing workflow.
+The preserved model and research bundles include files larger than GitHub's regular-file limit. `.gitattributes` marks model/data/archive formats, including Objective 4 `.pt` and Objective 5 `.keras` weights, for Git LFS; `.gitignore` keeps runtime assets eligible for version control. Install Git LFS before adding/committing files (`git lfs install`, then use the recorded rules). A fresh clone needs the required LFS runtime assets before model tests; Git LFS storage and bandwidth quotas apply. To retrieve only Objective 4 checkpoints, run `git lfs pull --include="assets/models/objective4/**"` from the repository root.
 
 ## Tests and builds
 
@@ -87,8 +100,8 @@ npm.cmd test
 npm.cmd run build
 ```
 
-The backend suite loads real supplied Objective 2 assets, including NB04 inference. Objective 1 has checkpoint, upload, pipeline, and diagnostic-rendering tests, but successful inference with a suitable real pilot recording has not been validated. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for detailed implementation and verification history.
+The backend suite loads real supplied Objective 2 assets, including NB04 inference, and Objective 4 tests load all four Git LFS checkpoints before exercising image/audio model shapes and preprocessing. Objective 1 has checkpoint, upload, pipeline, and diagnostic-rendering tests, but successful inference with a suitable real pilot recording has not been validated. Objective 4 fusion labels and training targets remain unvalidated; review the module disclaimer before interpreting any output.
 
-## Adding Objectives 3–6
+## Adding Objective 6
 
-Each student owns one `backend/services/objectiveN/` package, `frontend/src/modules/objectiveN/` module, `tests/objectiveN/` suite, and any module-specific research/assets. Add real features only; the empty module README files describe ownership and registration. Register the backend router and lifespan-managed dependencies in `backend/main.py`; add one navigation/module entry in the frontend composition layer and use `frontend/src/shared/api/client.js` for transport. Keep schemas, service logic, views, styles, assets, and tests inside the module. Preserve existing routes and response behavior. Full instructions and a review checklist are in [docs/integration/student-module-contract.md](docs/integration/student-module-contract.md).
+Objective 6 owns `backend/services/objective6/`, `frontend/src/modules/objective6/`, `tests/objective6/`, and any module-specific runtime assets. Add real features only; its module README files describe ownership and registration. Register its backend router in `backend/main.py`; add one navigation/module entry in the frontend composition layer and use `frontend/src/shared/api/client.js` for transport. Keep service logic, views, styles, assets, and tests inside the module. Preserve existing routes and response behavior. Full instructions and a review checklist are in [docs/integration/student-module-contract.md](docs/integration/student-module-contract.md).

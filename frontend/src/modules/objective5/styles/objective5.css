@@ -1,0 +1,59 @@
+.objective5 { max-width: 1280px; margin: 0 auto; color: var(--ink-900, #172033); }
+.objective5-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+.objective5-kicker { color: var(--blue-700, #2458a6); font-size: .75rem; font-weight: 750; letter-spacing: .12em; }
+.objective5-header h1 { margin: .35rem 0; font-size: clamp(1.7rem, 3vw, 2.45rem); }
+.objective5-header p, .objective5-card-heading p { margin: 0; color: var(--ink-500, #64748b); }
+.objective5-mark, .objective5-icon { display: grid; place-items: center; flex: 0 0 auto; color: #2458a6; background: #eaf1ff; border-radius: 12px; }
+.objective5-mark { width: 52px; height: 52px; }
+.objective5-capability, .objective5-input-card, .objective5-results-card { border: 1px solid var(--line, #dfe5ee); border-radius: 15px; background: #fff; box-shadow: 0 8px 26px rgba(20, 35, 60, .045); }
+.objective5-capability { padding: .9rem 1.1rem; margin-bottom: 1rem; background: #fff9ed; border-color: #f2dfb6; }
+.objective5-capability-heading { display: flex; align-items: center; gap: .55rem; }
+.objective5-status-dot { width: 9px; height: 9px; border-radius: 99px; background: #d89022; }
+.objective5-missing { color: #624619; font-size: .9rem; }
+.objective5-missing p { margin-bottom: .35rem; }
+.objective5-missing ul { margin: 0; padding-left: 1.2rem; columns: 2; }
+.objective5-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 1rem; align-items: start; }
+.objective5-input-card, .objective5-results-card { padding: 1.2rem; min-width: 0; }
+.objective5-card-heading { display: flex; gap: .75rem; align-items: center; margin-bottom: 1.1rem; }
+.objective5-icon { width: 38px; height: 38px; }
+.objective5-card-heading h2 { font-size: 1.08rem; margin: 0 0 .2rem; }
+.objective5-card-heading p { font-size: .84rem; }
+.objective5-field { display: grid; gap: .45rem; margin: 1rem 0; font-size: .88rem; font-weight: 650; }
+.objective5-field > span { display: flex; justify-content: space-between; gap: .5rem; }
+.objective5-field small { color: var(--ink-500, #64748b); font-size: .76rem; font-weight: 450; }
+.objective5-field input, .objective5-field textarea { width: 100%; padding: .7rem; border: 1px solid var(--line, #dfe5ee); border-radius: 9px; color: inherit; background: #fff; font: inherit; font-weight: 400; }
+.objective5-file-picker { position: relative; display: flex; align-items: center; gap: .65rem; min-height: 46px; padding: .4rem; overflow: hidden; border: 1px solid var(--line, #dfe5ee); border-radius: 9px; background: #fff; cursor: pointer; }
+.objective5-file-picker input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.objective5-file-picker:focus-within { outline: 2px solid #9bbaf2; border-color: #4a7ed0; }
+.objective5-file-picker > span { display: block; }
+.objective5-file-button { flex: 0 0 auto; padding: .45rem .7rem; border: 1px solid var(--line, #dfe5ee); border-radius: 6px; background: #f4f7fb; font-size: .82rem; font-weight: 600; }
+.objective5-selected-file { overflow: hidden; color: var(--ink-500, #64748b); font-size: .8rem; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.objective5-field textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .78rem; }
+.objective5-field input:focus, .objective5-field textarea:focus { outline: 2px solid #9bbaf2; border-color: #4a7ed0; }
+.objective5-image-preview { max-height: 190px; max-width: 100%; object-fit: contain; border-radius: 9px; background: #f4f6f9; }
+.objective5-file-name, .objective5-hint { color: var(--ink-500, #64748b); font-size: .8rem; }
+.objective5-file-name { margin: -.45rem 0 .8rem; }
+.objective5-hint { line-height: 1.5; }
+.objective5-error { color: #a33030; background: #fff2f1; padding: .65rem .8rem; border-radius: 8px; font-size: .85rem; }
+.objective5-submit { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 44px; margin-top: .5rem; border: 0; border-radius: 9px; color: white; background: #2458a6; font: inherit; font-weight: 650; cursor: pointer; }
+.objective5-submit:hover:not(:disabled) { background: #1d488c; }
+.objective5-submit:disabled { cursor: not-allowed; opacity: .55; }
+.objective5-spin { animation: objective5-spin .9s linear infinite; }
+@keyframes objective5-spin { to { transform: rotate(360deg); } }
+.objective5-empty { min-height: 220px; display: grid; align-content: center; justify-items: center; gap: .5rem; color: var(--ink-500, #64748b); text-align: center; }
+.objective5-empty p { max-width: 270px; margin: 0; }
+.objective5-result-status { padding: 1rem; border-radius: 11px; background: #fff3f1; border: 1px solid #f5d1cc; }
+.objective5-result-status.is-normal { background: #f0faf4; border-color: #ccebd8; }
+.objective5-result-status span { display: block; color: var(--ink-500, #64748b); font-size: .8rem; }
+.objective5-result-status b { display: block; margin: .18rem 0; font-size: 1.15rem; }
+.objective5-result-status p { margin: .35rem 0 0; font-size: .88rem; }
+.objective5-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .8rem; }
+.objective5-metric { display: grid; gap: .3rem; padding: .8rem; border: 1px solid var(--line, #dfe5ee); border-radius: 10px; }
+.objective5-metric span { color: var(--ink-500, #64748b); font-size: .76rem; }
+.objective5-metric b { font-size: 1.1rem; }
+.objective5-contour { margin: .9rem 0 0; }
+.objective5-contour img { display: block; max-width: 100%; max-height: 340px; margin: 0 auto; border-radius: 9px; object-fit: contain; }
+.objective5-contour figcaption { margin-top: .5rem; color: var(--ink-500, #64748b); font-size: .8rem; text-align: center; }
+.objective5-disclaimer { margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line, #dfe5ee); color: var(--ink-500, #64748b); font-size: .77rem; line-height: 1.5; }
+@media (max-width: 900px) { .objective5-layout { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .objective5-input-card, .objective5-results-card { padding: .9rem; } .objective5-missing ul { columns: 1; } .objective5-field > span { display: grid; } .objective5-metrics { gap: .5rem; } }

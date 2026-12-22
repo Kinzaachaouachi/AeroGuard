@@ -8,14 +8,19 @@ from backend.services.objective2.service import InvestigationService
 from backend.services.objective1.router import router as objective1_router
 from backend.services.objective2.router import router as objective2_router
 from backend.services.objective3.router import router as objective3_router
+from backend.services.objective4.model_loader import Objective4ModelLoader
+from backend.services.objective4.router import router as objective4_router
+from backend.services.objective5.router import router as objective5_router
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
     application.state.investigation_service = service.initialize()
+    application.state.objective4_model_loader = Objective4ModelLoader()
     try:
         yield
     finally:
         application.state.investigation_service = None
+        application.state.objective4_model_loader = None
 
 
 app = FastAPI(title="AERO Investigation Support API", version="1.0.0", description="Research prototype for aviation accident investigation support. Predictions are not confirmed causes.", lifespan=lifespan)
@@ -23,6 +28,8 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 app.include_router(objective1_router)
 app.include_router(objective2_router)
 app.include_router(objective3_router)
+app.include_router(objective4_router)
+app.include_router(objective5_router)
 
 
 class LazyInvestigationService:

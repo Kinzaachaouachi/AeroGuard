@@ -1,4 +1,4 @@
-export const API = import.meta.env?.VITE_API_URL || 'http://localhost:8000/api';
+export const API = import.meta.env?.VITE_API_URL || '/api';
 
 export function createApiClient({ baseUrl = API, fetchImpl = globalThis.fetch, timeoutMs = 45000 } = {}) {
   async function request(path, options = {}, consume = response => response) {
@@ -23,7 +23,7 @@ export function createApiClient({ baseUrl = API, fetchImpl = globalThis.fetch, t
       cleanup();
       if (externalSignal?.aborted) throw new Error('The request was cancelled.');
       if (timedOut || error?.name === 'AbortError') throw new Error('The request timed out. Please retry.');
-      throw new Error('Could not reach the AERO API. Check the backend connection and retry.');
+      throw new Error('Could not reach the AERO API. Make sure the backend is running on port 8000, then retry.');
     }
 
     try {

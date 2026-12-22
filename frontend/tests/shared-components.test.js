@@ -64,7 +64,7 @@ test('annotated video player uses the URL provided by the readiness response', (
   const html = renderToStaticMarkup(React.createElement(VisualVideoReview, {
     jobId: 'job-1', visualization: { status: 'completed', video_url: '/api/objective1/jobs/job-1/visualization/video', timeline: [] },
   }));
-  assert.match(html, /src="http:\/\/localhost:8000\/api\/objective1\/jobs\/job-1\/visualization\/video"/);
+  assert.match(html, /src="http:\/\/localhost\/api\/objective1\/jobs\/job-1\/visualization\/video"/);
 });
 
 test('historical accident case view renders profile, analysis, and evidence sections', () => {
@@ -77,15 +77,18 @@ test('historical accident case view renders profile, analysis, and evidence sect
   assert.match(html, /Official NTSB findings/);
 });
 
-test('project home represents six objectives without inventing scopes for objectives 4–6', () => {
+test('project home lists all five available workflows and leaves only objective 6 pending', () => {
   const html = renderToStaticMarkup(React.createElement(HomePage, { onNavigate() {}, serviceStatus: 'available' }));
   assert.match(html, /AEROguard/);
   assert.match(html, /Pilot State &amp; Behavioral Analysis/);
   assert.match(html, /Historical Aviation Accident Investigation/);
   assert.match(html, /Flight Delay &amp; Propagation/);
-  for (const number of [4, 5, 6]) {
-    assert.match(html, new RegExp(`Objective ${number}`));
-  }
+  assert.match(html, /OBJECTIVE 04/);
+  assert.match(html, /Airplane A &amp; B Checks/);
+  assert.match(html, /OBJECTIVE 05/);
+  assert.match(html, /Engine Health Assistant/);
+  assert.match(html, /Objective 6/);
+  assert.doesNotMatch(html, /Objective 4/);
   assert.match(html, /scope and objective title have not yet been documented/);
 });
 

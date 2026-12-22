@@ -1,0 +1,5 @@
+# Objective 5 inference dependencies for the supported Python 3.10 Windows CPU setup.
+tensorflow-intel==2.18.0; sys_platform == "win32"
+keras==3.12.4
+dill==0.3.8
+lightgbm==4.6.0
