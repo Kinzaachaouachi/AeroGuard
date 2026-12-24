@@ -1,0 +1,41 @@
+{
+  "model": "D1_MLP_Aviation_Weather",
+  "quantiles": {
+    "absolute_90": 330.2082519531,
+    "absolute_95": 374.6714956152,
+    "normalized_90": 1.0268791864,
+    "normalized_95": 1.2032631683
+  },
+  "normalization_floor_kg": 100.0,
+  "source_file": "D9_uncertainty_parameters.json",
+  "source_sha256": "4f20def9005f8d3dfd0d453c392c011ebcfe25e4d34ccb45ea6a9d5d3784b0a0",
+  "quantile_evidence": {
+    "absolute_90": [
+      {
+        "json_path": "/quantiles/0/quantile",
+        "value": 330.2082519531
+      }
+    ],
+    "absolute_95": [
+      {
+        "json_path": "/quantiles/1/quantile",
+        "value": 374.6714956152
+      }
+    ],
+    "normalized_90": [
+      {
+        "json_path": "/quantiles/2/quantile",
+        "value": 1.0268791864
+      }
+    ],
+    "normalized_95": [
+      {
+        "json_path": "/quantiles/3/quantile",
+        "value": 1.2032631683
+      }
+    ]
+  },
+  "calibration_unit": "flight",
+  "status": "EXPLORATORY_ONLY",
+  "formal_coverage_guarantee": false
+}

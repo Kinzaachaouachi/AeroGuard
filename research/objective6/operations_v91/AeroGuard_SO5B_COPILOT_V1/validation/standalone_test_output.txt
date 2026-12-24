@@ -1,0 +1,12 @@
+Scientific runtime: PASSED
+Local CO2 reproduction: PASSED
+Local scientific retrieval: PASSED
+Tool authorization: PASSED
+Agentic orchestration with mocked LLM: PASSED
+Citation normalization: PASSED
+Memory update: PASSED
+Invalid citation alias rejection: PASSED
+Standalone scientific reports: PASSED
+Conversation memory cleared
+Memory reset: PASSED
+STANDALONE_COPILOT_VALIDATED

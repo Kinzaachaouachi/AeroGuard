@@ -1,0 +1,480 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "list_flight_references",
+      "description": "List the eight available cruise reference segments before selecting a baseline.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_fuel_options",
+      "description": "List available Jet A-1 and SAF configurations.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_catalog_scenario",
+      "description": "Retrieve a previously calculated flight and fuel configuration from the scenario catalog.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "pattern": "^SCN_[0-9]{6}$"
+          },
+          "fuel_configuration_id": {
+            "type": "string",
+            "enum": [
+              "ESAF_DAC_SOLAR_010",
+              "ESAF_DAC_SOLAR_030",
+              "ESAF_DAC_SOLAR_050",
+              "ESAF_DAC_WIND_010",
+              "ESAF_DAC_WIND_030",
+              "ESAF_DAC_WIND_050",
+              "FT_AGRICULTURAL_010",
+              "FT_AGRICULTURAL_030",
+              "FT_AGRICULTURAL_050",
+              "FT_FORESTRY_010",
+              "FT_FORESTRY_030",
+              "FT_FORESTRY_050",
+              "FT_MSW_NBC_16_010",
+              "FT_MSW_NBC_16_030",
+              "FT_MSW_NBC_16_050",
+              "HEFA_TALLOW_010",
+              "HEFA_TALLOW_030",
+              "HEFA_TALLOW_050",
+              "HEFA_UCO_010",
+              "HEFA_UCO_030",
+              "HEFA_UCO_050",
+              "JET_A1_000"
+            ],
+            "description": "Existing catalog fuel configuration",
+            "default": "JET_A1_000"
+          }
+        },
+        "required": [
+          "scenario_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "simulate_flight_profile",
+      "description": "Simulate a custom cruise profile at fixed ground distance using OpenAP. Supports altitude, speed, assumed mass, temperature and SAF changes, including off-grid values.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "baseline_id": {
+            "type": "string",
+            "enum": [
+              "BASE_0001",
+              "BASE_0002",
+              "BASE_0003",
+              "BASE_0004",
+              "BASE_0005",
+              "BASE_0006",
+              "BASE_0007",
+              "BASE_0008"
+            ],
+            "description": "Reference cruise segment"
+          },
+          "altitude_delta_ft": {
+            "type": "number",
+            "description": "Altitude variation in feet",
+            "minimum": -2000,
+            "maximum": 2000,
+            "default": 0
+          },
+          "tas_delta_kt": {
+            "type": "number",
+            "description": "True airspeed variation in knots",
+            "minimum": -20,
+            "maximum": 20,
+            "default": 0
+          },
+          "mass_scenario": {
+            "type": "string",
+            "enum": [
+              "LIGHT",
+              "MEDIUM",
+              "HEAVY"
+            ],
+            "description": "Exploratory aircraft mass assumption",
+            "default": "MEDIUM"
+          },
+          "isa_delta_k": {
+            "type": "number",
+            "description": "ISA temperature deviation change in kelvin",
+            "minimum": -5,
+            "maximum": 5,
+            "default": 0
+          },
+          "pathway": {
+            "type": "string",
+            "enum": [
+              "ESAF_DAC_SOLAR",
+              "ESAF_DAC_WIND",
+              "FT_AGRICULTURAL",
+              "FT_FORESTRY",
+              "FT_MSW_NBC_16",
+              "HEFA_TALLOW",
+              "HEFA_UCO",
+              "JET_A1"
+            ],
+            "description": "Selected fuel production pathway",
+            "default": "JET_A1"
+          },
+          "saf_fraction": {
+            "type": "number",
+            "description": "SAF fraction: 0.25 means 25 percent",
+            "minimum": 0,
+            "maximum": 0.5,
+            "default": 0
+          }
+        },
+        "required": [
+          "baseline_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_portfolio_strategies",
+      "description": "Retrieve the existing ECO, BALANCED and CLIMATE optimization strategies.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "optimize_flight_portfolio",
+      "description": "Optimize cruise profiles and SAF allocations over the eight reference segments using binary MILP and epsilon constraints.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "budget_usd": {
+            "type": "number",
+            "description": "Maximum incremental fuel budget in USD",
+            "minimum": 0
+          },
+          "max_positive_delay_min": {
+            "type": "number",
+            "description": "Maximum aggregate positive delay in minutes",
+            "minimum": 0,
+            "default": 2
+          },
+          "max_portfolio_saf_fraction": {
+            "type": "number",
+            "description": "Maximum aggregate SAF mass fraction",
+            "minimum": 0,
+            "maximum": 0.5,
+            "default": 0.3
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "JOINT",
+              "SAF_ONLY",
+              "FLIGHT_ONLY"
+            ],
+            "description": "Optimization mode",
+            "default": "JOINT"
+          },
+          "pathway_caps_kg": {
+            "type": "object",
+            "description": "Optional SAF pathway supply caps in kg",
+            "properties": {
+              "ESAF_DAC_SOLAR": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              },
+              "ESAF_DAC_WIND": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              },
+              "FT_AGRICULTURAL": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              },
+              "FT_FORESTRY": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              },
+              "FT_MSW_NBC_16": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              },
+              "HEFA_TALLOW": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              },
+              "HEFA_UCO": {
+                "type": "number",
+                "description": "Available SAF mass in kg",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "budget_usd"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "optimize_saf_allocation",
+      "description": "Optimize SAF production and allocation under budget, feedstock and electricity constraints using the SO4 linear optimizer. Different scale and units from SO5-A.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "total_fuel_t": {
+            "type": "number",
+            "description": "Total fuel demand in metric tonnes",
+            "minimum": 0
+          },
+          "budget_musd": {
+            "type": "number",
+            "description": "Incremental SAF budget in million USD. Omission means no explicit budget constraint.",
+            "minimum": 0
+          },
+          "required_blend": {
+            "type": "number",
+            "description": "Required SAF fraction, not percentage",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "resource_multiplier": {
+            "type": "number",
+            "description": "Multiplier applied to resource availability",
+            "minimum": 0,
+            "default": 1
+          },
+          "objective": {
+            "type": "string",
+            "enum": [
+              "max_abatement",
+              "min_cost"
+            ],
+            "description": "Optimization objective",
+            "default": "max_abatement"
+          },
+          "resource_overrides": {
+            "type": "object",
+            "description": "Feedstock limits in kt and electricity limits in GWh",
+            "properties": {
+              "Feedstock: uco": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Feedstock: tallow": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Feedstock: msw": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Feedstock: agricultural": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Feedstock: forestry": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Total PtL electricity": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Electricity: ESAF_DAC_WIND": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              },
+              "Electricity: ESAF_DAC_SOLAR": {
+                "type": "number",
+                "description": "Nonnegative resource limit",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "jet_price_usd_kg": {
+            "type": "number",
+            "description": "Conventional fuel price in USD/kg",
+            "minimum": 0
+          },
+          "saf_price_multiplier": {
+            "type": "number",
+            "description": "Multiplier applied to SAF prices",
+            "minimum": 0,
+            "default": 1
+          },
+          "max_saf_fraction": {
+            "type": "number",
+            "description": "Maximum SAF fraction",
+            "minimum": 0,
+            "maximum": 0.5
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate_jet_co2",
+      "description": "Calculate conventional Jet A-1 combustion CO2 emissions from a supplied fuel mass.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fuel_kg": {
+            "type": "number",
+            "description": "Jet A-1 consumption in kilograms",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "fuel_kg"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_prediction_references",
+      "description": "List historical intervals available for D1 fuel inference. Supports aircraft filtering and pagination.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "aircraft_type": {
+            "type": "string",
+            "enum": [
+              "A20N",
+              "A21N",
+              "A319",
+              "A320",
+              "A332",
+              "A359",
+              "B738",
+              "B744",
+              "B772",
+              "B77W"
+            ],
+            "description": "Optional ICAO aircraft type"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "predict_reference_fuel",
+      "description": "Run the original D1 MLP on the 40 verified aviation and weather features of a known historical reference interval.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Existing historical interval sample_id. Use list_prediction_references to discover IDs."
+          }
+        },
+        "required": [
+          "sample_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_fuel_uncertainty",
+      "description": "Calculate absolute and normalized exploratory fuel prediction intervals at nominal 90 or 95 percent levels using SO2-D calibration.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Existing historical interval sample_id. Use list_prediction_references to discover IDs."
+          },
+          "nominal_level": {
+            "type": "integer",
+            "enum": [
+              90,
+              95
+            ],
+            "default": 90
+          }
+        },
+        "required": [
+          "sample_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

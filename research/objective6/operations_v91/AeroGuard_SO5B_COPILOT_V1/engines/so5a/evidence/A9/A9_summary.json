@@ -1,0 +1,89 @@
+{
+  "module": "SO5-A",
+  "stage": "A9",
+  "audited_portfolios": 20,
+  "independent_checks_per_portfolio": 18,
+  "total_independent_checks": 360,
+  "portfolios_passing_all_checks": 20,
+  "stress_cases_per_strategy": 81,
+  "total_stress_tests": 243,
+  "custom_optimization_tests_passed": 3,
+  "invalid_request_tests_passed": 5,
+  "sampled_all_mode_pareto_solutions": 14,
+  "documented_scientific_limitations": 27,
+  "portfolio_calculations_reproduced": true,
+  "original_a8_constraints_verified": true,
+  "upstream_pcr_sensitivity_verified": true,
+  "fixed_allocation_stress_tests_completed": true,
+  "stress_test_factors": {
+    "jet_price": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "saf_price": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "saf_lcef": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "fuel_saving_realization": [
+      0.0,
+      0.5,
+      1.0
+    ]
+  },
+  "stress_results_by_strategy": [
+    {
+      "strategy": "BALANCED",
+      "tested_cases": 81,
+      "minimum_reduction_pct": 25.609765,
+      "median_reduction_pct": 27.138667,
+      "maximum_reduction_pct": 28.655022,
+      "minimum_incremental_cost_usd": 181.510383,
+      "maximum_incremental_cost_usd": 1186.858384,
+      "budget_respected_pct": 48.148148,
+      "saf_cap_respected_pct": 100.0,
+      "accounting_constraints_respected_pct": 48.148148,
+      "positive_abatement_pct": 100.0
+    },
+    {
+      "strategy": "CLIMATE",
+      "tested_cases": 81,
+      "minimum_reduction_pct": 27.1884,
+      "median_reduction_pct": 28.54733,
+      "maximum_reduction_pct": 29.898446,
+      "minimum_incremental_cost_usd": 1712.247543,
+      "maximum_incremental_cost_usd": 3549.241988,
+      "budget_respected_pct": 48.148148,
+      "saf_cap_respected_pct": 100.0,
+      "accounting_constraints_respected_pct": 48.148148,
+      "positive_abatement_pct": 100.0
+    },
+    {
+      "strategy": "ECO",
+      "tested_cases": 81,
+      "minimum_reduction_pct": 6.075663,
+      "median_reduction_pct": 7.60794,
+      "maximum_reduction_pct": 9.136416,
+      "minimum_incremental_cost_usd": -103.509203,
+      "maximum_incremental_cost_usd": 171.244131,
+      "budget_respected_pct": 37.037037,
+      "saf_cap_respected_pct": 100.0,
+      "accounting_constraints_respected_pct": 37.037037,
+      "positive_abatement_pct": 100.0
+    }
+  ],
+  "robust_optimization_performed": false,
+  "formal_uncertainty_coverage_established": false,
+  "stress_frequencies_are_probabilities": false,
+  "actual_saf_supply_verified": false,
+  "independent_real_world_validation": false,
+  "operational_feasibility_verified": false,
+  "models_retrained": false,
+  "status": "A9_COMPLETED"
+}

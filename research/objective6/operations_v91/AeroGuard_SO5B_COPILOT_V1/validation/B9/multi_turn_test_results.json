@@ -1,0 +1,268 @@
+[
+  {
+    "question": "Utilise ton outil scientifique pour calculer les émissions de CO2 de combustion de 1250 kg de Jet A-1. Donne le résultat en kg de CO2 et cite l'outil.",
+    "answer": "Les 1250 kg de Jet A‑1 produisent :\n\n**CO₂ de combustion = 3950 kg CO₂**\n\n[ T1 ]",
+    "provider": "GroqCloud",
+    "model": "openai/gpt-oss-20b",
+    "status": "ANSWER_GENERATED",
+    "tool_calls": 1,
+    "successful_tool_calls": 1,
+    "trace": [
+      {
+        "evidence_id": "T1",
+        "tool": "calculate_jet_co2",
+        "arguments": {
+          "fuel_kg": 1250
+        },
+        "success": true,
+        "response": {
+          "success": true,
+          "tool": "calculate_jet_co2",
+          "source": "SO3 / SO5-A combustion CO2 factor",
+          "input_arguments": {
+            "fuel_kg": 1250
+          },
+          "result": {
+            "success": true,
+            "fuel_type": "JET_A1",
+            "fuel_kg": 1250,
+            "emission_factor_kg_co2_per_kg_fuel": 3.16,
+            "combustion_co2_kg": 3950.0,
+            "calculation": "fuel_kg * emission_factor",
+            "lifecycle_emissions_included": false,
+            "non_co2_effects_included": false,
+            "direct_emissions_measurement": false
+          },
+          "limitations": [
+            "Combustion CO2 only.",
+            "Not lifecycle CO2 equivalent.",
+            "Not a complete climate impact assessment."
+          ],
+          "evidence_id": "T1"
+        },
+        "local_result": {
+          "success": true,
+          "tool": "calculate_jet_co2",
+          "source": "SO3 / SO5-A combustion CO2 factor",
+          "input_arguments": {
+            "fuel_kg": 1250
+          },
+          "result": {
+            "success": true,
+            "fuel_type": "JET_A1",
+            "fuel_kg": 1250,
+            "emission_factor_kg_co2_per_kg_fuel": 3.16,
+            "combustion_co2_kg": 3950.0,
+            "calculation": "fuel_kg * emission_factor",
+            "lifecycle_emissions_included": false,
+            "non_co2_effects_included": false,
+            "direct_emissions_measurement": false
+          },
+          "limitations": [
+            "Combustion CO2 only.",
+            "Not lifecycle CO2 equivalent.",
+            "Not a complete climate impact assessment."
+          ]
+        },
+        "latency_seconds": 0.0009581669996805431
+      }
+    ],
+    "references": [
+      {
+        "citation_id": "T1",
+        "type": "scientific_tool",
+        "tool": "calculate_jet_co2",
+        "source": "SO3 / SO5-A combustion CO2 factor"
+      }
+    ],
+    "citation_audit": {
+      "citations_found": [
+        "T1"
+      ],
+      "invalid_citations": [],
+      "citation_identifiers_valid": true,
+      "citation_present": true,
+      "document_citation_present": false,
+      "semantic_entailment_verified": false,
+      "normalization_applied": false
+    },
+    "api_calls": 2,
+    "api_records": [
+      {
+        "finish_reason": "tool_calls",
+        "usage": {
+          "queue_time": 0.193789265,
+          "prompt_tokens": 670,
+          "prompt_time": 0.033807145,
+          "completion_tokens": 68,
+          "completion_time": 0.069648382,
+          "total_tokens": 738,
+          "total_time": 0.103455527,
+          "completion_tokens_details": {
+            "reasoning_tokens": 39
+          }
+        },
+        "model": "openai/gpt-oss-20b",
+        "provider": "GroqCloud",
+        "latency_seconds": 0.4947631850000107
+      },
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "queue_time": 0.074992805,
+          "prompt_tokens": 885,
+          "prompt_time": 0.063704797,
+          "completion_tokens": 72,
+          "completion_time": 0.074499783,
+          "total_tokens": 957,
+          "total_time": 0.13820458,
+          "completion_tokens_details": {
+            "reasoning_tokens": 27
+          }
+        },
+        "model": "openai/gpt-oss-20b",
+        "provider": "GroqCloud",
+        "latency_seconds": 0.4073296480000863
+      }
+    ],
+    "total_tokens": 1695,
+    "latency_seconds": 0.9063933150000594,
+    "factual_accuracy_verified": false
+  },
+  {
+    "question": "Et si je double la quantité de carburant de ma question précédente ? Utilise de nouveau l'outil scientifique. Donne le résultat en kg de CO2 et cite l'outil.",
+    "answer": "Doublant la quantité de carburant à 2500 kg de Jet A‑1, les émissions de CO₂ de combustion sont :\n\n**CO₂ de combustion = 7900 kg CO₂** [T1]",
+    "provider": "GroqCloud",
+    "model": "openai/gpt-oss-20b",
+    "status": "ANSWER_GENERATED",
+    "tool_calls": 1,
+    "successful_tool_calls": 1,
+    "trace": [
+      {
+        "evidence_id": "T1",
+        "tool": "calculate_jet_co2",
+        "arguments": {
+          "fuel_kg": 2500
+        },
+        "success": true,
+        "response": {
+          "success": true,
+          "tool": "calculate_jet_co2",
+          "source": "SO3 / SO5-A combustion CO2 factor",
+          "input_arguments": {
+            "fuel_kg": 2500
+          },
+          "result": {
+            "success": true,
+            "fuel_type": "JET_A1",
+            "fuel_kg": 2500,
+            "emission_factor_kg_co2_per_kg_fuel": 3.16,
+            "combustion_co2_kg": 7900.0,
+            "calculation": "fuel_kg * emission_factor",
+            "lifecycle_emissions_included": false,
+            "non_co2_effects_included": false,
+            "direct_emissions_measurement": false
+          },
+          "limitations": [
+            "Combustion CO2 only.",
+            "Not lifecycle CO2 equivalent.",
+            "Not a complete climate impact assessment."
+          ],
+          "evidence_id": "T1"
+        },
+        "local_result": {
+          "success": true,
+          "tool": "calculate_jet_co2",
+          "source": "SO3 / SO5-A combustion CO2 factor",
+          "input_arguments": {
+            "fuel_kg": 2500
+          },
+          "result": {
+            "success": true,
+            "fuel_type": "JET_A1",
+            "fuel_kg": 2500,
+            "emission_factor_kg_co2_per_kg_fuel": 3.16,
+            "combustion_co2_kg": 7900.0,
+            "calculation": "fuel_kg * emission_factor",
+            "lifecycle_emissions_included": false,
+            "non_co2_effects_included": false,
+            "direct_emissions_measurement": false
+          },
+          "limitations": [
+            "Combustion CO2 only.",
+            "Not lifecycle CO2 equivalent.",
+            "Not a complete climate impact assessment."
+          ]
+        },
+        "latency_seconds": 0.0007973589999892283
+      }
+    ],
+    "references": [
+      {
+        "citation_id": "T1",
+        "type": "scientific_tool",
+        "tool": "calculate_jet_co2",
+        "source": "SO3 / SO5-A combustion CO2 factor"
+      }
+    ],
+    "citation_audit": {
+      "citations_found": [
+        "T1"
+      ],
+      "invalid_citations": [],
+      "citation_identifiers_valid": true,
+      "citation_present": true,
+      "document_citation_present": false,
+      "semantic_entailment_verified": false,
+      "normalization_applied": false
+    },
+    "api_calls": 2,
+    "api_records": [
+      {
+        "finish_reason": "tool_calls",
+        "usage": {
+          "queue_time": 0.075229666,
+          "prompt_tokens": 750,
+          "prompt_time": 0.030269194,
+          "completion_tokens": 62,
+          "completion_time": 0.121557884,
+          "total_tokens": 812,
+          "total_time": 0.151827078,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 33
+          }
+        },
+        "model": "openai/gpt-oss-20b",
+        "provider": "GroqCloud",
+        "latency_seconds": 0.41760547900003075
+      },
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "queue_time": 0.230410725,
+          "prompt_tokens": 965,
+          "prompt_time": 0.040957575,
+          "completion_tokens": 89,
+          "completion_time": 0.094360858,
+          "total_tokens": 1054,
+          "total_time": 0.135318433,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 29
+          }
+        },
+        "model": "openai/gpt-oss-20b",
+        "provider": "GroqCloud",
+        "latency_seconds": 0.5667886380001619
+      }
+    ],
+    "total_tokens": 1866,
+    "latency_seconds": 0.9885043829999631,
+    "factual_accuracy_verified": false
+  }
+]

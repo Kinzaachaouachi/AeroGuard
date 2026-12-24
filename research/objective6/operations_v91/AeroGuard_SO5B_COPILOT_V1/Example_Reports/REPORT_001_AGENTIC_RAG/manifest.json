@@ -1,0 +1,20 @@
+{
+  "report_id": "REPORT_001_AGENTIC_RAG",
+  "files": [
+    {
+      "filename": "report.json",
+      "size_bytes": 15777,
+      "sha256": "ff83f75d5e06e7d96dfd4cf67b033165c5860c0465ede6d6f9a37b6870e5d865"
+    },
+    {
+      "filename": "report.md",
+      "size_bytes": 8304,
+      "sha256": "7b31dc40b49bc50056f62e74d630cb39a9fb69489556eb8bda80d0b9f6178643"
+    },
+    {
+      "filename": "report.html",
+      "size_bytes": 12235,
+      "sha256": "3a6fbcaa775af063af4b170d02c955b555a5f27b8adefea77c2f6c042af36ebd"
+    }
+  ]
+}

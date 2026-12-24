@@ -11,3 +11,8 @@
 data/**/*.csv filter=lfs diff=lfs merge=lfs -text
 research/**/*.csv filter=lfs diff=lfs merge=lfs -text
 assets/models/**/*.csv filter=lfs diff=lfs merge=lfs -text
+backend/services/objective6/operations_v91/** -text
+assets/models/objective6/operations_v91/** -text
+data/objective6/operations_v91/** -text
+research/objective6/operations_v91/** -text
+tests/objective6/.standalone_v91/** -text

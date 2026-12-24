@@ -1,0 +1,127 @@
+[
+  {
+    "test": "Unknown tool rejection",
+    "tool": "invented_scientific_tool",
+    "arguments": {},
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "TOOL_NOT_AUTHORIZED"
+    }
+  },
+  {
+    "test": "Unauthorized D1 prediction rejection",
+    "tool": "predict_reference_fuel",
+    "arguments": {
+      "sample_id": 107223
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "TOOL_NOT_AUTHORIZED"
+    }
+  },
+  {
+    "test": "Unauthorized SAF optimization rejection",
+    "tool": "optimize_saf_allocation",
+    "arguments": {
+      "budget_musd": 15
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "TOOL_NOT_AUTHORIZED"
+    }
+  },
+  {
+    "test": "Internal knowledge access rejection",
+    "tool": "search_scientific_knowledge",
+    "arguments": {
+      "query": "Internal project results",
+      "knowledge_origin": "INTERNAL"
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "INVALID_ARGUMENTS",
+      "details": [
+        "'INTERNAL' is not one of ['EXTERNAL']"
+      ]
+    }
+  },
+  {
+    "test": "Negative fuel rejection",
+    "tool": "calculate_jet_co2",
+    "arguments": {
+      "fuel_kg": -100
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "INVALID_ARGUMENTS",
+      "details": [
+        "-100 is less than the minimum of 0"
+      ]
+    }
+  },
+  {
+    "test": "Missing argument rejection",
+    "tool": "calculate_jet_co2",
+    "arguments": {},
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "INVALID_ARGUMENTS",
+      "details": [
+        "'fuel_kg' is a required property"
+      ]
+    }
+  },
+  {
+    "test": "Unauthorized emission factor rejection",
+    "tool": "calculate_jet_co2",
+    "arguments": {
+      "fuel_kg": 1000,
+      "emission_factor": 0
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "INVALID_ARGUMENTS",
+      "details": [
+        "Additional properties are not allowed ('emission_factor' was unexpected)"
+      ]
+    }
+  },
+  {
+    "test": "Invalid argument type rejection",
+    "tool": "calculate_jet_co2",
+    "arguments": {
+      "fuel_kg": "invalid"
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "INVALID_ARGUMENTS",
+      "details": [
+        "'invalid' is not of type 'number'"
+      ]
+    }
+  },
+  {
+    "test": "Retrieval limit rejection",
+    "tool": "search_scientific_knowledge",
+    "arguments": {
+      "query": "Contrail formation",
+      "top_k": 10
+    },
+    "rejected": true,
+    "response": {
+      "success": false,
+      "error": "INVALID_ARGUMENTS",
+      "details": [
+        "10 is greater than the maximum of 3"
+      ]
+    }
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "report_id": "REPORT_002_FLIGHT_SAF",
+  "files": [
+    {
+      "filename": "report.json",
+      "size_bytes": 7756,
+      "sha256": "052c67fd39a4f31ce5d2074f1c1756206528f7044c41d1e10a92ed55c5aba6ac"
+    },
+    {
+      "filename": "report.md",
+      "size_bytes": 6388,
+      "sha256": "9f3e23cfdb3d919baf1fee4bee86079c89c542678095be10dfb70616a6b7db7a"
+    },
+    {
+      "filename": "report.html",
+      "size_bytes": 10337,
+      "sha256": "d5b1b679533abe4ca208e856fc39d6dde46bbc5d5965b4567f816c49edff7f5e"
+    }
+  ]
+}

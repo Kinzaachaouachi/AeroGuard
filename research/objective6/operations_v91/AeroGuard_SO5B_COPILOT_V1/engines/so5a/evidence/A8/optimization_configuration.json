@@ -1,0 +1,41 @@
+{
+  "method": "Binary Mixed-Integer Linear Programming",
+  "solver": "SciPy MILP - HiGHS",
+  "objective": "Minimize lifecycle CO2e",
+  "budget_levels_usd": [
+    0.0,
+    127.66,
+    255.32,
+    638.29,
+    1276.58,
+    2553.15
+  ],
+  "budget_fractions": [
+    0.0,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "positive_delay_limits_min": [
+    0.0,
+    2.0
+  ],
+  "max_portfolio_saf_fraction": 0.3,
+  "baseline_ids": [
+    "BASE_0001",
+    "BASE_0002",
+    "BASE_0003",
+    "BASE_0004",
+    "BASE_0005",
+    "BASE_0006",
+    "BASE_0007",
+    "BASE_0008"
+  ],
+  "baseline_fuel_kg": 2917.8866535869115,
+  "baseline_co2e_kg": 11166.75222327711,
+  "baseline_cost_usd": 2553.1508218885474,
+  "baseline_duration_min": 70.09661666666668,
+  "experimental_constraints": true
+}

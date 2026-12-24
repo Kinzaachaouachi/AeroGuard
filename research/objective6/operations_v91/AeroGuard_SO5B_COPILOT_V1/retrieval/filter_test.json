@@ -1,0 +1,14 @@
+{
+  "arguments": {
+    "query": "AeroGuard cruise scenario limitations",
+    "method": "dense",
+    "top_k": 3,
+    "knowledge_origin": "INTERNAL",
+    "module": "SO5-A"
+  },
+  "expected_chunk_ids": [
+    "DOC_00149_CH001",
+    "DOC_00186_CH001",
+    "DOC_00153_CH001_T02"
+  ]
+}

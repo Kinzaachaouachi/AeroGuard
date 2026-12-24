@@ -1,0 +1,42 @@
+{
+  "question": "Utilise les outils AeroGuard pour calculer les émissions de CO2 de combustion de 1000 kg de Jet A-1.",
+  "provider": "GroqCloud",
+  "model": "openai/gpt-oss-20b",
+  "selected_tool": "calculate_jet_co2",
+  "arguments": {
+    "fuel_kg": 1000
+  },
+  "scientific_result": {
+    "success": true,
+    "tool": "calculate_jet_co2",
+    "source": "SO3 / SO5-A combustion CO2 factor",
+    "input_arguments": {
+      "fuel_kg": 1000
+    },
+    "result": {
+      "success": true,
+      "fuel_type": "JET_A1",
+      "fuel_kg": 1000,
+      "emission_factor_kg_co2_per_kg_fuel": 3.16,
+      "combustion_co2_kg": 3160.0,
+      "calculation": "fuel_kg * emission_factor",
+      "lifecycle_emissions_included": false,
+      "non_co2_effects_included": false,
+      "direct_emissions_measurement": false
+    },
+    "limitations": [
+      "Combustion CO2 only.",
+      "Not lifecycle CO2 equivalent.",
+      "Not a complete climate impact assessment."
+    ],
+    "evidence_id": "T1"
+  },
+  "answer": "Les émissions de CO₂ de combustion pour 1000 kg de Jet A‑1 sont :\n\n**3160 kg CO₂** [ T1 ]  \n\n> *Calcul : 1000 kg × 3,16 kg CO₂ / kg de carburant = 3160 kg CO₂.*  \n\n> *Limites : ceci ne représente que les émissions de combustion, pas les émissions totales (CO₂ e + non‑CO₂) ni l’équivalent CO₂ (CO₂e) du cycle de vie.*",
+  "usage": {
+    "api_calls": 2,
+    "prompt_tokens": 5353,
+    "completion_tokens": 222,
+    "total_tokens": 5575,
+    "api_latency_seconds": 1.1710921840001447
+  }
+}

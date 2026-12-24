@@ -1,0 +1,35 @@
+{
+  "model": "D1_MLP_Aviation_Weather",
+  "status": "EXPLORATORY_ONLY",
+  "formal_coverage_guarantee": false,
+  "calibration_unit": "flight",
+  "flight_score_aggregation": "maximum",
+  "normalization_floor_kg": 100.0,
+  "lower_bound_clipped_at_zero": true,
+  "quantiles": [
+    {
+      "method": "absolute",
+      "nominal_coverage": 0.9,
+      "quantile": 330.2082519531,
+      "calibration_flights": 216
+    },
+    {
+      "method": "absolute",
+      "nominal_coverage": 0.95,
+      "quantile": 374.6714956152,
+      "calibration_flights": 216
+    },
+    {
+      "method": "normalized",
+      "nominal_coverage": 0.9,
+      "quantile": 1.0268791864,
+      "calibration_flights": 216
+    },
+    {
+      "method": "normalized",
+      "nominal_coverage": 0.95,
+      "quantile": 1.2032631683,
+      "calibration_flights": 216
+    }
+  ]
+}

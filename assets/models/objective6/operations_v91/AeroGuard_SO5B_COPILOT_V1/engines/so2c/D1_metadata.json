@@ -1,0 +1,36 @@
+{
+  "architecture": "EarlyFusionMLP",
+  "input_groups": [
+    [
+      "aviation",
+      "weather"
+    ]
+  ],
+  "input_dimensions": [
+    93
+  ],
+  "target_scale": 200.0,
+  "configuration": {
+    "seed": 42,
+    "batch_size": 512,
+    "max_epochs": 120,
+    "patience": 15,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.15
+  },
+  "metrics": {
+    "model": "D1_MLP_Aviation_Weather",
+    "trainable_parameters": 20353,
+    "transformed_predictors": 93,
+    "best_epoch": 94,
+    "epochs_completed": 109,
+    "training_seconds": 97.51,
+    "MAE_kg": 41.605094823089225,
+    "RMSE_kg": 88.00528140911254,
+    "R2": 0.9594684932150179,
+    "WAPE_pct": 16.215722808760255,
+    "Bias_kg": -2.792363952240458
+  },
+  "protocol_sha256": "ebd05e33203ae3375d1ed2aaedf3dc03384d71d72c89269ac983b65339d8e10f"
+}

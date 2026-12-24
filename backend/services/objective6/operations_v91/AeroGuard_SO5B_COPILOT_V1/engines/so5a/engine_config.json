@@ -1,0 +1,67 @@
+{
+  "release_version": "1.0.0",
+  "module": "SO5-A",
+  "openap_version": "2.6.0",
+  "pycontrails_version": "0.66.1",
+  "jet_lcef_gco2e_mj": 89.0,
+  "jet_price_usd_kg": 0.875,
+  "fuel_lhv_mj_kg": 43.0,
+  "co2_factor_jet": 3.16,
+  "engine_efficiency": 0.3,
+  "ei_h2o": 1.23,
+  "jet_combustion_heat": 43130000.0,
+  "rh_water_max": 1.000001,
+  "r_air": 287.05,
+  "ms_per_kt": 0.5144444444444445,
+  "humidity_multipliers": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "efficiency_levels": [
+    0.25,
+    0.3,
+    0.35
+  ],
+  "baseline_ids": [
+    "BASE_0001",
+    "BASE_0002",
+    "BASE_0003",
+    "BASE_0004",
+    "BASE_0005",
+    "BASE_0006",
+    "BASE_0007",
+    "BASE_0008"
+  ],
+  "baseline_fuel_kg": 2917.8866535869115,
+  "baseline_co2e_kg": 11166.75222327711,
+  "baseline_cost_usd": 2553.1508218885474,
+  "baseline_duration_min": 70.09661666666668,
+  "custom_simulation_bounds": {
+    "altitude_delta_ft": [
+      -2000,
+      2000
+    ],
+    "tas_delta_kt": [
+      -20,
+      20
+    ],
+    "isa_delta_k": [
+      -5,
+      5
+    ],
+    "mass_scenarios": [
+      "LIGHT",
+      "MEDIUM",
+      "HEAVY"
+    ],
+    "saf_fraction": [
+      0,
+      0.5
+    ]
+  },
+  "actual_mass_available": false,
+  "actual_weather_verified": false,
+  "operational_feasibility_verified": false,
+  "actual_saf_supply_verified": false
+}

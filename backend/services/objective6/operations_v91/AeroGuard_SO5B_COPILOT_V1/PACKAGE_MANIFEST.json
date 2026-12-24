@@ -1,0 +1,660 @@
+{
+  "package": "AeroGuard_SO5B_TOOL_ENGINE_V1",
+  "files": [
+    {
+      "relative_path": "README.md",
+      "size_bytes": 948,
+      "sha256": "d8cf9aa5f3feb411c1b5a1d1f320b056c6d4fc8b0135f1d602279f2672b844bd"
+    },
+    {
+      "relative_path": "complete_llm_tool_schemas.json",
+      "size_bytes": 16026,
+      "sha256": "bba708a64e5f6015b21e9a31d16076bb03abb42991c421522a20ea49a5d8b002"
+    },
+    {
+      "relative_path": "complete_runtime_test_summary.json",
+      "size_bytes": 376,
+      "sha256": "8dabbb9dd7cbd2a5c4a3e150233c62689c38dd3f139d92c36c8a222962971d90"
+    },
+    {
+      "relative_path": "complete_tool_registry.json",
+      "size_bytes": 17414,
+      "sha256": "d53568cca9f8abc346036f7eff96ff359d3ab2f6fa1f253768dd0187f79c9084"
+    },
+    {
+      "relative_path": "data/D9_uncertainty_parameters.json",
+      "size_bytes": 836,
+      "sha256": "4f20def9005f8d3dfd0d453c392c011ebcfe25e4d34ccb45ea6a9d5d3784b0a0"
+    },
+    {
+      "relative_path": "data/d1_tool_references.parquet",
+      "size_bytes": 247546,
+      "sha256": "36aea9f8745d350dc6f890e4120fcae0636bcce0eb916691f1b49fccd917daaf"
+    },
+    {
+      "relative_path": "data/uncertainty_tool_config.json",
+      "size_bytes": 993,
+      "sha256": "d49ef2bfa2ba9ead429ba4ba98be3ca16af38514fc6102dc2ea3a1f88056858e"
+    },
+    {
+      "relative_path": "engines/so2c/D1_metadata.json",
+      "size_bytes": 822,
+      "sha256": "e99d781fe19ce688e47894bc97d2c7f8462c849f03197999dc1b92d81980702a"
+    },
+    {
+      "relative_path": "engines/so2c/D1_model.pt",
+      "size_bytes": 84629,
+      "sha256": "e4eb28b9317a4394c812ce0bfbf24627a73d9c24bf86592aa7d8747abd80e828"
+    },
+    {
+      "relative_path": "engines/so2c/feature_registry.json",
+      "size_bytes": 14485,
+      "sha256": "92651375b17e35f1be917ed0af97a56dceb05d69e04c710fab722c10b28c0541"
+    },
+    {
+      "relative_path": "engines/so2c/inference.py",
+      "size_bytes": 4623,
+      "sha256": "cf0c040702cafed4c45ee8a3ef5001c72fd37c0870200f291376991ae65d463c"
+    },
+    {
+      "relative_path": "engines/so2c/inference_contract.json",
+      "size_bytes": 7694,
+      "sha256": "bda0084a2331b811192f9731b6fc749278cac36289c8fa6f0a37faae7f9cdd10"
+    },
+    {
+      "relative_path": "engines/so2c/modality_preprocessors.joblib",
+      "size_bytes": 16929,
+      "sha256": "5232038233792f774f05d58966f3f7a14f86b02b43f9411a1e33f7c0b89cc6bf"
+    },
+    {
+      "relative_path": "engines/so2c/residual_metadata.json",
+      "size_bytes": 3079,
+      "sha256": "7305c9e06b7deb0162360d40aff45548b87e9100dbe1af3134305dea814f47af"
+    },
+    {
+      "relative_path": "engines/so4/optimization_config.json",
+      "size_bytes": 2334,
+      "sha256": "e03785cd8678c246491ddefc38b219a0bd67dc8695e230748c4d7cfcc0ac5b22"
+    },
+    {
+      "relative_path": "engines/so4/saf_optimizer.py",
+      "size_bytes": 5974,
+      "sha256": "3d933db4fe0d9a357122bac9680cef04a442b5133d1b5800747c30246ed00ad0"
+    },
+    {
+      "relative_path": "engines/so5a/MANIFEST.json",
+      "size_bytes": 15445,
+      "sha256": "9786f7f0c9f8d6a81911d7d2510564238016491e44f02a093e3f1e41fca2b88a"
+    },
+    {
+      "relative_path": "engines/so5a/README.md",
+      "size_bytes": 874,
+      "sha256": "7b1b3aa5531cee923a985ef2aefb2d231d46ffa488e2d2396c644061af20a5d0"
+    },
+    {
+      "relative_path": "engines/so5a/SO5A_release_summary.json",
+      "size_bytes": 1187,
+      "sha256": "3ce2455c5f6bc4cfec10c38ee18698066967d13afe2dd3bb89561ddc9334bf3a"
+    },
+    {
+      "relative_path": "engines/so5a/data/combined_scenarios.parquet",
+      "size_bytes": 2895641,
+      "sha256": "48b747e39d7684b4d17c5b23c27587e508013e044ff4e2bc6e2846d9d2de5aaf"
+    },
+    {
+      "relative_path": "engines/so5a/data/contrail_sensitivity.parquet",
+      "size_bytes": 19113,
+      "sha256": "d5f1644b4f261b2542869e36f0900c0fcd227cb87c63b2658df9dcfaafa6680a"
+    },
+    {
+      "relative_path": "engines/so5a/data/custom_optimization_tests.csv",
+      "size_bytes": 1669,
+      "sha256": "346ecedc972eb8232e801d4a97c0ef4b7da8796a8a056afb55f6b7786ffa313e"
+    },
+    {
+      "relative_path": "engines/so5a/data/fuel_configurations.csv",
+      "size_bytes": 1639,
+      "sha256": "f6e59e1c1924f1ac2d5162cf39c3db17977f132d1a9168c2e55f77a3166847a6"
+    },
+    {
+      "relative_path": "engines/so5a/data/mass_options.parquet",
+      "size_bytes": 2568,
+      "sha256": "916b8faf95be7a7e4e13218445796be37107ff34181979d5e4096850613286bf"
+    },
+    {
+      "relative_path": "engines/so5a/data/optimization_candidates.parquet",
+      "size_bytes": 200468,
+      "sha256": "1e35d9cfac0f8a52be03c352179f2538b4e70dd5f7a9e79e385d9f513eff7b59"
+    },
+    {
+      "relative_path": "engines/so5a/data/portfolio_allocations.parquet",
+      "size_bytes": 61862,
+      "sha256": "e983d946dcacf6b037bdeaa9ed7eff01c77abd501ca6a0e0afd77e2170f10cab"
+    },
+    {
+      "relative_path": "engines/so5a/data/portfolio_solutions.csv",
+      "size_bytes": 7593,
+      "sha256": "547247b2a831a47bdeb66ecb13f88c5d3c8d189bbc9ecc6c1deac0e6d487b68e"
+    },
+    {
+      "relative_path": "engines/so5a/data/portfolio_strategies.csv",
+      "size_bytes": 1678,
+      "sha256": "0b9c761daf4072c40fb1296a8e3d150c4ca7964a16db215188927c62d8e81c72"
+    },
+    {
+      "relative_path": "engines/so5a/data/portfolio_stress_tests.parquet",
+      "size_bytes": 17615,
+      "sha256": "107ae3e773b3a0c8c915588834039c5035cd498c1e4b47ff82762d9fbfcfc706"
+    },
+    {
+      "relative_path": "engines/so5a/data/reference_profiles.parquet",
+      "size_bytes": 107390,
+      "sha256": "f74fa8fbbc86f27804b0070002505ce13ad8655d1d0f986336f0026b2606bf93"
+    },
+    {
+      "relative_path": "engines/so5a/data/synthetic_d1_features.parquet",
+      "size_bytes": 54587,
+      "sha256": "07427dcdb3790311a883ac6254a8c2056f98ed5a8d3c491111add9da4bb69035"
+    },
+    {
+      "relative_path": "engines/so5a/engine_config.json",
+      "size_bytes": 1308,
+      "sha256": "3bfce15a33fd0329fc76a4ed0c63530e3c56dcf5ff7a646fc654ea3d8c04ac1e"
+    },
+    {
+      "relative_path": "engines/so5a/engine_validation.json",
+      "size_bytes": 4418,
+      "sha256": "0195014abcc3c1b208850e096f7e0fd7589a5de8b52216d1dbcb7bf36e0487af"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/A4_1_constraint_failures.png",
+      "size_bytes": 48778,
+      "sha256": "32f288b08c66b78d31311ab27eb8bdcf40b9fa6aad5c8d7b81cd1f8cac959fbf"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/A4_1_physical_screening.png",
+      "size_bytes": 59658,
+      "sha256": "867a92191911951f65628520ce9aa7aed746cb783f8ff939991770ac91aec665"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/A4_1_summary.json",
+      "size_bytes": 1088,
+      "sha256": "155d453e230af6160204e4e97f8c85224c93eb83ecafca83d649cd92b34c9886"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/A4_2_estimation_readiness.png",
+      "size_bytes": 48532,
+      "sha256": "29fa6a05bb325dc0ba569e5b9d361c7eab4147788a3429f341e2f4a2ce4db38f"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/A4_2_ood_distribution.png",
+      "size_bytes": 53452,
+      "sha256": "010f1f9142a832e797f79aafa8092fa41900415e40842d29b66a310ce9d8df30"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/A4_2_summary.json",
+      "size_bytes": 1256,
+      "sha256": "6229e8721927bba2ffc261db8d59e2c4dc6065be4c081e177530ee90b4175dab"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/aircraft_validation_summary.csv",
+      "size_bytes": 296,
+      "sha256": "002ac53802d2cc241d74fc61d4b515022f6cd971ed6cdf36d115c0738ac262d5"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/cas_unit_audit.csv",
+      "size_bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/feature_reconstruction_audit.csv",
+      "size_bytes": 79667,
+      "sha256": "cd4c7d64014ba0cce96a8cf56fd13cacb636e6175d5d7a4496ba3f1ab1948232"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/historical_ood_summary.csv",
+      "size_bytes": 219,
+      "sha256": "90de94cb8a6ccb4a97def1d4f82d666d960258b504d6b211e51e533d55680ed1"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/ood_thresholds.csv",
+      "size_bytes": 605,
+      "sha256": "da45c442f31fc710beabcabc973a9f869ee26fa377534cd29517c2f3444b4f55"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/physical_constraint_audit.csv",
+      "size_bytes": 213,
+      "sha256": "a5fe780966325269fd7eb0d328e82f9f78892e37d99a76eb6a0aa6f15414abb3"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/physical_rejection_summary.csv",
+      "size_bytes": 101,
+      "sha256": "6e6ddf3b3dc13fdd2e2276eb96e95a2dba262c16368262989e0528f1b777db22"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A4/scenario_ood_summary.csv",
+      "size_bytes": 219,
+      "sha256": "1024c81879d2e197f46079f3c1dce2c1b7ab9b47771748afe595b87f30db47e4"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/A5_D1_vs_hybrid_savings.png",
+      "size_bytes": 259217,
+      "sha256": "c63268854b541bb6abab1c1984b2f63a8aa86a05b7a22ff7e330aab6c1fdd701"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/A5_best_candidates.png",
+      "size_bytes": 63874,
+      "sha256": "58844beffaf7abd8a845b22b46cf08a58612c02f0cea80f7dc146cccad431bf1"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/A5_fuel_savings_distribution.png",
+      "size_bytes": 51380,
+      "sha256": "62144fef72cfff3e9602b8f0ce73721e7173008a03ddd8509a34b577e06a1aec"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/A5_summary.json",
+      "size_bytes": 1309,
+      "sha256": "ab62af017afd0ac4231809c15971035f920a5cc142ed96234abfe6f3789e0e54"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/best_candidate_per_baseline.csv",
+      "size_bytes": 14543,
+      "sha256": "41d76da0494e0fa66d5f856bff6e76fafcaa63ab7b4b2eb8d6cdf66e19b16be4"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/model_agreement_summary.csv",
+      "size_bytes": 270,
+      "sha256": "1671f4c218f89c37c07383805cb928becedb9e693551ce31f7140edb78bd08aa"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/scenario_performance_summary.csv",
+      "size_bytes": 458,
+      "sha256": "be71f435290cd82865c1450d3672829f3043f49245325c16f6c10a8b5fa332a0"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/single_factor_summary.csv",
+      "size_bytes": 362,
+      "sha256": "1e1eeb7cd0b0aca35643b2c8aacc8203c455c1f8bf5fd38ca58613aa625d1df0"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A5/verified_fuel_references.csv",
+      "size_bytes": 533,
+      "sha256": "a4687bfd9cf23acf4c84c4aa9db04b7b44a59ae22737faecbe895c4be5212e79"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/A6_fuel_contrail_tradeoff.png",
+      "size_bytes": 220281,
+      "sha256": "384766a8d120cdf4623810f053eeec07cbe7f08db36d6a1df6b037d536a9ffc3"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/A6_pcr_transitions.png",
+      "size_bytes": 47404,
+      "sha256": "97cd5bec582f50b882f67bc9ec8e94abb894865fce49c43fb3404e650a8f394e"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/A6_summary.json",
+      "size_bytes": 1322,
+      "sha256": "b53e869083ad8b46bfb3d8fbf884f32619959479a16f00a286cd60df4b486978"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/best_constant_mass_candidates.csv",
+      "size_bytes": 1511,
+      "sha256": "5385224d7a899be58da1c439365d1816a3bce92c619ce3c7e462f4fc378b49cb"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/best_environmental_candidates.csv",
+      "size_bytes": 1509,
+      "sha256": "09bc936f3f04900fd168d20f0eab772aa82a5136e428e831537a4edb3397475c"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/best_flight_profile_only_candidates.csv",
+      "size_bytes": 1510,
+      "sha256": "a438a2289d5c48fba7955e5bb29b00527d6bfa285193c9f0c22cb9a84df90459"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/contrail_parameters.json",
+      "size_bytes": 284,
+      "sha256": "800ab9bec4e120d36d7d8ec2568b0b0d32e9868628d0bd6689c46b95a2678f4f"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/contrail_robustness.csv",
+      "size_bytes": 70437,
+      "sha256": "b9a17e008dde6485d815d231215827c64bf313600f52d45eeddbea5a081b3ce8"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/environmental_tradeoff_summary.csv",
+      "size_bytes": 178,
+      "sha256": "f84766e561eca189da709b2e611175bd33c6b19073cb8d4e0f430751e28ee049"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A6/so3_contrail_agreement.csv",
+      "size_bytes": 83,
+      "sha256": "6ab8f755df40ade64f187852203e2b25210785fe44cde0bca4b3846938f65ae3"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/A7_cost_emission_tradeoff.png",
+      "size_bytes": 260259,
+      "sha256": "41c75447b7eb701bef6bf7a9c7a24488e1f618cab4466cd55619fdf97dd23edd"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/A7_four_situation_comparison.png",
+      "size_bytes": 121291,
+      "sha256": "801c0faad17848fd3539ba3c532dec9833b2dd28eb14c49866457379c61114c9"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/A7_reduction_by_saf_blend.png",
+      "size_bytes": 219245,
+      "sha256": "378b756443f1d096d0c4a397628f62bd31e88646a41ffa538da69e2bc7e0f906"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/A7_summary.json",
+      "size_bytes": 1235,
+      "sha256": "0bb7ba7b59ab8fbed82f8f743b6ef0149e060f7abc6677c8717e816bf690e8a7"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/combined_pathway_summary.csv",
+      "size_bytes": 3000,
+      "sha256": "a8aff6176da5e0c4ef67da9d3c3124d15233ca021113d279d930d5e27e9155bc"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/example_combined_comparison.csv",
+      "size_bytes": 8509,
+      "sha256": "43e8e07fcca10d2507b8aa467fbcea999c0cb08745a2d0c8a96dcddac63957e9"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A7/fuel_configurations.csv",
+      "size_bytes": 1639,
+      "sha256": "f6e59e1c1924f1ac2d5162cf39c3db17977f132d1a9168c2e55f77a3166847a6"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/A8_budget_emissions_tradeoff.png",
+      "size_bytes": 104566,
+      "sha256": "35a91f8e2f47029d0b9975635a35c6e4fa8b24865042ad0589122f81c23bc873"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/A8_pareto_portfolios.png",
+      "size_bytes": 93774,
+      "sha256": "f5bdfaf72945fe74e92dc10131c4f50311d381c2be228fdbd8a5b1b3b7fd0190"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/A8_strategy_comparison.png",
+      "size_bytes": 47291,
+      "sha256": "acce0faa0068ddf8300ed5f03fc4a65b2367c4f433d151ccdade7ea22488b7be"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/A8_summary.json",
+      "size_bytes": 1475,
+      "sha256": "cb1031453b6de6dc14a90bb438aaf5dd821e5b98f6da52a3cdcc2d5e0c59580b"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/balanced_pathway_allocation.csv",
+      "size_bytes": 174,
+      "sha256": "0977ca5b5f8374fb2d8f8cc45d3d2c3103d6920f3db9e779d20102cea9874c96"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/joint_vs_saf_only.csv",
+      "size_bytes": 1137,
+      "sha256": "8cfee3972afc06d19cc3d552946aa0f0d6fd2e602f364abbe6a6b7115ccfcb86"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/optimization_configuration.json",
+      "size_bytes": 777,
+      "sha256": "23cf369d6c45d23de5e643d72142cf0d6b0693209335100d908ddbf5c565d144"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/pareto_portfolios.csv",
+      "size_bytes": 4979,
+      "sha256": "cdf1b8ce8d3d69640be2778a4bdcbb339c21e845d865e5a3396924d7cea2170c"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/portfolio_solutions.csv",
+      "size_bytes": 7593,
+      "sha256": "547247b2a831a47bdeb66ecb13f88c5d3c8d189bbc9ecc6c1deac0e6d487b68e"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A8/selected_portfolio_strategies.csv",
+      "size_bytes": 1678,
+      "sha256": "0b9c761daf4072c40fb1296a8e3d150c4ca7964a16db215188927c62d8e81c72"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/A9_constraint_robustness.png",
+      "size_bytes": 58107,
+      "sha256": "b7a4ebdf2701009bbd8a3af0b9cb9dd3968cdd99ffa7163d376dc2217e45063e"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/A9_fuel_realization_sensitivity.png",
+      "size_bytes": 66521,
+      "sha256": "a67f11eb2333ea6fad3550ed948d4399c139119ce11092514e60aa19f0d366b8"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/A9_lifecycle_robustness.png",
+      "size_bytes": 49032,
+      "sha256": "52722aa37033d38e99a074df69ad0fe065171676757c1c020c2cc48b56f6d021"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/A9_summary.json",
+      "size_bytes": 2636,
+      "sha256": "69c1132f9db834257013a920f5c443db6b72d78b2ca4dbf4ea2879aa39e26079"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/all_mode_sampled_pareto.csv",
+      "size_bytes": 5692,
+      "sha256": "13cc30c8290707e3aa79233ecd8f94c1a4791441e3fca5785b08b0427d52e9bb"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/audit_check_summary.csv",
+      "size_bytes": 440,
+      "sha256": "e4e050dd15c9c11d766b5c03c31871bfa03efc5edfdddf0d6fc9a4d7bcaa9ca9"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/custom_optimization_tests.csv",
+      "size_bytes": 1669,
+      "sha256": "346ecedc972eb8232e801d4a97c0ef4b7da8796a8a056afb55f6b7786ffa313e"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/fuel_realization_sensitivity.csv",
+      "size_bytes": 813,
+      "sha256": "e5936f123c4f49f1100db8be5d4f06e4d4f35e7279443a99639fe76510af53e9"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/independent_portfolio_audit.csv",
+      "size_bytes": 2686,
+      "sha256": "09dc6f8b251fde32e931ac3a00d6c919e65350d1567269aa31911b5dd5b4bf0b"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/invalid_request_guardrails.csv",
+      "size_bytes": 311,
+      "sha256": "459f6ae76ceef5aa9d85831c158a84bd7d6a74c9c4e114c4cc5ef0d88ef0c528"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/portfolio_stress_summary.csv",
+      "size_bytes": 708,
+      "sha256": "14a04530409d05339c30490d43a29b1badcf067c66b3504bd50a5f8d7a140c36"
+    },
+    {
+      "relative_path": "engines/so5a/evidence/A9/scientific_limitations.csv",
+      "size_bytes": 1951,
+      "sha256": "aa3c44f62e9fa8f3cc642e094d303c1befd172381117a0c818561a9513a65bc8"
+    },
+    {
+      "relative_path": "engines/so5a/flight_scenario_engine.py",
+      "size_bytes": 27733,
+      "sha256": "2a33b9a4275c6ed2ea4572c4cf56d695e3d80910771be1fed10dcf8c6caaa0ff"
+    },
+    {
+      "relative_path": "engines/so5a/knowledge/SO5A_knowledge_base.jsonl",
+      "size_bytes": 25688,
+      "sha256": "7289490cbed8167ce7b437ead83237973eea3b5cca220fc350abcca7302ba513"
+    },
+    {
+      "relative_path": "engines/so5a/knowledge/SO5A_knowledge_base.md",
+      "size_bytes": 16961,
+      "sha256": "6584927984921eebea4cd6bee514e8c8fcf7f7ad6cd9a32ceabb1ea46792565d"
+    },
+    {
+      "relative_path": "engines/so5a/requirements.txt",
+      "size_bytes": 91,
+      "sha256": "fe7c0454e93115ed6071c31f22196c79c93bed71e5f5b7290f06a09a40c06d41"
+    },
+    {
+      "relative_path": "engines/so5a/test_engine.py",
+      "size_bytes": 7672,
+      "sha256": "008299e0981b7b5ec88625d9bdad95401eea891a1d764b1705c8afee40a85257"
+    },
+    {
+      "relative_path": "independent_test_summary.json",
+      "size_bytes": 559,
+      "sha256": "bdfd335a24fb3b3961da2f152ed695e8425a40a95472fee2d3b274cc1b62f468"
+    },
+    {
+      "relative_path": "llm_tool_schemas.json",
+      "size_bytes": 14294,
+      "sha256": "86e3bc82bcf989a3d969633a9d4cc5e0e119f69176cef4d631e82370d62f8d41"
+    },
+    {
+      "relative_path": "requirements.txt",
+      "size_bytes": 283,
+      "sha256": "1ef7fb65a80f16c1f91fb2290639a8ddb419017ecee4289510ba36a298fb098d"
+    },
+    {
+      "relative_path": "retrieval/CANDIDATE_DEPTH.literal.txt",
+      "size_bytes": 2,
+      "sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+    },
+    {
+      "relative_path": "retrieval/DEFAULT_RETRIEVER.literal.txt",
+      "size_bytes": 7,
+      "sha256": "c116c7dfb1a879129bf61b4c81a6c4be6f46b982c5372cd479025ffa6a0a2d97"
+    },
+    {
+      "relative_path": "retrieval/EMBEDDING_DIM.literal.txt",
+      "size_bytes": 3,
+      "sha256": "f7b856c054de7ccced087ad4f9413380ec494e40abc818b840aaad990ca3c5bc"
+    },
+    {
+      "relative_path": "retrieval/MAX_TOKENS.literal.txt",
+      "size_bytes": 3,
+      "sha256": "94f8607915dff25f013e45fc0642fb9830b0fb25ab0ab46d477eaf1061def379"
+    },
+    {
+      "relative_path": "retrieval/N.literal.txt",
+      "size_bytes": 4,
+      "sha256": "b0b03d744a85f4459c71437fe196dd925a299a06ae7a425615c903c97c36b8fb"
+    },
+    {
+      "relative_path": "retrieval/QUERY_STOPWORDS.literal.txt",
+      "size_bytes": 525,
+      "sha256": "100bdc9a78e7382bdb0c82014d9a783074f0ec11e3a411fdc4dd76fe2f622175"
+    },
+    {
+      "relative_path": "retrieval/RRF_K.literal.txt",
+      "size_bytes": 2,
+      "sha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+    },
+    {
+      "relative_path": "retrieval/SCIENTIFIC_GLOSSARY.literal.txt",
+      "size_bytes": 1733,
+      "sha256": "2547c6efdb8f7b4b353687e40ed9417b2057dbcf598d59988356a813463ce7a8"
+    },
+    {
+      "relative_path": "retrieval/benchmark_questions.jsonl",
+      "size_bytes": 3865,
+      "sha256": "0b43304a4fd9ff39584f36c3ffadb30ca64d15a2c0f7b5c35aad3e92e847bd3a"
+    },
+    {
+      "relative_path": "retrieval/benchmark_rankings.csv",
+      "size_bytes": 9494,
+      "sha256": "490baafc0e2b5bc67b7741a5fd05357f30b7cae7d9896eb6255d3e6c51b01cc3"
+    },
+    {
+      "relative_path": "retrieval/bibliography_flags.npy",
+      "size_bytes": 2578,
+      "sha256": "fa9868780463bd0cabf82cac9e65f64602bd6b68c02ec3049e06126f1f0f9425"
+    },
+    {
+      "relative_path": "retrieval/bm25_index.npz",
+      "size_bytes": 1043051,
+      "sha256": "f8c12afa3e0d93e076c22aac47174396e2d98e45ac4674767c2fc956edd53fd4"
+    },
+    {
+      "relative_path": "retrieval/dependency_inventory.csv",
+      "size_bytes": 1390,
+      "sha256": "65ccecc0ae4d00f6dac37628238f81e185aca65c5a7d3999a3eb22f43e24c055"
+    },
+    {
+      "relative_path": "retrieval/embedding_model_pretrained/config.json",
+      "size_bytes": 742,
+      "sha256": "e23d245bda13070366f0ebc5ba0544d581a37bc162fafe794b39d0432a9724c0"
+    },
+    {
+      "relative_path": "retrieval/embedding_model_pretrained/model.safetensors",
+      "size_bytes": 1112197096,
+      "sha256": "50fb1b7ddbe6b6f73cb7c992edfff59ba0d58a012c3770169dd646707cd5a6e6"
+    },
+    {
+      "relative_path": "retrieval/embedding_tokenizer_tokenizer/tokenizer.json",
+      "size_bytes": 17082889,
+      "sha256": "794764476bf529c8802b8153ebf942a8b33998c15181144ef2d6eeb6ec47202f"
+    },
+    {
+      "relative_path": "retrieval/embedding_tokenizer_tokenizer/tokenizer_config.json",
+      "size_bytes": 381,
+      "sha256": "be6a8a750e107313ee6d27f17135d8dfe7bbee506787f44d9434ae2dff012024"
+    },
+    {
+      "relative_path": "retrieval/filter_test.json",
+      "size_bytes": 278,
+      "sha256": "b63fa4ca1ebedca2652870ab1deb58e012dd34b8cd3eeeec76c952f2193f2188"
+    },
+    {
+      "relative_path": "retrieval/hybrid_corpus.parquet",
+      "size_bytes": 3461591,
+      "sha256": "934a09f4f7afb249575a8d60463db156b62c4e363747ff690cac7b75a2668d85"
+    },
+    {
+      "relative_path": "retrieval/hybrid_dense_matrix.npy",
+      "size_bytes": 7526528,
+      "sha256": "76ae15dec9b83c92f9b5c57ff2967958372a80e2e85463b2cc1d13aa8f8b1655"
+    },
+    {
+      "relative_path": "retrieval/vocabulary.literal.txt",
+      "size_bytes": 322752,
+      "sha256": "9bb190a434d2317be1297844650e7bfd8e6eab71e6339e18f8e33fb58a22e060"
+    },
+    {
+      "relative_path": "retrieval_engine.py",
+      "size_bytes": 18724,
+      "sha256": "f361259990c0b59f4f3edb7e36235c5899c6295f0b8016f8b91ca6e7148d7b0b"
+    },
+    {
+      "relative_path": "retrieval_reproduction_audit.csv",
+      "size_bytes": 10754,
+      "sha256": "aea2cd41a200cbb6d7f69f930476069588ab6e0346eabab4530046e015b4e7a4"
+    },
+    {
+      "relative_path": "scientific_tool_engine.py",
+      "size_bytes": 11916,
+      "sha256": "ea88f8126a95e507d1356b1b5c8e2f58c8a0949d8839b2d086b7e11388ca6b66"
+    },
+    {
+      "relative_path": "scientific_tool_registry.json",
+      "size_bytes": 15654,
+      "sha256": "5adb83c0f551f008f161d00047a2e6728ae3423c1119b000ceba24a6f683dd73"
+    },
+    {
+      "relative_path": "test_complete_engine.py",
+      "size_bytes": 6052,
+      "sha256": "7b3498892c8a076fab704463c2d737dab1f4d913ae43bc81a9cf9a1051b11502"
+    },
+    {
+      "relative_path": "test_engine.py",
+      "size_bytes": 5266,
+      "sha256": "62d28b81e310dce4ea7528a00f52be91a4e64248ae7f4e3bcdce2b2d2cd9286b"
+    },
+    {
+      "relative_path": "tool_engine.py",
+      "size_bytes": 1131,
+      "sha256": "85a24ae610954f401cf3a5c02280b472e98009d4d12471c71735ac2dda9c36c5"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "version": "1.0",
+  "pathways": [
+    "ESAF_DAC_SOLAR",
+    "ESAF_DAC_WIND",
+    "FT_AGRICULTURAL",
+    "FT_FORESTRY",
+    "FT_MSW_NBC_16",
+    "HEFA_TALLOW",
+    "HEFA_UCO"
+  ],
+  "default_total_fuel_t": 64009.12016436482,
+  "fuel_lhv_mj_kg": 43.0,
+  "fuel_density_kg_l": 0.8,
+  "jet_lcef": 89.0,
+  "jet_price_usd_kg": 0.8749999999999999,
+  "saf_prices_usd_kg": [
+    8.125,
+    8.125,
+    3.125,
+    2.5,
+    1.375,
+    1.25,
+    1.25
+  ],
+  "saf_lcef": [
+    25.0,
+    7.0,
+    7.7,
+    8.3,
+    32.480000000000004,
+    22.5,
+    13.9
+  ],
+  "max_saf_fraction": 0.5,
+  "individual_blend_limits": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "default_budget_musd": 15.0,
+  "constraint_names": [
+    "Total SAF blend",
+    "Feedstock: uco",
+    "Feedstock: tallow",
+    "Feedstock: msw",
+    "Feedstock: agricultural",
+    "Feedstock: forestry",
+    "Total PtL electricity",
+    "Electricity: ESAF_DAC_WIND",
+    "Electricity: ESAF_DAC_SOLAR"
+  ],
+  "constraint_units": [
+    "kt SAF",
+    "kt feedstock",
+    "kt feedstock",
+    "kt feedstock",
+    "kt feedstock",
+    "kt feedstock",
+    "GWh",
+    "GWh",
+    "GWh"
+  ],
+  "constraint_matrix": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.042066571370227
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.042066571370227,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      18.181818181818183,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      10.526315789473685,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      9.090909090909092,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      77.90873015873017,
+      77.90873015873017,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      77.90873015873017,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      77.90873015873017,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "constraint_limits": [
+    32.00456008218241,
+    20.0,
+    10.0,
+    100.0,
+    80.0,
+    60.0,
+    200.0,
+    120.0,
+    100.0
+  ],
+  "resource_caps_are_assumptions": true,
+  "operational_feasibility_verified": false
+}

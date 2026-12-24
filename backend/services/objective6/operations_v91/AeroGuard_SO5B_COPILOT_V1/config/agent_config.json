@@ -1,0 +1,11 @@
+{
+  "provider": "GroqCloud",
+  "model": "openai/gpt-oss-20b",
+  "secret_name": "GROQ_API_KEY",
+  "default_retriever": "dense",
+  "max_tool_calls": 4,
+  "max_api_calls": 5,
+  "max_history_turns": 3,
+  "max_tool_result_chars": 12000,
+  "allow_project_data": false
+}

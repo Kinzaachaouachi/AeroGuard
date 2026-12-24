@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Custom Flight Profile and SAF Simulation</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172b4d;
+    margin: 0;
+    line-height: 1.65;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    background: white;
+    padding: 38px;
+    border-radius: 12px;
+}
+
+header {
+    border-bottom: 4px solid #159a80;
+    padding-bottom: 20px;
+}
+
+h1 {
+    color: #123b57;
+}
+
+h2 {
+    color: #16796c;
+    margin-top: 34px;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.metric {
+    flex: 1;
+    min-width: 150px;
+    padding: 18px;
+    background: #eaf5f2;
+    border-radius: 8px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 23px;
+}
+
+.answer {
+    white-space: pre-wrap;
+    background: #f8fafc;
+    padding: 20px;
+    border-left: 4px solid #159a80;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #eef2f7;
+    padding: 18px;
+    font-size: 12px;
+}
+
+details {
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #dce5ed;
+    border-radius: 8px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 40px;
+    color: #64748b;
+    border-top: 1px solid #dce5ed;
+    padding-top: 15px;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    main {
+        margin: 0;
+        padding: 12px;
+        max-width: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <strong>AEROGUARD SUSTAINABILITY</strong>
+    <p>Climate Copilot | Scientific Decision Support</p>
+    <h1>Custom Flight Profile and SAF Simulation</h1>
+    <p>Report: REPORT_002_FLIGHT_SAF</p>
+    <p>Generated: 2026-12-08T18:52:51.280898+00:00</p>
+</header>
+
+<div class="summary">
+
+    <div class="metric">
+        Execution status
+        <strong>LOCAL_SIMULATION_COMPLETED</strong>
+    </div>
+
+    <div class="metric">
+        Scientific tools executed
+        <strong>1</strong>
+    </div>
+
+    <div class="metric">
+        API calls
+        <strong>0</strong>
+    </div>
+
+</div>
+
+<h2>1. Scientific objective</h2>
+
+<p>Evaluate a modified cruise profile combined with a 25% HEFA-UCO SAF blend.</p>
+
+<h2>2. Results and interpretation</h2>
+
+<div class="answer">Scientific scenario: BASE_0004
+
+Modified cruise conditions:
+- Altitude variation: +500 ft
+- True airspeed variation: +5 knots
+- Aircraft mass assumption: MEDIUM
+- SAF pathway: HEFA-UCO
+- SAF blend: 25%
+
+Scientific results:
+- Simulated fuel consumption: 191.378 kg
+- Combined lifecycle CO2e reduction: 22.032%
+
+The results were calculated using the existing SO5-A
+OpenAP and SAF scenario engine. [T1]
+
+These results concern an exploratory cruise-segment
+simulation, not an entire flight or a measured outcome.
+
+Operational feasibility and actual SAF availability
+are not verified.</div>
+
+<h2>3. Scientific methods and evidence</h2>
+
+
+        <details>
+            <summary>
+                T1
+                — simulate_flight_profile
+                | Success: True
+            </summary>
+
+            <pre>{
+  &quot;success&quot;: true,
+  &quot;tool&quot;: &quot;simulate_flight_profile&quot;,
+  &quot;source&quot;: &quot;SO5-A / OpenAP scenario engine&quot;,
+  &quot;input_arguments&quot;: {
+    &quot;baseline_id&quot;: &quot;BASE_0004&quot;,
+    &quot;altitude_delta_ft&quot;: 500,
+    &quot;tas_delta_kt&quot;: 5,
+    &quot;mass_scenario&quot;: &quot;MEDIUM&quot;,
+    &quot;isa_delta_k&quot;: 0,
+    &quot;pathway&quot;: &quot;HEFA_UCO&quot;,
+    &quot;saf_fraction&quot;: 0.25
+  },
+  &quot;result&quot;: {
+    &quot;success&quot;: true,
+    &quot;baseline_id&quot;: &quot;BASE_0004&quot;,
+    &quot;aircraft_type&quot;: &quot;A319&quot;,
+    &quot;simulation_method&quot;: &quot;OPENAP_DIRECT&quot;,
+    &quot;altitude_delta_ft&quot;: 500.0,
+    &quot;tas_delta_kt&quot;: 5.0,
+    &quot;isa_delta_k&quot;: 0.0,
+    &quot;mass_scenario&quot;: &quot;MEDIUM&quot;,
+    &quot;altitude_ft&quot;: 37491.385491666675,
+    &quot;tas_kt&quot;: 457.99960863930886,
+    &quot;assumed_mass_kg&quot;: 58150.0,
+    &quot;mach&quot;: 0.7860587577816562,
+    &quot;thrust_ratio&quot;: 0.8010759426452982,
+    &quot;distance_km&quot;: 69.52839506174399,
+    &quot;duration_min&quot;: 4.944431372902699,
+    &quot;duration_change_min&quot;: -0.054868627097302,
+    &quot;reference_fuel_kg&quot;: 193.67637181972097,
+    &quot;scenario_fuel_kg&quot;: 191.3777563661328,
+    &quot;fuel_savings_pct&quot;: 1.1868331856855492,
+    &quot;jet_combustion_co2_kg&quot;: 604.7537101169796,
+    &quot;conventional_fuel_contrail_screen&quot;: {
+      &quot;reference_pcr&quot;: 0,
+      &quot;scenario_pcr&quot;: 0,
+      &quot;pcr_change&quot;: 0,
+      &quot;comparable_sensitivity_cases&quot;: 9,
+      &quot;no_deterioration_all_nine_cases&quot;: true
+    },
+    &quot;pcr_sensitivity_cases&quot;: [
+      {
+        &quot;humidity_multiplier&quot;: 0.8,
+        &quot;engine_efficiency&quot;: 0.25,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 0.8,
+        &quot;engine_efficiency&quot;: 0.3,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 0.8,
+        &quot;engine_efficiency&quot;: 0.35,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 1.0,
+        &quot;engine_efficiency&quot;: 0.25,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 1.0,
+        &quot;engine_efficiency&quot;: 0.3,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 1.0,
+        &quot;engine_efficiency&quot;: 0.35,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 1.2,
+        &quot;engine_efficiency&quot;: 0.25,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 1.2,
+        &quot;engine_efficiency&quot;: 0.3,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      },
+      {
+        &quot;humidity_multiplier&quot;: 1.2,
+        &quot;engine_efficiency&quot;: 0.35,
+        &quot;comparable&quot;: true,
+        &quot;pcr_change&quot;: 0
+      }
+    ],
+    &quot;fuel_comparison&quot;: {
+      &quot;fuel_pathway&quot;: &quot;HEFA_UCO&quot;,
+      &quot;saf_fraction&quot;: 0.25,
+      &quot;saf_required_kg&quot;: 47.8444390915332,
+      &quot;jet_required_kg&quot;: 143.5333172745996,
+      &quot;combined_reduction_pct&quot;: 22.03197034230076,
+      &quot;combined_abatement_kg&quot;: 163.30084849917012,
+      &quot;incremental_cost_usd&quot;: 15.930376137435303,
+      &quot;abatement_cost_usd_tco2e&quot;: 97.55231698943842,
+      &quot;situations&quot;: {
+        &quot;REFERENCE&quot;: {
+          &quot;fuel_kg&quot;: 193.67637181972097,
+          &quot;lifecycle_co2e_kg&quot;: 741.1994749540721,
+          &quot;fuel_cost_usd&quot;: 169.46682534225585
+        },
+        &quot;FLIGHT_ONLY&quot;: {
+          &quot;fuel_kg&quot;: 191.3777563661328,
+          &quot;lifecycle_co2e_kg&quot;: 732.4026736131901,
+          &quot;fuel_cost_usd&quot;: 167.45553682036618
+        },
+        &quot;SAF_ONLY&quot;: {
+          &quot;fuel_kg&quot;: 193.67637181972097,
+          &quot;lifecycle_co2e_kg&quot;: 584.8396980747158,
+          &quot;fuel_cost_usd&quot;: 187.6239852003547
+        },
+        &quot;FLIGHT_AND_SAF&quot;: {
+          &quot;fuel_kg&quot;: 191.3777563661328,
+          &quot;lifecycle_co2e_kg&quot;: 577.898626454902,
+          &quot;fuel_cost_usd&quot;: 185.39720147969115
+        }
+      },
+      &quot;equal_lhv_assumed&quot;: true,
+      &quot;saf_specific_contrail_effect_modeled&quot;: false
+    },
+    &quot;d1_direct_prediction&quot;: null,
+    &quot;d1_ood_evaluated&quot;: false,
+    &quot;actual_mass_available&quot;: false,
+    &quot;actual_weather_verified&quot;: false,
+    &quot;operational_feasibility_verified&quot;: false,
+    &quot;actual_saf_supply_verified&quot;: false,
+    &quot;saf_specific_contrail_effect_modeled&quot;: false,
+    &quot;included_in_milp_candidate_set&quot;: false
+  },
+  &quot;limitations&quot;: [
+    &quot;Actual aircraft mass is unavailable.&quot;,
+    &quot;Meteorology is reconstructed.&quot;,
+    &quot;Operational feasibility is not verified.&quot;,
+    &quot;Dynamic D1 prediction is not implemented.&quot;,
+    &quot;Dynamic OOD detection is not implemented.&quot;,
+    &quot;SAF-specific contrail effects are not modeled.&quot;
+  ]
+}</pre>
+        </details>
+        
+
+<h2>4. Scientific references</h2>
+
+<ul><li><strong>[T1]</strong> SO5-A / OpenAP scenario engine<br> </li></ul>
+
+<h2>5. Scientific limitations</h2>
+
+<ul><li>Modeled results are not direct measurements.</li><li>Operational flight feasibility is not established.</li><li>Citation identifiers do not guarantee scientific entailment.</li><li>The report is exploratory and requires scientific review.</li><li>Combustion CO2 and lifecycle CO2e are distinct quantities.</li><li>Actual aircraft mass is unavailable.</li><li>Meteorology is reconstructed.</li><li>Operational feasibility is not verified.</li><li>Dynamic D1 prediction is not implemented.</li><li>Dynamic OOD detection is not implemented.</li><li>SAF-specific contrail effects are not modeled.</li></ul>
+
+<h2>6. Execution and reproducibility audit</h2>
+
+<pre>{
+  &quot;status&quot;: &quot;LOCAL_SIMULATION_COMPLETED&quot;,
+  &quot;provider&quot;: &quot;LOCAL&quot;,
+  &quot;model&quot;: &quot;SO5-A OpenAP&quot;,
+  &quot;tool_calls&quot;: 1,
+  &quot;successful_tool_calls&quot;: 1,
+  &quot;api_calls&quot;: 0,
+  &quot;total_tokens&quot;: 0,
+  &quot;latency_seconds&quot;: null,
+  &quot;citation_identifier_validation&quot;: true,
+  &quot;formal_answer_accuracy_verified&quot;: false,
+  &quot;citation_entailment_verified&quot;: false
+}</pre>
+
+<footer>
+AeroGuard Climate Copilot — SO5-B<br>
+Exploratory scientific decision-support report.
+Not an operational aviation recommendation.
+</footer>
+
+</main>
+</body>
+</html>

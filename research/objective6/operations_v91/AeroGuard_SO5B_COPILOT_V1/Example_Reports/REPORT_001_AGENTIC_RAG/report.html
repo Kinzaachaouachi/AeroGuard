@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Persistent Contrails and Combustion CO2</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172b4d;
+    margin: 0;
+    line-height: 1.65;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    background: white;
+    padding: 38px;
+    border-radius: 12px;
+}
+
+header {
+    border-bottom: 4px solid #159a80;
+    padding-bottom: 20px;
+}
+
+h1 {
+    color: #123b57;
+}
+
+h2 {
+    color: #16796c;
+    margin-top: 34px;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.metric {
+    flex: 1;
+    min-width: 150px;
+    padding: 18px;
+    background: #eaf5f2;
+    border-radius: 8px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 23px;
+}
+
+.answer {
+    white-space: pre-wrap;
+    background: #f8fafc;
+    padding: 20px;
+    border-left: 4px solid #159a80;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #eef2f7;
+    padding: 18px;
+    font-size: 12px;
+}
+
+details {
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #dce5ed;
+    border-radius: 8px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 40px;
+    color: #64748b;
+    border-top: 1px solid #dce5ed;
+    padding-top: 15px;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    main {
+        margin: 0;
+        padding: 12px;
+        max-width: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <strong>AEROGUARD SUSTAINABILITY</strong>
+    <p>Climate Copilot | Scientific Decision Support</p>
+    <h1>Persistent Contrails and Combustion CO2</h1>
+    <p>Report: REPORT_001_AGENTIC_RAG</p>
+    <p>Generated: 2026-12-08T18:52:51.222696+00:00</p>
+</header>
+
+<div class="summary">
+
+    <div class="metric">
+        Execution status
+        <strong>ANSWER_GENERATED</strong>
+    </div>
+
+    <div class="metric">
+        Scientific tools executed
+        <strong>2</strong>
+    </div>
+
+    <div class="metric">
+        API calls
+        <strong>3</strong>
+    </div>
+
+</div>
+
+<h2>1. Scientific objective</h2>
+
+<p>Explique les deux conditions nécessaires à la formation de traînées de condensation persistantes, en consultant la documentation externe Pycontrails dans AeroGuard. Ensuite, utilise l&#x27;outil de calcul des émissions pour déterminer le CO2 de combustion de 1000 kg de Jet A-1. Cite les documents et le résultat du calcul.</p>
+
+<h2>2. Results and interpretation</h2>
+
+<div class="answer">Les traînées de condensation persistantes se forment uniquement lorsque deux critères météorologiques sont simultanément remplis :
+
+1. **Critère de Schmidt‑Appleman (SAC)** – la température et l’humidité de l’air doivent être telles que la condensation d’eau sur les particules de glace se produit rapidement, créant un nuage de glace stable.  
+2. **Région d’« Ice Super‑Saturation » (ISSR)** – l’air doit être super‑saturé en vapeur d’eau, c’est‑à‑dire que la saturation relative dépasse 100 % pour la glace, ce qui permet la croissance des cristaux de glace dans le nuage.  
+
+La combinaison de ces deux conditions (SAC ∩ ISSR) détermine les zones où les traînées restent persistantes [C:EXTDOC_000717_CH0001].
+
+---
+
+**Émission de CO₂ de combustion pour 1000 kg de Jet A‑1**
+
+\[
+\text{CO₂} = 1000 \text{ kg} \times 3{,}16 \frac{\text{kg CO₂}}{\text{kg carburant}} = 3160 \text{ kg CO₂}
+\]
+
+Cette valeur représente uniquement les émissions de CO₂ de combustion, sans tenir compte des émissions à effet de serre totales [T2].</div>
+
+<h2>3. Scientific methods and evidence</h2>
+
+
+        <details>
+            <summary>
+                T1
+                — search_scientific_knowledge
+                | Success: True
+            </summary>
+
+            <pre>{
+  &quot;success&quot;: true,
+  &quot;tool&quot;: &quot;search_scientific_knowledge&quot;,
+  &quot;source&quot;: &quot;SO5-B / B3-B5&quot;,
+  &quot;input_arguments&quot;: {
+    &quot;knowledge_origin&quot;: &quot;EXTERNAL&quot;,
+    &quot;method&quot;: &quot;dense&quot;,
+    &quot;module&quot;: &quot;PYCONTRAILS&quot;,
+    &quot;query&quot;: &quot;Pycontrails persistent contrail conditions&quot;,
+    &quot;top_k&quot;: 2
+  },
+  &quot;result&quot;: {
+    &quot;success&quot;: true,
+    &quot;query&quot;: &quot;Pycontrails persistent contrail conditions&quot;,
+    &quot;retrieval_method&quot;: &quot;dense&quot;,
+    &quot;retrieved_chunks&quot;: 2,
+    &quot;passages&quot;: [
+      {
+        &quot;chunk_id&quot;: &quot;EXTDOC_000717_CH0009&quot;,
+        &quot;document_id&quot;: &quot;EXTDOC_000717&quot;,
+        &quot;module&quot;: &quot;PYCONTRAILS&quot;,
+        &quot;knowledge_origin&quot;: &quot;EXTERNAL&quot;,
+        &quot;title&quot;: &quot;pycontrails.models.pcr - pycontrails v0.66.1&quot;,
+        &quot;source_file&quot;: &quot;REF_PYCONTRAILS.html&quot;,
+        &quot;source_locator&quot;: &quot;Official webpage content&quot;,
+        &quot;page_number&quot;: null,
+        &quot;text&quot;: &quot;source\n=\nTrue\n,\ninterpolation_method\n=\n&#x27;linear&#x27;\n,\ninterpolation_bounds_error\n=\nFalse\n,\ninterpolation_fill_value\n=\nnan\n,\ninterpolation_localize\n=\nFalse\n,\ninterpolation_use_indices\n=\nFalse\n,\ninterpolation_q_method\n=\nNone\n,\nverify_met\n=\nTrue\n,\ndownselect_met\n=\nTrue\n,\nmet_longitude_buffer\n=\n(0.0\n,\n0.0)\n,\nmet_latitude_buffer\n=\n(0.0\n,\n0.0)\n,\nmet_level_buffer\n=\n(0.0\n,\n0.0)\n,\nmet_time_buffer\n=\n(np.timedelta64(0\n,\n&#x27;h&#x27;)\n,\nnp.timedelta64(0\n,\n&#x27;h&#x27;))\n,\nrhi_threshold\n=\n1.0\n,\nhumidity_scaling\n=\nNone\n,\nengine_efficiency\n=\n0.3\n,\nfuel\n=\n&lt;factory&gt;\n)\n¶\nBases:\nSACParams\n,\nISSRParams\nPersistent Contrail Regions (PCR) parameters.\nas_dict\n(\n)\n¶\nConvert object to dictionary.\nWe use this method instead of\ndataclasses.asdict\nto use a shallow/unrecursive copy.\nThis will return values as Any instead of dict.\nReturns\n:\ndict[str\n,\nAny]\n– Dictionary version of self.\ncopy_source\n=\nTrue\n¶\nCopy input\nsource\ndata on eval\ndownselect_met\n=\nTrue\n¶\nDownselect input\nMetDataset\nto region around\nsource\n.\nengine_efficiency\n=\n0.3\n¶\nJet engine efficiency, [\n\\(0 - 1\\)\n]\nfuel\n¶\nFuel type.\nOverridden by Fuel provided on input\nsource\nattributes\nhumidity_scaling\n=\nNone\n¶\nHumidity scaling\ninterpolation_bounds_error\n=\nFalse\n¶\nIf&quot;,
+        &quot;rank&quot;: 1,
+        &quot;dense_score&quot;: 0.8435430526733398,
+        &quot;bm25_score&quot;: null,
+        &quot;rrf_score&quot;: null,
+        &quot;citation_id&quot;: &quot;C:EXTDOC_000717_CH0009&quot;
+      },
+      {
+        &quot;chunk_id&quot;: &quot;EXTDOC_000717_CH0001&quot;,
+        &quot;document_id&quot;: &quot;EXTDOC_000717&quot;,
+        &quot;module&quot;: &quot;PYCONTRAILS&quot;,
+        &quot;knowledge_origin&quot;: &quot;EXTERNAL&quot;,
+        &quot;title&quot;: &quot;pycontrails.models.pcr - pycontrails v0.66.1&quot;,
+        &quot;source_file&quot;: &quot;REF_PYCONTRAILS.html&quot;,
+        &quot;source_locator&quot;: &quot;Official webpage content&quot;,
+        &quot;page_number&quot;: null,
+        &quot;text&quot;: &quot;pycontrails.models.pcr\n¶\nPersistent contrail regions (PCR = SAC &amp; ISSR).\nEquivalent to (SAC &amp; ISSR)\nFunctions\npcr\n(air_temperature, specific_humidity, ...)\nCalculate regions of persistent contrail formation.\nClasses\nPCR\n([met, params])\nDetermine points with likely persistent contrails (PCR).\nPCRParams\n([copy_source, ...])\nPersistent Contrail Regions (PCR) parameters.\nclass\npycontrails.models.pcr.\nPCR\n(\nmet\n=\nNone\n,\nparams\n=\nNone\n,\n**\nparams_kwargs\n)\n¶\nBases:\nModel\nDetermine points with likely persistent contrails (PCR).\nIntersection of Ice Super Saturated Regions (ISSR) with regions in which the Schmidt-Appleman\nCriteria (SAC) is satisfied.\nParameters\n:\nmet\n(\nMetDataset\n) – Dataset containing “air_temperature”, “specific_humidity” variables\nparams\n(\ndict[str\n,\nAny]\n,\noptional\n) – Override PCR model parameters with dictionary.\nSee\nPCRParams\nfor model parameters.\n**params_kwargs\n– Override PCR model parameters with keyword arguments.\nSee\nPCRParams\nfor model parameters.\ndefault_params\n¶\nalias of\nPCRParams\ndownselect_met\n(\n)\n¶\nDownselect\nmet\ndomain to the max/min bounds of\nsource\n.\nOverride this method if special handling is needed in met down-selection.\nsource\nmust be defined before&quot;,
+        &quot;rank&quot;: 2,
+        &quot;dense_score&quot;: 0.8414709568023682,
+        &quot;bm25_score&quot;: null,
+        &quot;rrf_score&quot;: null,
+        &quot;citation_id&quot;: &quot;C:EXTDOC_000717_CH0001&quot;
+      }
+    ],
+    &quot;retrieval_scores_are_probabilities&quot;: false,
+    &quot;relevance_guaranteed&quot;: false,
+    &quot;selection_provisional&quot;: true
+  },
+  &quot;limitations&quot;: [
+    &quot;Retriever selection is provisional.&quot;,
+    &quot;Retrieved passages may be incomplete.&quot;,
+    &quot;Scores are not calibrated probabilities.&quot;
+  ],
+  &quot;evidence_id&quot;: &quot;T1&quot;
+}</pre>
+        </details>
+        
+        <details>
+            <summary>
+                T2
+                — calculate_jet_co2
+                | Success: True
+            </summary>
+
+            <pre>{
+  &quot;success&quot;: true,
+  &quot;tool&quot;: &quot;calculate_jet_co2&quot;,
+  &quot;source&quot;: &quot;SO3 / SO5-A combustion CO2 factor&quot;,
+  &quot;input_arguments&quot;: {
+    &quot;fuel_kg&quot;: 1000
+  },
+  &quot;result&quot;: {
+    &quot;success&quot;: true,
+    &quot;fuel_type&quot;: &quot;JET_A1&quot;,
+    &quot;fuel_kg&quot;: 1000,
+    &quot;emission_factor_kg_co2_per_kg_fuel&quot;: 3.16,
+    &quot;combustion_co2_kg&quot;: 3160.0,
+    &quot;calculation&quot;: &quot;fuel_kg * emission_factor&quot;,
+    &quot;lifecycle_emissions_included&quot;: false,
+    &quot;non_co2_effects_included&quot;: false,
+    &quot;direct_emissions_measurement&quot;: false
+  },
+  &quot;limitations&quot;: [
+    &quot;Combustion CO2 only.&quot;,
+    &quot;Not lifecycle CO2 equivalent.&quot;,
+    &quot;Not a complete climate impact assessment.&quot;
+  ],
+  &quot;evidence_id&quot;: &quot;T2&quot;
+}</pre>
+        </details>
+        
+
+<h2>4. Scientific references</h2>
+
+<ul><li><strong>[T1]</strong> SO5-B / B3-B5<br> </li><li><strong>[C:EXTDOC_000717_CH0009]</strong> pycontrails.models.pcr - pycontrails v0.66.1<br>REF_PYCONTRAILS.html Official webpage content</li><li><strong>[C:EXTDOC_000717_CH0001]</strong> pycontrails.models.pcr - pycontrails v0.66.1<br>REF_PYCONTRAILS.html Official webpage content</li><li><strong>[T2]</strong> SO3 / SO5-A combustion CO2 factor<br> </li></ul>
+
+<h2>5. Scientific limitations</h2>
+
+<ul><li>Modeled results are not direct measurements.</li><li>Operational flight feasibility is not established.</li><li>Citation identifiers do not guarantee scientific entailment.</li><li>The report is exploratory and requires scientific review.</li><li>Combustion CO2 and lifecycle CO2e are distinct quantities.</li><li>Retriever selection is provisional.</li><li>Retrieved passages may be incomplete.</li><li>Scores are not calibrated probabilities.</li><li>Combustion CO2 only.</li><li>Not lifecycle CO2 equivalent.</li><li>Not a complete climate impact assessment.</li></ul>
+
+<h2>6. Execution and reproducibility audit</h2>
+
+<pre>{
+  &quot;status&quot;: &quot;ANSWER_GENERATED&quot;,
+  &quot;provider&quot;: &quot;GroqCloud&quot;,
+  &quot;model&quot;: &quot;openai/gpt-oss-20b&quot;,
+  &quot;tool_calls&quot;: 2,
+  &quot;successful_tool_calls&quot;: 2,
+  &quot;api_calls&quot;: 3,
+  &quot;total_tokens&quot;: 5816,
+  &quot;latency_seconds&quot;: 2.3526373429999694,
+  &quot;citation_identifier_validation&quot;: true,
+  &quot;formal_answer_accuracy_verified&quot;: false,
+  &quot;citation_entailment_verified&quot;: false
+}</pre>
+
+<footer>
+AeroGuard Climate Copilot — SO5-B<br>
+Exploratory scientific decision-support report.
+Not an operational aviation recommendation.
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "engine_efficiency": 0.3,
+  "ei_h2o_kg_per_kg": 1.23,
+  "combustion_heat_j_per_kg": 43130000.0,
+  "humidity_multipliers": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "efficiency_levels": [
+    0.25,
+    0.3,
+    0.35
+  ],
+  "fuel": "JET_A1",
+  "actual_engine_efficiency_available": false
+}
