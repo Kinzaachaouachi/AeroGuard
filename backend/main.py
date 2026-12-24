@@ -11,6 +11,7 @@ from backend.services.objective3.router import router as objective3_router
 from backend.services.objective4.model_loader import Objective4ModelLoader
 from backend.services.objective4.router import router as objective4_router
 from backend.services.objective5.router import router as objective5_router
+from backend.services.objective6.router import router as objective6_router
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
@@ -30,6 +31,7 @@ app.include_router(objective2_router)
 app.include_router(objective3_router)
 app.include_router(objective4_router)
 app.include_router(objective5_router)
+app.include_router(objective6_router)
 
 
 class LazyInvestigationService:

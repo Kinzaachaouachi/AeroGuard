@@ -1,5 +1,6 @@
 import React from 'react';
 import { Activity, ArrowRight, ArrowUpRight, BookOpen, FileSearch, Gauge, Plane, Radar, ShieldCheck } from 'lucide-react';
+import { Leaf } from 'lucide-react';
 
 const objectives = [
   { number: '01', title: 'Pilot State & Behavioral Analysis', description: 'Explore experimental audio and video estimates from recorded flight-crew media, with optional tracking data.', icon: Activity, destination: 'objective1', state: 'available', action: 'Open pilot analysis' },
@@ -7,7 +8,7 @@ const objectives = [
   { number: '03', title: 'Flight Delay & Propagation', description: 'Predict hub departure delays from flight, weather and radar data, and follow how a delay carries to the aircraft\'s next leg.', icon: Radar, destination: 'objective3', state: 'available', action: 'Open delay prediction' },
   { number: '04', title: 'Airplane A & B Checks', description: 'Upload recorded aircraft video for model-assisted A and B check review.', icon: ShieldCheck, destination: 'objective4', state: 'available', action: 'Open A & B checks' },
   { number: '05', title: 'Engine Health Assistant', description: 'Review model-based anomaly indicators from engine imagery, sensor cycles, or both.', icon: Gauge, destination: 'objective5', state: 'available', action: 'Open engine health analysis' },
-  ...[6].map(number => ({ number: `0${number}`, title: `Objective ${number}`, description: 'The project scope and objective title have not yet been documented.', icon: BookOpen, state: 'pending' })),
+  { number: '06', title: 'Environmental Impact & Climate Copilot', description: 'Explore historical environmental estimates, cruise scenarios, sustainable fuels and scientific evidence.', icon: Leaf, destination: 'objective6', state: 'available', action: 'Open environmental workspace' },
 ];
 
 export default function HomePage({ onNavigate, serviceStatus }) {
@@ -27,7 +28,7 @@ export default function HomePage({ onNavigate, serviceStatus }) {
     </section>
 
     <section className="objectives-section" aria-labelledby="objectives-heading">
-      <div className="objectives-heading"><div><span className="section-kicker">PROJECT FRAMEWORK</span><h2 id="objectives-heading">Research objectives</h2><p>Five workflows are available now. The remaining objective scope will appear here when defined by its owner.</p></div><span className="objective-count"><b>05</b> / 06 AVAILABLE</span></div>
+      <div className="objectives-heading"><div><span className="section-kicker">PROJECT FRAMEWORK</span><h2 id="objectives-heading">Research objectives</h2><p>Six research workflows are registered. Service and model availability are checked in their respective workspaces.</p></div><span className="objective-count"><b>06</b> / 06 REGISTERED</span></div>
       <div className="objective-grid">{objectives.map(item => {
         const Icon = item.icon;
         const content = <><div className="objective-card-top"><span className="objective-icon"><Icon size={18}/></span><span className={`objective-state objective-state-${item.state}`}><i/>{item.state === 'available' ? 'AVAILABLE' : 'SCOPE PENDING'}</span></div><div className="objective-number">OBJECTIVE {item.number}</div><h3>{item.title}</h3><p>{item.description}</p>{item.state === 'available' ? <span className="objective-action">{item.action}<ArrowUpRight size={15}/></span> : <span className="objective-pending-note">Awaiting module scope</span>}</>;

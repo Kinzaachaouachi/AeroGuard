@@ -77,7 +77,7 @@ test('historical accident case view renders profile, analysis, and evidence sect
   assert.match(html, /Official NTSB findings/);
 });
 
-test('project home lists all five available workflows and leaves only objective 6 pending', () => {
+test('project home lists all six registered workflows', () => {
   const html = renderToStaticMarkup(React.createElement(HomePage, { onNavigate() {}, serviceStatus: 'available' }));
   assert.match(html, /AEROguard/);
   assert.match(html, /Pilot State &amp; Behavioral Analysis/);
@@ -87,9 +87,10 @@ test('project home lists all five available workflows and leaves only objective 
   assert.match(html, /Airplane A &amp; B Checks/);
   assert.match(html, /OBJECTIVE 05/);
   assert.match(html, /Engine Health Assistant/);
-  assert.match(html, /Objective 6/);
+  assert.match(html, /OBJECTIVE 06/);
+  assert.match(html, /Environmental Impact &amp; Climate Copilot/);
   assert.doesNotMatch(html, /Objective 4/);
-  assert.match(html, /scope and objective title have not yet been documented/);
+  assert.doesNotMatch(html, /scope and objective title have not yet been documented/);
 });
 
 test('evaluation metrics are no longer present in application navigation or Objective 2 UI', () => {

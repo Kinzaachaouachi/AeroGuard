@@ -1,0 +1,38 @@
+/* This stylesheet affects Objective 6 only; the shared platform styles are not changed. */
+.objective6-workspace .o6-page[hidden] { display:none!important; }
+.objective6-workspace .o6-hero { display:grid; grid-template-columns:minmax(0,1fr) 200px; align-items:center; gap:28px; padding:32px clamp(20px,4vw,42px); color:#eef8f9; background:var(--navy-900); border:1px solid #25445b; border-radius:14px; box-shadow:0 9px 23px #10263a16; }
+.objective6-workspace .o6-hero h2 { margin:13px 0 6px; color:#fff; font-size:clamp(24px,3vw,36px); font-weight:690; letter-spacing:-1px; }
+.objective6-workspace .o6-hero p { max-width:640px; color:#c4d4de; font-size:13px; line-height:1.65; margin:9px 0 18px; }
+.objective6-workspace .o6-hero-kicker { display:flex; align-items:center; gap:8px; color:#a3d7cf; font-size:10px; font-weight:730; letter-spacing:1.1px; }
+.objective6-workspace .o6-hero-status { display:grid; justify-items:start; gap:10px; padding-left:25px; border-left:1px solid #345269; }
+.objective6-workspace .o6-hero-status strong { font-size:32px; color:#90d1c6; letter-spacing:-1px; }
+.objective6-workspace .o6-hero-status small { color:#a5c0cb; font-size:12px; }
+.objective6-workspace .o6-hero-status .button-outline { color:#cce7e4; background:transparent; border-color:#56747e; min-height:35px; font-size:11px; }
+.objective6-workspace .o6-hero-status .button-outline:hover { background:#27465b; }
+.objective6-workspace .o6-section-head { display:flex; justify-content:space-between; align-items:end; margin:24px 0 12px; }
+.objective6-workspace .o6-section-head h2 { margin:7px 0 0; font-size:22px; font-weight:690; color:var(--ink); letter-spacing:-.5px; }
+.objective6-workspace .o6-workflow-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.objective6-workspace .o6-workflow { min-height:170px; width:100%; text-align:left; }
+.objective6-workspace .o6-workflow h3 { font-size:15px; margin:12px 0 4px; }
+.objective6-workspace .o6-workflow p { line-height:1.55; min-height:40px; }
+.objective6-workspace .o6-inner-nav { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:13px; }
+.objective6-workspace .o6-inner-nav .o6-muted { margin:0; }
+.objective6-workspace .o6-insight-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:14px; align-items:start; }
+.objective6-workspace .o6-insight-grid .panel { margin:7px 0; min-width:0; }
+.objective6-workspace .o6-coverage { display:flex; align-items:center; gap:18px; margin:12px 0 18px; flex-wrap:wrap; }
+.objective6-workspace .o6-ring { width:116px; height:116px; flex:0 0 116px; display:grid; place-items:center; background:conic-gradient(var(--teal-600) var(--coverage),#e2ebed 0); border-radius:50%; }
+.objective6-workspace .o6-ring span { display:grid; place-items:center; width:90px; height:90px; border-radius:50%; background:#fff; color:var(--navy-800); font-size:23px; font-weight:700; }
+.objective6-workspace .o6-xai { display:block; max-width:100%; object-fit:contain; border:1px solid var(--line); border-radius:9px; }
+.objective6-workspace .o6-answer { border:1px solid var(--line); border-left:3px solid var(--teal-600); border-radius:8px; padding:15px; margin:13px 0; background:#f6faf9; font-size:13px; line-height:1.75; }
+.objective6-workspace .o6-answer div { white-space:pre-wrap; overflow-wrap:anywhere; }
+.objective6-workspace .o6-answer h3 { margin-top:0; }
+.objective6-workspace .o6-evidence { display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.objective6-workspace .o6-evidence-row { border-top:1px solid var(--line); padding:10px 0; margin-top:8px; }
+.objective6-workspace .o6-evidence-row p { margin:5px 0; }
+.objective6-workspace .o6-evidence-row a { color:var(--blue-700); }
+.objective6-workspace .o6-details pre { overflow:auto; white-space:pre-wrap; }
+.objective6-workspace .o6-field textarea { width:100%; resize:vertical; min-height:100px; padding:11px; border:1px solid #cfdde2; background:#fff; color:var(--ink); border-radius:7px; font-size:13px; font-weight:400; }
+.objective6-workspace .o6-prompt-row { display:flex; flex-wrap:wrap; gap:7px; margin:10px 0; }
+.objective6-workspace .o6-prompt-row button { line-height:1.4; text-align:left; }
+@media(max-width:1150px){.objective6-workspace .o6-workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.objective6-workspace .o6-insight-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.objective6-workspace .o6-workflow-grid,.objective6-workspace .o6-hero,.objective6-workspace .o6-evidence{grid-template-columns:1fr}.objective6-workspace .o6-hero-status{padding-left:0;border-left:0;border-top:1px solid #345269;padding-top:16px}}

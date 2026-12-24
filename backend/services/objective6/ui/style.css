@@ -1,0 +1,40 @@
+@import url('/api/objective6/ui/style-v9-base.css');
+/* V9.1 — presentation only, all V9 calculations and controls unchanged. */
+.sim-chart .scenario-bar .fill.reference{background:#527d98}
+.sim-chart .scenario-bar .fill.modified{background:#277e8b}
+.sim-chart .scenario-bar .fill.saf{background:#72a696}
+.sim-chart .scenario-bar .fill.combined{background:#168579}
+.scenario-bar .barval{font-variant-numeric:tabular-nums}
+.stale-result{opacity:1;border:2px solid #c58e36;background:#fffaf1}
+.stale-result .card{box-shadow:none}
+#sim-last-note.stale-note{background:#fff4df;border:1px solid #d9ad65;border-left:4px solid #a96a1f;color:#724419;font-weight:650;padding:14px 16px}
+#sim-last-note:not(.stale-note):not(:empty){border-left:3px solid #168579;color:#275d57}
+.profile-shared{padding:14px 16px 8px;border:1px solid #dce7e9;background:#fff;border-radius:10px;margin-top:12px}
+.profile-ytitle{font-weight:600;color:#536d78;font-size:12px;margin-bottom:15px}
+.profile-plot-grid{display:grid;grid-template-columns:72px minmax(0,1fr);height:150px}
+.profile-ticks{position:relative}
+.profile-ticks span{position:absolute;right:10px;transform:translateY(-50%);font-size:12px;color:#536d78;font-variant-numeric:tabular-nums}
+.profile-plot{position:relative;border:1px solid #d4e3e8;border-left:2px solid #91acb9;border-bottom:2px solid #91acb9;background:repeating-linear-gradient(to bottom,#f4f8fa 0,#f4f8fa calc(25% - 1px),#e1ebee calc(25% - 1px),#e1ebee 25%)}
+.shared-level{position:absolute;left:0;right:0;height:3px;transform:translateY(-50%);border-radius:2px}
+.shared-level.reference,.profile-swatch.reference{background:#527d98}
+.shared-level.variant,.profile-swatch.variant{background:#168579}
+.shared-level.coincident{background:repeating-linear-gradient(90deg,#527d98 0 12px,#168579 12px 24px);height:4px}
+.profile-distance{margin:6px 0 0 72px;display:flex;justify-content:space-between;color:#52697a;font-size:12px}
+.profile-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.profile-key{display:grid;grid-template-columns:18px 1fr;align-items:center;gap:4px 8px;color:#536d78;font-size:12px}
+.profile-key b{grid-column:2;color:#173b4b;font-size:14px}
+.profile-swatch{height:4px;width:18px;border-radius:2px}
+.profile-delta{font-size:12px;color:#536d78;margin:13px 0 2px}
+@media(max-width:650px){.profile-shared{padding:12px}.profile-plot-grid{grid-template-columns:57px minmax(0,1fr);height:125px}.profile-distance{margin-left:57px}.profile-legend{grid-template-columns:1fr}}
+
+/* Objective 6 embedded mode: local tabs, no second platform navigation. */
+.objective6-embedded aside{position:sticky;top:0;inset:auto;width:100%;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);z-index:4;display:block;background:#fff}
+.objective6-embedded aside .brand,.objective6-embedded aside .section-label,.objective6-embedded aside .bottom{display:none}
+.objective6-embedded nav{display:flex;align-items:center;gap:5px;overflow:auto;scrollbar-width:thin}
+.objective6-embedded nav button{width:auto;flex:none;white-space:nowrap;padding:8px 10px;gap:6px;font-size:13px}
+.objective6-embedded nav svg{width:17px;height:17px}
+.objective6-embedded main{margin:0;min-height:0}
+.objective6-embedded main>header{display:none}
+.objective6-embedded #content{max-width:1420px;padding:18px 20px}
+.objective6-embedded footer{padding:8px 20px 16px}
+@media(max-width:650px){.objective6-embedded #content{padding:12px}.objective6-embedded aside{padding:5px 8px}}

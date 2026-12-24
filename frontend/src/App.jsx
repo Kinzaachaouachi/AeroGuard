@@ -9,6 +9,7 @@ const Objective2Module = lazy(() => import('./modules/objective2/Objective2Modul
 const Objective3Prediction = lazy(() => import('./modules/objective3/Objective3Prediction.jsx'));
 const Objective4Checks = lazy(() => import('./modules/objective4/Objective4Checks.jsx'));
 const Objective5Module = lazy(() => import('./modules/objective5/Objective5Module.jsx'));
+const Objective6Workspace = lazy(() => import('./modules/objective6/Objective6Workspace.jsx'));
 
 export default function App() {
   const [page, setPage] = useState('home');
@@ -36,6 +37,8 @@ export default function App() {
       ? <ModuleErrorBoundary key="objective4" moduleName="Airplane A & B Checks"><Suspense fallback={<div className="inline-note" role="status">Opening Airplane A &amp; B Checks…</div>}><Objective4Checks/></Suspense></ModuleErrorBoundary>
       : page === 'objective5'
       ? <ModuleErrorBoundary key="objective5" moduleName="Engine Health Assistant"><Suspense fallback={<div className="inline-note" role="status">Opening Engine Health Assistant…</div>}><Objective5Module/></Suspense></ModuleErrorBoundary>
+      : page === 'objective6'
+      ? <ModuleErrorBoundary key="objective6" moduleName="Environmental Impact & Climate Copilot"><Suspense fallback={<div className="inline-note" role="status">Opening environmental workspace…</div>}><Objective6Workspace/></Suspense></ModuleErrorBoundary>
       : <ModuleErrorBoundary key="objective2" moduleName="Accident Investigation"><Suspense fallback={<div className="inline-note" role="status">Opening Accident Investigation…</div>}><Objective2Module page={page} health={health} onNavigate={navigate}/></Suspense></ModuleErrorBoundary>}
   </AppShell>;
 }

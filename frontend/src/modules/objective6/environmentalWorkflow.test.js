@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { WORKFLOWS,addReport,numeric,tonnes,topAircraft,fuelRequest,safRequest,co2Request,safeWebLink } from './environmentalWorkflow.js';
+test('all seven original workflows have unique ids',()=>assert.deepEqual(WORKFLOWS.map(w=>w.id),['flights','fuel','simulation','climate','saf','copilot','reports']));
+test('missing estimates never become zero',()=>{assert.equal(numeric(null),null);assert.equal(numeric(''),null);assert.equal(tonnes(null),null);assert.equal(tonnes(2000),2);assert.equal(numeric(0),0);assert.deepEqual(topAircraft([{aircraft_type:'A',co2_kg_total_available:null},{aircraft_type:'B',co2_kg_total_available:1000}]).map(x=>x.aircraft_type),['B'])});
+test('fuel estimate request distinguishes recorded and live data',()=>{assert.deepEqual(fuelRequest('107223','90',false),{sample_id:107223,level:90,live:false});assert.throws(()=>fuelRequest('107223','95',false));assert.deepEqual(fuelRequest('108341','95',true),{sample_id:108341,level:95,live:true})});
+test('saf demand and budget validate without model reinterpretation',()=>{assert.deepEqual(safRequest('100','15',true),{total_fuel_t:100,budget_musd:15,live:true});assert.throws(()=>safRequest('0','15',true));assert.throws(()=>safRequest('100','',true));assert.throws(()=>safRequest('100','-1',true))});
+test('combustion input keeps 0 distinct from missing',()=>{assert.deepEqual(co2Request('0'),{fuel:0});assert.throws(()=>co2Request(''));assert.throws(()=>co2Request('-1'))});
+test('report list deduplicates only valid server tokens',()=>{const id='a'.repeat(32),r={report_id:id,title:'A'};assert.deepEqual(addReport([r],{...r,title:'B'}),[{report_id:id,title:'B'}]);assert.deepEqual(addReport([r],{report_id:'fake'}),[r])});
+test('only http and https scientific hyperlinks allowed',()=>{assert.equal(safeWebLink('javascript:alert(1)'),null);assert.equal(safeWebLink('https://example.com/source'),'https://example.com/source')});
