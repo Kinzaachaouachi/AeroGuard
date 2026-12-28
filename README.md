@@ -83,7 +83,7 @@ NB04 requires the local checkpoint, NB03 feature/sequence assets, and pinned tok
 The public app uses one frontend origin (`http://127.0.0.1:5173`) and one API origin (`http://127.0.0.1:8000`). The research API stays internal on 8001, engineering orchestration on 8002, and the knowledge API on 8088. Keep the matching `.env` files locally configured and run the stack launcher from the repository root:
 
 ```powershell
-./scripts/start-stack.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-stack.ps1
 ```
 
 Open `http://127.0.0.1:5173` for the research dashboard and `http://127.0.0.1:5173/studio/design` for the engineering studio. The studio includes a Return to AeroGuard page. The shared API gateway routes research endpoints to port 8001 and `/api/v1` engineering endpoints to port 8002. Knowledge search remains on port 8088. The app can only use engineering tools that are installed and configured in the orchestration `.env`.
