@@ -1,8 +1,11 @@
 import React from 'react';
-import { Activity, ArrowUpRight, BookOpen, Compass, Gauge, Plane, Radar, Search, ShieldCheck } from 'lucide-react';
+import { Activity, ArrowUpRight, BookOpen, Compass, Gauge, Plane, Radar, Search, ShieldCheck, Sparkles } from 'lucide-react';
+
+const designStudioUrl = import.meta.env?.VITE_AI_DESIGN_STUDIO_URL || 'http://127.0.0.1:5174/design';
 
 const navigation = [
   { id: 'home', label: 'Project home', icon: Compass, group: 'Workspace' },
+  { id: 'ai-design-studio', label: 'AI Design Studio', icon: Sparkles, group: 'Workspace', href: designStudioUrl },
   { id: 'objective1', label: 'Pilot state analysis', icon: Activity, group: 'Research objectives' },
   { id: 'historical', label: 'NTSB case investigation', icon: Search, group: 'Research objectives' },
   { id: 'narrative', label: 'Narrative review', icon: BookOpen, group: 'Research objectives' },
@@ -51,6 +54,9 @@ export default function AppShell({ page, onNavigate, serviceStatus, children }) 
 
 function NavItem({ item, active, onNavigate }) {
   const Icon = item.icon;
+  if (item.href) return <a className="nav-item" href={item.href} aria-label={`Open ${item.label}`}>
+    <Icon size={17} strokeWidth={1.8}/><span>{item.label}</span><ArrowUpRight size={14} aria-hidden="true"/>
+  </a>;
   return <button aria-current={active ? 'page' : undefined} className={`nav-item${active ? ' active' : ''}`} onClick={() => onNavigate(item.id)}>
     <Icon size={17} strokeWidth={1.8}/><span>{item.label}</span>{active && <i aria-hidden="true"/>}
   </button>;
