@@ -10,7 +10,7 @@ export function AppLayout() {
   return (
     <div className="flex h-full min-h-screen">
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
-      <div className="flex min-w-0 flex-1 flex-col lg:pl-[272px]">
+      <div className="workspace flex min-w-0 flex-1 flex-col lg:pl-[272px]">
         <Topbar onMenu={() => setMobileOpen(true)} />
         <main className="flex-1 overflow-x-hidden px-4 py-4 sm:px-5 lg:px-6">
           <div className="mx-auto max-w-[1600px]">

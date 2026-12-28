@@ -217,14 +217,18 @@
     text-wrap: balance;
   }
 
-  .workspace .text-slate-100 { color: #263f4f; }
-  .workspace .text-slate-200 { color: #344e5f; }
-  .workspace .text-slate-300 { color: #4f6675; }
-  .workspace .text-slate-400 { color: #657889; }
-  .workspace .text-slate-500 { color: #74848f; }
-  .workspace .text-slate-600 { color: #87949d; }
+  .workspace .text-slate-100 { color: #223847; }
+  .workspace .text-slate-200 { color: #334a5a; }
+  .workspace .text-slate-300 { color: #435b6a; }
+  .workspace .text-slate-400 { color: #516675; }
+  .workspace .text-slate-500 { color: #586c7a; }
+  .workspace .text-slate-600 { color: #60727e; }
   .workspace .text-white { color: #182a3a; }
   .workspace .btn-solid, .workspace .btn-solid * { color: #ffffff; }
+  .workspace .text-success-400 { color: #167447; }
+  .workspace .text-warn-400 { color: #956300; }
+  .workspace .text-danger-400 { color: #b42318; }
+  .workspace .studio-return-hero .text-white { color: #ffffff; }
   .workspace [class*="border-white"] { border-color: rgba(15, 38, 58, 0.12); }
   .workspace [class*="bg-white"] { background-color: rgba(28, 57, 76, 0.025); }
   .sidebar .text-slate-100 { color: #eef5f8; }
