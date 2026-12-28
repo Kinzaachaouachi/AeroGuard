@@ -71,7 +71,7 @@ NB04 requires the local checkpoint, NB03 feature/sequence assets, and pinned tok
 Start the backend from the root:
 
 ```powershell
-uvicorn backend.main:app --reload
+uvicorn backend.main:app --reload --port 8001
 ```
 
 In another terminal:
@@ -81,7 +81,7 @@ cd frontend
 npm run dev
 ```
 
-Open the Vite URL (normally `http://localhost:5173`). FastAPI documentation is at `http://localhost:8000/docs`; health is at `/api/health`.
+Open the Vite URL at `http://127.0.0.1:5175`. The development proxy forwards `/api` requests to the research API on port 8001. FastAPI documentation is at `http://127.0.0.1:8001/docs`; health is at `/api/health`.
 
 ### Large assets and GitHub
 

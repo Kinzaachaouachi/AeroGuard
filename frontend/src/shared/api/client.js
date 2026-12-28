@@ -23,7 +23,7 @@ export function createApiClient({ baseUrl = API, fetchImpl = globalThis.fetch, t
       cleanup();
       if (externalSignal?.aborted) throw new Error('The request was cancelled.');
       if (timedOut || error?.name === 'AbortError') throw new Error('The request timed out. Please retry.');
-      throw new Error('Could not reach the AERO API. Make sure the backend is running on port 8000, then retry.');
+      throw new Error('Could not reach the AERO API. Make sure the backend is running on port 8001, then retry.');
     }
 
     try {

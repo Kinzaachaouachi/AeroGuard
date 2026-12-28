@@ -24,7 +24,7 @@ async def lifespan(application: FastAPI):
 
 
 app = FastAPI(title="AERO Investigation Support API", version="1.0.0", description="Research prototype for aviation accident investigation support. Predictions are not confirmed causes.", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5175", "http://127.0.0.1:5175"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(objective1_router)
 app.include_router(objective2_router)
 app.include_router(objective3_router)

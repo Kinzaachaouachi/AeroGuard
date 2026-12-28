@@ -52,11 +52,10 @@ Set-Location frontend
 npm.cmd run dev
 ```
 
-Open the Vite URL (normally `http://localhost:5173`). The Vite development
-server proxies `/api` requests to the backend on `127.0.0.1:8000`, so the UI
-also works when opened from another device using the host machine's LAN address.
+Open the Vite URL at `http://127.0.0.1:5175`. The Vite development
+server proxies `/api` requests to the backend on `127.0.0.1:8001`.
 Check `/api/health` and `/api/objective5/status` through the same Vite origin;
-the backend API docs are available at `http://localhost:8000/docs` on the host.
+the backend API docs are available at `http://127.0.0.1:8001/docs` on the host.
 
 Objective 1 WavLM may additionally need a local Hugging Face cache or explicit
 opt-in network download. Objective 2 NB04 is opt-in and uses its packaged
