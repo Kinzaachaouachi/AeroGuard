@@ -1,0 +1,20 @@
+# AeroGuard RAG — runtime dependencies
+fastapi>=0.110,<0.137
+uvicorn>=0.27,<0.33
+pydantic>=2.6,<2.14
+pydantic-settings>=2.2,<2.15
+SQLAlchemy>=2.0,<2.1
+numpy>=1.26,<2.3
+pypdf>=4.0,<7.0
+httpx>=0.27,<0.29
+Jinja2>=3.1,<3.2
+
+# Optional (not required for the default, offline-capable configuration):
+#   sentence-transformers>=2.2  -> local dense embedding / cross-encoder reranking
+#   transformers>=4.30 + torch  -> local cross-encoder reranking
+#   rank-bm25>=0.2              -> not required; a native BM25 implementation is included
+
+# Development / testing
+# pytest>=7.0
+# pytest-asyncio>=0.21
+# httpx>=0.27 (already listed)

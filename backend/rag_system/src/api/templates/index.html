@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AeroGuard RAG</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+      h1 { margin-bottom: .25rem; }
+      .sub { color: #888; margin-top: 0; }
+      form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+      input[type="search"] { flex: 1 1 420px; padding: .6rem; font-size: 1rem; }
+      select, button { padding: .6rem; font-size: 1rem; }
+      button { cursor: pointer; }
+      .evidence { border: 1px solid #8884; border-radius: 8px; padding: 1rem; margin-bottom: .75rem; }
+      .meta { font-size: .8rem; color: #888; margin-bottom: .4rem; }
+      .score { font-size: .75rem; color: #888; }
+      .citation { font-size: .8rem; color: #888; margin-top: .5rem; }
+      .abstain { padding: 1rem; border: 1px dashed #c66; border-radius: 8px; color: #c66; }
+      pre { white-space: pre-wrap; }
+      details { margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>AeroGuard RAG</h1>
+    <p class="sub">Evidence-centric engineering retrieval</p>
+    <form id="search-form">
+      <input id="query" type="search" placeholder="e.g. Compare MDF and IDF formulations for aircraft MDO" required />
+      <select id="strategy">
+        <option value="hybrid">Hybrid + rerank</option>
+        <option value="lexical">Lexical only</option>
+        <option value="dense">Dense only</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <div id="status"></div>
+    <div id="results"></div>
+    <details id="diagnostics" hidden>
+      <summary>Retrieval diagnostics</summary>
+      <pre id="diagnostics-body"></pre>
+    </details>
+    <script>
+      const form = document.getElementById("search-form");
+      const results = document.getElementById("results");
+      const status = document.getElementById("status");
+      const diag = document.getElementById("diagnostics");
+      const diagBody = document.getElementById("diagnostics-body");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const query = document.getElementById("query").value.trim();
+        if (!query) return;
+        status.textContent = "Searching…";
+        results.innerHTML = "";
+        diag.hidden = true;
+        const useRerank = document.getElementById("strategy").value === "hybrid";
+        const strategy = document.getElementById("strategy").value === "hybrid" ? "hybrid" : document.getElementById("strategy").value;
+        try {
+          const response = await fetch("/retrieval/search", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query, config: { strategy, use_reranker: useRerank } }),
+          });
+          if (!response.ok) throw new Error(await response.text());
+          const data = await response.json();
+          render(data);
+        } catch (error) {
+          status.textContent = "Search failed: " + error.message;
+        }
+      });
+
+      function render(data) {
+        status.textContent = `${data.abstained ? "Abstained" : data.passages.length + " passages"} · ${Math.round(data.diagnostics.total_latency_ms)} ms · ${data.diagnostics.context_tokens} context tokens`;
+        if (data.abstained) {
+          const box = document.createElement("div");
+          box.className = "abstain";
+          box.textContent = "Insufficient evidence: " + data.abstain_reason;
+          results.appendChild(box);
+        }
+        for (const passage of data.passages) {
+          const card = document.createElement("div");
+          card.className = "evidence";
+          const title = passage.title || passage.filename;
+          card.innerHTML = `
+            <div class="meta"><strong>[${passage.citation_id}]</strong> ${escapeHtml(title)} — p.${passage.page_start}${passage.heading ? " · " + escapeHtml(passage.heading) : ""}</div>
+            <div>${escapeHtml(passage.text)}</div>
+            <div class="citation">${escapeHtml(passage.filename)} · final score ${(passage.final_score ?? 0).toFixed(4)}</div>`;
+          results.appendChild(card);
+        }
+        diag.hidden = false;
+        diagBody.textContent = JSON.stringify(data.diagnostics, null, 2);
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+    </script>
+  </body>
+</html>

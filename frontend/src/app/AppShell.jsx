@@ -1,7 +1,7 @@
 import React from 'react';
 import { Activity, ArrowUpRight, BookOpen, Compass, Gauge, Plane, Radar, Search, ShieldCheck, Sparkles } from 'lucide-react';
 
-const designStudioUrl = import.meta.env?.VITE_AI_DESIGN_STUDIO_URL || 'http://127.0.0.1:5174/design';
+const designStudioUrl = import.meta.env?.VITE_AI_DESIGN_STUDIO_URL || '/studio/design';
 
 const navigation = [
   { id: 'home', label: 'Project home', icon: Compass, group: 'Workspace' },

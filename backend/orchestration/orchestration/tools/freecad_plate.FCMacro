@@ -1,0 +1,94 @@
+"""Headless FreeCAD macro for one explicit, parametric rectangular plate."""
+
+import json
+import math
+import os
+import sys
+
+import FreeCAD as App
+import Part
+
+
+RESULT_PREFIX = "AEROGUARD_FREECAD_RESULT:"
+
+
+def positive_dimension(request, field):
+    value = request.get(field)
+    if isinstance(value, bool):
+        raise ValueError("{} must be a positive finite length in millimeters.".format(field))
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError("{} must be a positive finite length in millimeters.".format(field))
+    if not math.isfinite(number) or number <= 0:
+        raise ValueError("{} must be a positive finite length in millimeters.".format(field))
+    return number
+
+
+try:
+    request = json.load(sys.stdin)
+    length_mm = positive_dimension(request, "length_mm")
+    width_mm = positive_dimension(request, "width_mm")
+    thickness_mm = positive_dimension(request, "thickness_mm")
+
+    document = App.newDocument("AeroGuardRectangularPlate")
+    plate = document.addObject("Part::Box", "RectangularPlate")
+    plate.Label = "Rectangular Plate"
+    plate.Length = length_mm
+    plate.Width = width_mm
+    plate.Height = thickness_mm
+    document.recompute()
+
+    shape = plate.Shape
+    if shape.isNull() or not shape.isValid():
+        raise ValueError("FreeCAD did not produce a valid solid shape.")
+    solid_count = len(shape.Solids)
+    if solid_count != 1:
+        raise ValueError("Expected one solid from the rectangular plate feature.")
+
+    bounds = shape.BoundBox
+    bounding_box = {
+        "length_mm": float(bounds.XLength),
+        "width_mm": float(bounds.YLength),
+        "thickness_mm": float(bounds.ZLength),
+    }
+    parameters = {
+        "length_mm": length_mm,
+        "width_mm": width_mm,
+        "thickness_mm": thickness_mm,
+    }
+    for key in parameters:
+        if not math.isclose(parameters[key], bounding_box[key], rel_tol=1e-8, abs_tol=1e-8):
+            raise ValueError("FreeCAD bounding dimensions differ from the requested dimensions.")
+
+    volume_mm3 = float(shape.Volume)
+    expected_volume = length_mm * width_mm * thickness_mm
+    if not math.isfinite(volume_mm3) or volume_mm3 <= 0:
+        raise ValueError("FreeCAD did not return a finite positive solid volume.")
+    if not math.isclose(volume_mm3, expected_volume, rel_tol=1e-7, abs_tol=1e-6):
+        raise ValueError("FreeCAD solid volume differs from the rectangular plate volume.")
+
+    native_path = os.path.join(os.getcwd(), "component.FCStd")
+    step_path = os.path.join(os.getcwd(), "component.step")
+    document.recompute()
+    document.saveAs(native_path)
+    Part.export([plate], step_path)
+    for output_path in (native_path, step_path):
+        if not os.path.isfile(output_path) or os.path.getsize(output_path) <= 0:
+            raise RuntimeError("FreeCAD did not produce a non-empty geometry export.")
+
+    version_parts = App.Version()
+    freecad_version = ".".join(str(part) for part in version_parts[:3])
+    result = {
+        "shape_type": "rectangular_plate",
+        "parameters_mm": parameters,
+        "bounding_box_mm": bounding_box,
+        "volume_mm3": volume_mm3,
+        "freecad_version": freecad_version,
+        "shape_valid": True,
+        "solid_count": solid_count,
+    }
+    print(RESULT_PREFIX + json.dumps(result, sort_keys=True, separators=(",", ":")))
+except Exception as error:
+    sys.stderr.write("FreeCAD geometry operation failed: {}\n".format(error))
+    raise

@@ -1,4 +1,4 @@
-# Core AERO runtime for Python 3.10. See constraints.txt for the tested transitive lock.
+﻿# Core AERO runtime for Python 3.10. See constraints.txt for the tested transitive lock.
 -c constraints.txt
 
 fastapi==0.162.5

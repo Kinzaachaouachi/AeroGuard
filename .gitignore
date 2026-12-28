@@ -42,3 +42,29 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Combined engineering studio generated files
+frontend/engineering-studio/node_modules/
+frontend/engineering-studio/dist/
+
+# Local knowledge corpus source documents (retain locally; do not publish)
+knowledge-base/material/
+knowledge-base/new-material/
+knowledge-base/.backups/
+knowledge-base/audit/
+
+# Local service state, artifacts, and logs
+.venv-services/
+.runlogs/
+backend/orchestration/data/
+backend/rag_system/data/
+
+# Full local knowledge corpus and database imports
+knowledge-base/
+
+# Local SQLite runtime databases
+data/aeroguard.db*
+data/orchestrator.db*
+
+# TypeScript build metadata
+*.tsbuildinfo

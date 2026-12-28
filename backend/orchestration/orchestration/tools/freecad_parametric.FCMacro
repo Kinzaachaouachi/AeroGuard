@@ -1,0 +1,452 @@
+"""Headless FreeCAD macro for parametric 3D geometry generation.
+
+Supports multiple geometry types:
+  - box:        Rectangular solid plate
+  - i_beam:     I-shaped structural beam
+  - box_beam:   Rectangular tube (hollow rectangular beam)
+  - wing_rib:   Airfoil-profile wing rib (NACA 4-digit series)
+
+Reads a JSON request from stdin, generates the geometry, validates it,
+exports STEP and FCStd files, and prints a JSON result prefixed with
+AEROGUARD_FREECAD_PARAM_RESULT:.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+from typing import Any
+
+import FreeCAD as App
+import Part
+
+
+RESULT_PREFIX = "AEROGUARD_FREECAD_PARAM_RESULT:"
+
+
+def _positive_dimension(request: dict[str, Any], field: str, default: float | None = None) -> float:
+    """Read a positive finite length from the request, in millimetres."""
+    value = request.get(field, default)
+    if value is None:
+        raise ValueError(f"{field} is required.")
+    if isinstance(value, bool):
+        raise ValueError(f"{field} must be a finite length, not a boolean.")
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{field} must be a finite length.")
+    if not math.isfinite(number) or number <= 0:
+        raise ValueError(f"{field} must be a positive finite length.")
+    return number
+
+
+def _optional_dimension(request: dict[str, Any], field: str, default: float) -> float:
+    """Read an optional positive finite length, falling back to default."""
+    value = request.get(field, default)
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        raise ValueError(f"{field} must be a finite length, not a boolean.")
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{field} must be a finite length.")
+    if not math.isfinite(number) or number <= 0:
+        raise ValueError(f"{field} must be a positive finite length.")
+    return number
+
+
+def _validate_shape(shape: Any, geometry_type: str) -> None:
+    """Validate that FreeCAD produced a usable solid shape."""
+    if shape.isNull() or not shape.isValid():
+        raise ValueError(f"FreeCAD did not produce a valid {geometry_type} shape.")
+    solid_count = len(shape.Solids)
+    if solid_count < 1:
+        raise ValueError(f"{geometry_type} produced no solid volumes.")
+    if shape.Volume <= 0 or not math.isfinite(shape.Volume):
+        raise ValueError(f"{geometry_type} has non-positive or non-finite volume.")
+
+
+def _build_box(request: dict[str, Any]) -> Any:
+    """Build a rectangular solid plate."""
+    length = _positive_dimension(request, "length_mm")
+    width = _positive_dimension(request, "width_mm")
+    height = _positive_dimension(request, "thickness_mm")
+
+    document = App.newDocument("AeroGuardBox")
+    plate = document.addObject("Part::Box", "Box")
+    plate.Length = length
+    plate.Width = width
+    plate.Height = height
+    document.recompute()
+
+    shape = plate.Shape
+    _validate_shape(shape, "box")
+    return {
+        "shape": shape,
+        "parameters_mm": {"length_mm": length, "width_mm": width, "thickness_mm": height},
+        "bounding_box_mm": {
+            "length_mm": float(shape.BoundBox.XLength),
+            "width_mm": float(shape.BoundBox.YLength),
+            "thickness_mm": float(shape.BoundBox.ZLength),
+        },
+        "volume_mm3": float(shape.Volume),
+        "solid_count": len(shape.Solids),
+    }
+
+
+def _build_i_beam(request: dict[str, Any]) -> Any:
+    """Build an I-shaped structural beam.
+
+    Constructed by boolean union of three boxes: web (vertical center) and
+    two flanges (horizontal top and bottom).
+    """
+    length = _positive_dimension(request, "length_mm")
+    height = _positive_dimension(request, "height_mm")
+    flange_width = _positive_dimension(request, "flange_width_mm")
+    web_thickness = _positive_dimension(request, "web_thickness_mm")
+    flange_thickness = _positive_dimension(request, "flange_thickness_mm")
+
+    if web_thickness >= flange_width:
+        raise ValueError("web_thickness must be smaller than flange_width.")
+    if flange_thickness >= height / 2:
+        raise ValueError("flange_thickness must be less than half the height.")
+
+    document = App.newDocument("AeroGuardIBeam")
+
+    # Web (vertical center plate)
+    web = document.addObject("Part::Box", "Web")
+    web.Length = web_thickness
+    web.Width = height
+    web.Height = length
+
+    # Top flange
+    top_flange = document.addObject("Part::Box", "TopFlange")
+    top_flange.Length = flange_width
+    top_flange.Width = flange_thickness
+    top_flange.Height = length
+    top_flange.Placement = App.Placement(
+        App.Vector(
+            (flange_width - web_thickness) / 2,
+            height - flange_thickness,
+            0,
+        ),
+        App.Rotation(0, 0, 0),
+    )
+
+    # Bottom flange
+    bottom_flange = document.addObject("Part::Box", "BottomFlange")
+    bottom_flange.Length = flange_width
+    bottom_flange.Width = flange_thickness
+    bottom_flange.Height = length
+    bottom_flange.Placement = App.Placement(
+        App.Vector(
+            (flange_width - web_thickness) / 2,
+            0,
+            0,
+        ),
+        App.Rotation(0, 0, 0),
+    )
+
+    document.recompute()
+
+    # Union all three parts
+    union = document.addObject("Part::MultiFuse", "IBeamUnion")
+    union.Shapes = [web, top_flange, bottom_flange]
+    document.recompute()
+
+    shape = union.Shape
+    _validate_shape(shape, "i_beam")
+
+    bounds = shape.BoundBox
+    return {
+        "shape": shape,
+        "parameters_mm": {
+            "length_mm": length,
+            "height_mm": height,
+            "flange_width_mm": flange_width,
+            "web_thickness_mm": web_thickness,
+            "flange_thickness_mm": flange_thickness,
+        },
+        "bounding_box_mm": {
+            "length_mm": float(bounds.XLength),
+            "width_mm": float(bounds.YLength),
+            "thickness_mm": float(bounds.ZLength),
+        },
+        "volume_mm3": float(shape.Volume),
+        "solid_count": len(shape.Solids),
+    }
+
+
+def _build_box_beam(request: dict[str, Any]) -> Any:
+    """Build a hollow rectangular beam (box beam / rectangular tube).
+
+    Constructed by boolean cut: outer box minus inner box.
+    """
+    length = _positive_dimension(request, "length_mm")
+    outer_width = _positive_dimension(request, "outer_width_mm")
+    outer_height = _positive_dimension(request, "outer_height_mm")
+    wall_thickness = _positive_dimension(request, "wall_thickness_mm")
+
+    inner_width = outer_width - 2 * wall_thickness
+    inner_height = outer_height - 2 * wall_thickness
+    if inner_width <= 0 or inner_height <= 0:
+        raise ValueError("Wall thickness is too large for the given outer dimensions.")
+
+    document = App.newDocument("AeroGuardBoxBeam")
+
+    # Outer box
+    outer = document.addObject("Part::Box", "Outer")
+    outer.Length = outer_width
+    outer.Width = outer_height
+    outer.Height = length
+
+    # Inner void box (positioned centrally)
+    inner = document.addObject("Part::Box", "Inner")
+    inner.Length = inner_width
+    inner.Width = inner_height
+    inner.Height = length
+    inner.Placement = App.Placement(
+        App.Vector(wall_thickness, wall_thickness, 0),
+        App.Rotation(0, 0, 0),
+    )
+
+    document.recompute()
+
+    # Cut outer minus inner
+    cut = document.addObject("Part::Cut", "BoxBeamCut")
+    cut.Base = outer
+    cut.Tool = inner
+    document.recompute()
+
+    shape = cut.Shape
+    _validate_shape(shape, "box_beam")
+
+    bounds = shape.BoundBox
+    return {
+        "shape": shape,
+        "parameters_mm": {
+            "length_mm": length,
+            "outer_width_mm": outer_width,
+            "outer_height_mm": outer_height,
+            "wall_thickness_mm": wall_thickness,
+            "inner_width_mm": inner_width,
+            "inner_height_mm": inner_height,
+        },
+        "bounding_box_mm": {
+            "length_mm": float(bounds.XLength),
+            "width_mm": float(bounds.YLength),
+            "thickness_mm": float(bounds.ZLength),
+        },
+        "volume_mm3": float(shape.Volume),
+        "solid_count": len(shape.Solids),
+    }
+
+
+def _naca_4_digit(camber: int, position: int, thickness: int, n_points: int = 81) -> list[tuple[float, float]]:
+    """Generate NACA 4-digit airfoil coordinates.
+
+    camber:    maximum camber in percent of chord (first digit)
+    position:  location of max camber in tenths of chord (second digit)
+    thickness: maximum thickness in percent of chord (last two digits)
+    """
+    m = camber / 100.0
+    p = position / 10.0
+    t = thickness / 100.0
+
+    points: list[tuple[float, float]] = []
+
+    # Upper surface (leading edge to trailing edge)
+    for i in range(n_points):
+        x = i / (n_points - 1)
+        # Thickness distribution
+        yt = (
+            t
+            / 0.2
+            * (
+                0.2969 * math.sqrt(x)
+                - 0.1260 * x
+                - 0.3516 * x**2
+                + 0.2843 * x**3
+                - 0.1015 * x**4
+            )
+        )
+        # Camber line
+        if x < p:
+            yc = m / p**2 * (2 * p * x - x**2)
+            dydx = 2 * m / p**2 * (p - x)
+        else:
+            yc = m / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x**2)
+            dydx = 2 * m / (1 - p) ** 2 * (p - x)
+        theta = math.atan(dydx)
+        xu = x - yt * math.sin(theta)
+        yu = yc + yt * math.cos(theta)
+        points.append((xu, yu))
+
+    # Lower surface (trailing edge back to leading edge)
+    for i in range(n_points - 2, -1, -1):
+        x = i / (n_points - 1)
+        yt = (
+            t
+            / 0.2
+            * (
+                0.2969 * math.sqrt(x)
+                - 0.1260 * x
+                - 0.3516 * x**2
+                + 0.2843 * x**3
+                - 0.1015 * x**4
+            )
+        )
+        if x < p:
+            yc = m / p**2 * (2 * p * x - x**2)
+            dydx = 2 * m / p**2 * (p - x)
+        else:
+            yc = m / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x**2)
+            dydx = 2 * m / (1 - p) ** 2 * (p - x)
+        theta = math.atan(dydx)
+        xl = x + yt * math.sin(theta)
+        yl = yc - yt * math.cos(theta)
+        points.append((xl, yl))
+
+    return points
+
+
+def _build_wing_rib(request: dict[str, Any]) -> Any:
+    """Build a wing rib from a NACA 4-digit airfoil profile.
+
+    The airfoil profile is extruded along the Z axis to create a 3D rib.
+    """
+    chord = _positive_dimension(request, "chord_mm")
+    rib_height = _positive_dimension(request, "rib_height_mm")
+    thickness_percent = _optional_dimension(request, "thickness_percent", 12.0)
+    camber_percent = _optional_dimension(request, "camber_percent", 2.0)
+    camber_position = _optional_dimension(request, "camber_position", 4.0)
+    n_points = int(_optional_dimension(request, "n_points", 61))
+
+    # Scale NACA coordinates (normalized 0-1) to chord
+    profile = _naca_4_digit(int(camber_percent), int(camber_position), int(thickness_percent), n_points)
+
+    document = App.newDocument("AeroGuardWingRib")
+
+    # Build edges for the complete airfoil profile (closed loop)
+    edges = []
+    for i in range(len(profile) - 1):
+        p1, p2 = profile[i], profile[i + 1]
+        # Skip zero-length edges (profile starts and ends at same point)
+        if p1[0] == p2[0] and p1[1] == p2[1]:
+            continue
+        edge = Part.makeLine(
+            App.Vector(p1[0] * chord, p1[1] * chord, 0),
+            App.Vector(p2[0] * chord, p2[1] * chord, 0),
+        )
+        edges.append(edge)
+
+    # Create a closed wire from the edges
+    wire = Part.Wire(edges)
+
+    # Create a face from the wire
+    face = Part.Face(wire)
+
+    # Extrude the face along Z to create the rib solid
+    shape = face.extrude(App.Vector(0, 0, rib_height))
+
+    # Add the shape to the document for export
+    extrude = document.addObject("Part::Feature", "Rib")
+    extrude.Shape = shape
+    document.recompute()
+
+    _validate_shape(shape, "wing_rib")
+
+    bounds = shape.BoundBox
+    return {
+        "shape": shape,
+        "parameters_mm": {
+            "chord_mm": chord,
+            "rib_height_mm": rib_height,
+            "thickness_percent": thickness_percent,
+            "camber_percent": camber_percent,
+            "camber_position": camber_position,
+            "n_points": n_points,
+        },
+        "bounding_box_mm": {
+            "length_mm": float(bounds.XLength),
+            "width_mm": float(bounds.YLength),
+            "thickness_mm": float(bounds.ZLength),
+        },
+        "volume_mm3": float(shape.Volume),
+        "solid_count": len(shape.Solids),
+    }
+
+
+_GEOMETRY_BUILDERS = {
+    "box": _build_box,
+    "i_beam": _build_i_beam,
+    "box_beam": _build_box_beam,
+    "wing_rib": _build_wing_rib,
+}
+
+
+def main() -> int:
+    try:
+        request = json.load(sys.stdin)
+        if not isinstance(request, dict):
+            raise ValueError("Request must be a JSON object.")
+
+        geometry_type = str(request.get("geometry_type", "box")).casefold()
+        if geometry_type not in _GEOMETRY_BUILDERS:
+            raise ValueError(
+                f"Unknown geometry_type '{geometry_type}'. "
+                f"Supported types: {', '.join(sorted(_GEOMETRY_BUILDERS))}."
+            )
+
+        # Extract the geometry-specific parameters nested under the type key.
+        type_params = request.get(geometry_type)
+        if not isinstance(type_params, dict):
+            raise ValueError(
+                f"geometry_type '{geometry_type}' requires a '{geometry_type}' object with parameters."
+            )
+
+        result_data = _GEOMETRY_BUILDERS[geometry_type](type_params)
+        shape = result_data.pop("shape")
+
+        document = App.ActiveDocument
+        native_path = os.path.join(os.getcwd(), "component.FCStd")
+        step_path = os.path.join(os.getcwd(), "component.step")
+        document.recompute()
+        document.saveAs(native_path)
+        Part.export([shape], step_path)
+
+        for output_path in (native_path, step_path):
+            if not os.path.isfile(output_path) or os.path.getsize(output_path) <= 0:
+                raise RuntimeError(f"FreeCAD did not produce a non-empty export: {output_path}")
+
+        version_parts = App.Version()
+        freecad_version = ".".join(str(part) for part in version_parts[:3])
+        result = {
+            "shape_type": geometry_type,
+            "parameters_mm": result_data["parameters_mm"],
+            "bounding_box_mm": result_data["bounding_box_mm"],
+            "volume_mm3": result_data["volume_mm3"],
+            "freecad_version": freecad_version,
+            "shape_valid": True,
+            "solid_count": result_data["solid_count"],
+        }
+        result_json = json.dumps(result, sort_keys=True, separators=(",", ":"))
+        # Write to stdout via file descriptor 1 to bypass Python buffering issues
+        # with FreeCAD's embedded interpreter.
+        os.write(1, (RESULT_PREFIX + result_json + "\n").encode("utf-8"))
+        sys.stdout.flush()
+        # Also write to a file as a backup
+        result_path = os.path.join(os.getcwd(), "result.json")
+        with open(result_path, "w") as f:
+            json.dump(result, f)
+        return 0
+    except Exception as error:
+        sys.stderr.write(f"FreeCAD parametric geometry operation failed: {error}\n")
+        raise
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

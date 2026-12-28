@@ -1,12 +1,15 @@
 # AEROguard
 
-AEROguard is a university research application for aviation investigation support. It combines one FastAPI backend with one React frontend and keeps each research objective in an independently owned module. It is a local research prototype, not an official NTSB system or a clinical/pilot fitness assessment.
+AEROguard is a university research application for aviation investigation support. It combines the research dashboard with an engineering design studio and routes both through one browser-facing frontend and API port. It is a local research prototype, not an official NTSB system or a clinical/pilot fitness assessment.
 
 ## Repository map
 
 ```text
 backend/
   main.py                         FastAPI composition, lifespan, shared middleware
+  gateway/                        Shared API entry point on port 8000
+  orchestration/                  Engineering agents and tools (internal port 8002)
+  rag_system/                     Local knowledge API (port 8088)
   services/objective1/            Pilot audio, video, optional tracking workflow
   services/objective2/            NTSB archive, investigation, reports, NB04
   services/objective3/            Flight delay and propagation prediction
@@ -19,6 +22,7 @@ frontend/src/
   modules/objective1-5/             Implemented objective pages, components and styles
   modules/objective5/               Engine Health Assistant
   modules/objective6/               Ownership README only; no feature yet
+frontend/engineering-studio/        Engineering design studio under /studio
 data/objective2/                    Historical records and evaluation data
 data/objective5/                    Objective 5 demonstration and test inputs
 assets/models/objective1/           Runtime Objective 1 checkpoints and metadata
@@ -55,9 +59,17 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
+Copy-Item backend/orchestration/.env.example backend/orchestration/.env
+Copy-Item backend/rag_system/.env.example backend/rag_system/.env
+Copy-Item frontend/engineering-studio/.env.example frontend/engineering-studio/.env.local
 cd frontend
 npm ci
 cd ..
+python -m venv .venv-services
+.\.venv-services\Scripts\python.exe -m pip install -r backend/services-requirements.txt
+cd frontend/engineering-studio
+npm ci
+cd ../..
 ```
 
 The root Python requirements install the backend and Objective 1–5 runtimes. Objective 4 adds `noisereduce`; Objective 5's Windows CPU runtime uses TensorFlow Intel 2.18 and Keras 3.12.4. Their compatible package versions, including Objective 5's NumPy/protobuf pins, are captured in `constraints.txt`. For backend tests and other optional features, install:
@@ -68,24 +80,17 @@ python -m pip install -r requirements-dev.txt -r multimodal-requirements.txt -r 
 
 NB04 requires the local checkpoint, NB03 feature/sequence assets, and pinned tokenizer under `assets/models/objective2/multimodal/`. It is opt-in: set `AERO_MULTIMODAL_ENABLED=true` in `.env`. Narrative extraction requires the optional Groq package, `GROQ_API_KEY`, and provider connectivity. WavLM weights are not included in pip dependencies; use the Hugging Face cache or set `AERO_WAVLM_MODEL_PATH`. Downloads are disabled by default; `AERO_WAVLM_LOCAL_ONLY=false` permits first-use retrieval. See `.env.example` for supported settings; never commit or print `.env` values.
 
-Start the backend from the root:
+The public app uses one frontend origin (`http://127.0.0.1:5173`) and one API origin (`http://127.0.0.1:8000`). The research API stays internal on 8001, engineering orchestration on 8002, and the knowledge API on 8088. Keep the matching `.env` files locally configured and run the stack launcher from the repository root:
 
 ```powershell
-uvicorn backend.main:app --reload --port 8001
+./scripts/start-stack.ps1
 ```
 
-In another terminal:
-
-```powershell
-cd frontend
-npm run dev
-```
-
-Open the Vite URL at `http://127.0.0.1:5175`. The development proxy forwards `/api` requests to the research API on port 8001. FastAPI documentation is at `http://127.0.0.1:8001/docs`; health is at `/api/health`.
+Open `http://127.0.0.1:5173` for the research dashboard and `http://127.0.0.1:5173/studio/design` for the engineering studio. The studio includes a Return to AeroGuard page. The shared API gateway routes research endpoints to port 8001 and `/api/v1` engineering endpoints to port 8002. Knowledge search remains on port 8088. The app can only use engineering tools that are installed and configured in the orchestration `.env`.
 
 ### Large assets and GitHub
 
-The preserved model and research bundles include files larger than GitHub's regular-file limit. `.gitattributes` marks model/data/archive formats, including Objective 4 `.pt` and Objective 5 `.keras` weights, for Git LFS; `.gitignore` keeps runtime assets eligible for version control. Install Git LFS before adding/committing files (`git lfs install`, then use the recorded rules). A fresh clone needs the required LFS runtime assets before model tests; Git LFS storage and bandwidth quotas apply. To retrieve only Objective 4 checkpoints, run `git lfs pull --include="assets/models/objective4/**"` from the repository root.
+The preserved model and research bundles include files larger than GitHub's regular-file limit. `.gitattributes` marks model/data/archive formats, including Objective 4 `.pt` and Objective 5 `.keras` weights, for Git LFS; `.gitignore` keeps runtime assets eligible for version control. Install Git LFS before adding/committing files (`git lfs install`, then use the recorded rules). A fresh clone needs the required LFS runtime assets before model tests; Git LFS storage and bandwidth quotas apply. To retrieve only Objective 4 checkpoints, run `git lfs pull --include="assets/models/objective4/**"` from the repository root. Local knowledge corpus PDFs and backups remain in the working copy and are ignored by Git.
 
 ## Tests and builds
 

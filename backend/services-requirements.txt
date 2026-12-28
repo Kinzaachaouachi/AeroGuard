@@ -1,0 +1,12 @@
+# Shared runtime for the engineering orchestration and local knowledge APIs.
+fastapi==0.136.3
+uvicorn==0.32.1
+pydantic==2.13.5
+pydantic-settings==2.14.2
+httpx==0.28.1
+SQLAlchemy==2.0.59
+numpy==2.2.6
+pypdf==6.21.4
+Jinja2==3.1.6
+langgraph==1.2.25
+python-dotenv==1.2.4
