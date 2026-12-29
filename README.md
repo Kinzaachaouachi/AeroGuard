@@ -50,6 +50,14 @@ All original research outputs and source archives are retained under `research/`
 
 ## Install and run
 
+For the Engineering Studio on Windows, the end-to-end installer is
+[`scripts/install-engineering.ps1`](scripts/install-engineering.ps1). It sets up
+the pinned Sculta engine, engineering APIs, frontend packages, and local tool
+paths; then start the app with `scripts/start-engineering.ps1`. See
+[`docs/setup/ENGINEERING_INSTALL.md`](docs/setup/ENGINEERING_INSTALL.md) for
+what it installs and the WSL/OpenFOAM note. The local orchestrator snapshot is
+restored only when no runtime database exists.
+
 Supported/tested environment: Python 3.10.x (tested 3.10.8, Windows CPU), Node.js 20.19+ in the 20.x line or 22.12+, and npm 10+. The pinned PyTorch setup is CPU-only. Linux/macOS and GPU builds have not been validated.
 
 From the repository root in PowerShell:

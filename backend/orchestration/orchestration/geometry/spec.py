@@ -1410,6 +1410,27 @@ def _enrich_geometry_from_explicit_requirements(
     def normalized_name(value: Any) -> str:
         return " ".join(re.findall(r"[a-z0-9]+", str(value).casefold()))
 
+    def text_dimension(names: tuple[str, ...]) -> dict[str, str] | None:
+        """Read an explicitly labeled dimension from a refinement sentence.
+
+        Requirements extraction can omit a value even though the user supplied
+        it in the latest refinement. Keep this fallback narrow: it only accepts
+        a number immediately after a known dimension label, and leaves the
+        canonical dimension validation to the normal derivation path.
+        """
+        number = r"([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)"
+        unit = r"(mm|millimeters?|millimetres?|cm|m|in|inches?)?"
+        for name in sorted(names, key=len, reverse=True):
+            label = r"\s+".join(re.escape(part) for part in name.split())
+            pattern = re.compile(
+                rf"\b{label}\b\s*(?::|=|\bis\b)?\s*{number}\s*{unit}(?=\b|$|[.,;])",
+                re.IGNORECASE,
+            )
+            match = pattern.search(user_request)
+            if match:
+                return {"value": match.group(1), "unit": match.group(2) or "mm"}
+        return None
+
     for target, names in aliases.items():
         if _geometry_get(enriched, target) is not None:
             continue
@@ -1428,6 +1449,10 @@ def _enrich_geometry_from_explicit_requirements(
         )
         if match is not None and match.get("value") is not None:
             enriched[target] = {"value": match["value"], "unit": match.get("unit") or "mm"}
+        else:
+            textual_value = text_dimension(names)
+            if textual_value is not None:
+                enriched[target] = textual_value
 
     if kind == "wing_rib":
         profile_parameter_aliases = {

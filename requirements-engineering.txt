@@ -1,0 +1,3 @@
+# Runtime dependencies for the engineering orchestration and knowledge APIs.
+-r backend/services-requirements.txt
+-r backend/rag_system/requirements.txt
